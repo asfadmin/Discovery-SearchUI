@@ -40,7 +40,7 @@ import { CopyToClipboardComponent } from '@components/shared/copy-to-clipboard';
 import { CovarianceGraphicComponent } from '@components/shared/covariance-graphic/covariance-graphic.component';
 import { DocsModalComponent } from '@components/shared/docs-modal/docs-modal.component';
 import { PolarizationGraphicComponent } from '@components/shared/polarization-graphic/polarization-graphic.component';
-import { CategoryType, DatasetNode, GDALCategory, GDALDataset } from '@models';
+import { CategoryType, DatasetNode, GDALCategory } from '@models';
 import {
   GdalFormats,
   GdalOptions,
@@ -57,6 +57,8 @@ import {
   GdalCustomizeMenuComponent,
   GdalCustomizeDialogData,
 } from '../gdal-customize-menu.component';
+import { KeyValuePipe } from '@angular/common';
+import { TypeSafeMatTreeNodeDefDirective } from './gdal-customize-dialog-typing.directive';
 
 interface GdalConfigModel {
   selectedDatasets: string[];
@@ -107,6 +109,8 @@ interface GdalConfigModel {
     CopyToClipboardComponent,
     PolarizationGraphicComponent,
     CovarianceGraphicComponent,
+    KeyValuePipe,
+    TypeSafeMatTreeNodeDefDirective,
   ],
   templateUrl: './gdal-customize-dialog.component.html',
   styleUrl: './gdal-customize-dialog.component.scss',
@@ -370,14 +374,6 @@ machine urs.earthdata.nasa.gov
         ['VH', 'VV'],
       ];
     }
-  }
-
-  getActivePolarizations(polarizations: Record<string, GDALDataset>): string[] {
-    return Object.entries(polarizations)
-      .filter(([_, dataset]) =>
-        this.gdalConfigForm.selectedDatasets().value().includes(dataset.path),
-      )
-      .map(([polarization, _]) => polarization);
   }
 
   hoverPolarizations = signal<string[]>([]);

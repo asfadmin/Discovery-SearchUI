@@ -42,8 +42,10 @@
           [dataSource]="datasets"
           [childrenAccessor]="childrenAccessor"
         >
-          <mat-tree-node *matTreeNodeDef="let node_any" matTreeNodePadding>
-            @let node = enforceDatasetNode(node_any);
+          <mat-tree-node
+            *matTreeNodeDef="let node; tree: tree"
+            matTreeNodePadding
+          >
             <div class="dataset-toggle-container">
               @if (
                 node.kind === 'covariance_grid' ||
@@ -206,18 +208,27 @@
                   <div class="flex-grow"></div>
                   @if (node.kind === 'polarization_grid') {
                     @for (
-                      polarization of getActivePolarizations(
-                        node.value.polarizations
-                      );
+                      polarization of node.value.polarizations | keyvalue;
                       track polarization
                     ) {
-                      <app-polarization-graphic
-                        [polarization]="polarization"
-                        class="polarization-graphic"
-                        (mouseenter)="registerHoverPolarization(polarization)"
-                        (mouseleave)="deregisterHoverPolarization(polarization)"
-                      >
-                      </app-polarization-graphic>
+                      @if (
+                        gdalConfigForm
+                          .selectedDatasets()
+                          .value()
+                          .includes(polarization.value.path)
+                      ) {
+                        <app-polarization-graphic
+                          [polarization]="polarization.key"
+                          class="polarization-graphic"
+                          (mouseenter)="
+                            registerHoverPolarization(polarization.key)
+                          "
+                          (mouseleave)="
+                            deregisterHoverPolarization(polarization.key)
+                          "
+                        >
+                        </app-polarization-graphic>
+                      }
                     }
                   }
                   @if (node.kind === 'covariance_grid') {
@@ -278,12 +289,10 @@
             </div>
           </mat-tree-node>
           <mat-tree-node
-            *matTreeNodeDef="let node_any; when: hasChild"
+            *matTreeNodeDef="let node; when: hasChild; tree: tree"
             matTreeNodePadding
             matTreeNodeToggle
-            [cdkTreeNodeTypeaheadLabel]="node_any.value"
           >
-            @let node = enforceDatasetNode(node_any);
             @if (node.kind === 'category') {
               <div class="hover dataset-category-node">
                 <button
