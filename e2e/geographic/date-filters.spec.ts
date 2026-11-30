@@ -31,6 +31,9 @@ test('Set Start and End Date', { tag: '@visual' }, async ({ page }) => {
 
   await expect(startDate).toHaveValue('1/1/2015');
   await expect(endDate).toHaveValue('1/31/2015');
+  await expect(page).toHaveURL(
+    /start=2015-01-01T00:00:00Z&end=2015-01-31T23:59:59Z/,
+  );
 });
 
 test('Clamp End Date to Start', async ({ page }) => {
