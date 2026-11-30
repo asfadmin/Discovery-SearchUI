@@ -15,10 +15,10 @@
       matInput
       name="startInput"
       formControlName="StartDateControl"
-      [value]="startDate()"
+      [value]="pickerStartDate()"
       (dateChange)="onStartDateChange($event)"
-      [min]="minDate()"
-      [max]="maxDate()"
+      [min]="pickerMinDate()"
+      [max]="pickerMaxDate()"
       [matDatepicker]="startDatePicker"
       class="clickable"
     />
@@ -45,10 +45,10 @@
       matInput
       name="endInput"
       formControlName="EndDateControl"
-      [value]="endDate()"
+      [value]="pickerEndDate()"
       (dateChange)="onEndDateChange($event)"
-      [min]="minDate()"
-      [max]="maxDate()"
+      [min]="pickerMinDate()"
+      [max]="pickerMaxDate()"
       [matDatepicker]="endDatePicker"
     />
     <mat-hint>{{ getDateFormatString() }}</mat-hint>
