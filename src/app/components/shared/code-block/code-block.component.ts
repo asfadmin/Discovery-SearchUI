@@ -21,7 +21,10 @@ import { CopyToClipboardComponent } from '../copy-to-clipboard';
 import 'prismjs/components/prism-bash';
 import 'prismjs/components/prism-python';
 
-type CodeTab = { key: string; value: string | undefined };
+interface CodeTab {
+  key: string;
+  value: string | undefined;
+}
 
 @Component({
   selector: 'app-code-block',

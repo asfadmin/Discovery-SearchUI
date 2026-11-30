@@ -1,3 +1,4 @@
+import { KeyValuePipe } from '@angular/common';
 import {
   Component,
   inject,
@@ -57,7 +58,6 @@ import {
   GdalCustomizeMenuComponent,
   GdalCustomizeDialogData,
 } from '../gdal-customize-menu.component';
-import { KeyValuePipe } from '@angular/common';
 import { TypeSafeMatTreeNodeDefDirective } from './gdal-customize-dialog-typing.directive';
 
 interface GdalConfigModel {
