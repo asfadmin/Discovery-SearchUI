@@ -164,9 +164,7 @@
       <g transform="matrix(.99204 0 0 .99204 83.386 -3.3139)" stroke-width="8">
         <g
           id="Y-HV"
-          [style.display]="
-            ['HV', 'VH'].includes(yPolarization()) ? 'inline' : 'none'
-          "
+          [style.display]="yhvDisplay()"
           transform="translate(-107.75,-45.76)"
           stroke-linejoin="round"
         >
@@ -306,7 +304,7 @@
         </g>
         <g
           id="Y-V"
-          [style.display]="yPolarization() === 'VV' ? 'inline' : 'none'"
+          [style.display]="yvvDisplay()"
           transform="translate(-107.75,-45.904)"
           stroke="#e27300"
           stroke-linejoin="round"
@@ -332,7 +330,7 @@
         </g>
         <g
           id="Y-H"
-          [style.display]="yPolarization() === 'HH' ? 'inline' : 'none'"
+          [style.display]="yhhDisplay()"
           transform="translate(-107.75,-45.904)"
           stroke="#236192"
           stroke-linejoin="round"
@@ -367,7 +365,7 @@
         />
         <path
           id="Y-V_RECEIVE"
-          [style.display]="yPolarization()[1] === 'V' ? 'inline' : 'none'"
+          [style.display]="yvReceiveDisplay()"
           d="m360.1 142.87-17.377 8.3119-21.695-45.177"
           marker-end="url(#marker277)"
           stroke="#e27300"
@@ -375,7 +373,7 @@
         />
         <path
           id="Y-V_TRANSMIT"
-          [style.display]="yPolarization()[0] === 'V' ? 'inline' : 'none'"
+          [style.display]="yvTransmitDisplay()"
           d="m421.36 278.95-8.6781 21.951 17.692 41.932"
           marker-end="url(#ArrowWideRounded)"
           stroke="#e27300"
@@ -383,7 +381,7 @@
         />
         <path
           id="Y-H_RECEIVE"
-          [style.display]="yPolarization()[1] === 'H' ? 'inline' : 'none'"
+          [style.display]="yhReceiveDisplay()"
           d="m321.03 106.26 22.716 47.474 10.21 0.76572"
           marker-start="url(#ArrowWideRounded)"
           stroke="#236192"
@@ -391,7 +389,7 @@
         />
         <path
           id="Y-H_TRANSMIT"
-          [style.display]="yPolarization()[0] === 'H' ? 'inline' : 'none'"
+          [style.display]="yhTransmitDisplay()"
           d="m423.91 294.78-11.305 5.2852 17.555 43.239"
           marker-end="url(#marker283)"
           stroke="#236192"
@@ -403,9 +401,7 @@
           id="X-HV"
           transform="translate(-107.75,-45.76)"
           stroke-linejoin="round"
-          [style.display]="
-            ['HV', 'VH'].includes(xPolarization()) ? 'inline' : 'none'
-          "
+          [style.display]="xhvDisplay()"
         >
           <path
             d="m490.29 211.78c-12.33-5.838-25.28-10.284-38.056-15.032"
@@ -543,7 +539,7 @@
         </g>
         <g
           id="X-V"
-          [style.display]="xPolarization() === 'VV' ? 'inline' : 'none'"
+          [style.display]="xvvDisplay()"
           transform="translate(-107.75,-45.904)"
           stroke="#e27300"
           stroke-linejoin="round"
@@ -569,7 +565,7 @@
         </g>
         <g
           id="X-H"
-          [style.display]="xPolarization() === 'HH' ? 'inline' : 'none'"
+          [style.display]="xhhDisplay()"
           transform="translate(-107.75,-45.904)"
           stroke="#236192"
           stroke-linejoin="round"
@@ -604,7 +600,7 @@
         />
         <path
           id="X-V_RECEIVE"
-          [style.display]="xPolarization()[1] === 'V' ? 'inline' : 'none'"
+          [style.display]="xvReceiveDisplay()"
           d="m360.1 142.87-17.377 8.3119-21.695-45.177"
           marker-end="url(#marker277)"
           stroke="#e27300"
@@ -612,7 +608,7 @@
         />
         <path
           id="X-V_TRANSMIT"
-          [style.display]="xPolarization()[0] === 'V' ? 'inline' : 'none'"
+          [style.display]="xvTransmitDisplay()"
           d="m421.36 278.95-8.6781 21.951 17.692 41.932"
           marker-end="url(#ArrowWideRounded)"
           stroke="#e27300"
@@ -620,7 +616,7 @@
         />
         <path
           id="X-H_RECEIVE"
-          [style.display]="xPolarization()[1] === 'H' ? 'inline' : 'none'"
+          [style.display]="xhReceiveDisplay()"
           d="m321.03 106.26 22.716 47.474 10.21 0.76572"
           marker-start="url(#ArrowWideRounded)"
           stroke="#236192"
@@ -628,7 +624,7 @@
         />
         <path
           id="X-H_TRANSMIT"
-          [style.display]="xPolarization()[0] === 'H' ? 'inline' : 'none'"
+          [style.display]="xhTransmitDisplay()"
           d="m423.91 294.78-11.305 5.2852 17.555 43.239"
           marker-end="url(#marker283)"
           stroke="#236192"
