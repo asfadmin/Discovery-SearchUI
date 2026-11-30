@@ -1,6 +1,6 @@
-import { KeyValuePipe } from '@angular/common';
 import {
   Component,
+  ComponentRef,
   computed,
   effect,
   ElementRef,
@@ -21,12 +21,16 @@ import { CopyToClipboardComponent } from '../copy-to-clipboard';
 import 'prismjs/components/prism-bash';
 import 'prismjs/components/prism-python';
 
+interface CodeTab {
+  key: string;
+  value: string | undefined;
+}
+
 @Component({
   selector: 'app-code-block',
   imports: [
     CopyToClipboardComponent,
     TranslateModule,
-    KeyValuePipe,
     MatButtonToggleGroup,
     MatButtonToggle,
     FormsModule,
@@ -37,20 +41,26 @@ import 'prismjs/components/prism-python';
 export class CodeBlockComponent {
   codeDescription = input<string>();
   codeContent = input<string | string[]>();
-  codeContentByTab = input<Record<string, string | undefined>>();
-  defaultTab = input<string>();
+  codeContentByTab = input<CodeTab[]>();
+  defaultTab = input<number>(0);
   copyPrompt = input<string>('COPY_TO_CLIPBOARD');
   copyMessage = input<string>('COPIED_TO_CLIPBOARD');
   language = input.required<string>();
   isCommand = input<boolean>(false);
 
+  copyButton = viewChild<ComponentRef<CopyToClipboardComponent> | null>(
+    'clipboard',
+  );
   codeBlock = viewChild<ElementRef | null>('codeBlock');
-  currentTab = signal<string>('');
+  currentTab = signal<number>(0);
   codeValue = computed<string>(() =>
-    [this.codeContent() ?? this.codeContentByTab()[this.currentTab()]]
+    [this.codeContent() ?? this.codeContentByTab()[this.currentTab()].value]
       .flat()
       .join('\n'),
   );
+  copied = this.copyButton()
+    ? this.copyButton().instance.copied.asReadonly()
+    : false;
 
   constructor() {
     effect(() => {
