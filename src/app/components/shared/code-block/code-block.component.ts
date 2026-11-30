@@ -21,6 +21,8 @@ import { CopyToClipboardComponent } from '../copy-to-clipboard';
 import 'prismjs/components/prism-bash';
 import 'prismjs/components/prism-python';
 
+type CodeTab = { key: string; value: string | undefined };
+
 @Component({
   selector: 'app-code-block',
   imports: [
@@ -36,7 +38,7 @@ import 'prismjs/components/prism-python';
 export class CodeBlockComponent {
   codeDescription = input<string>();
   codeContent = input<string | string[]>();
-  codeContentByTab = input<{ key: string; value: string | undefined }[]>();
+  codeContentByTab = input<CodeTab[]>();
   defaultTab = input<number>(0);
   copyPrompt = input<string>('COPY_TO_CLIPBOARD');
   copyMessage = input<string>('COPIED_TO_CLIPBOARD');
