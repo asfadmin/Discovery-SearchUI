@@ -1,23 +1,47 @@
-<div>
-  @if (loadingJobs()) {
-    Loading Jobs...
-  } @else {
-    @for (job of jobs(); track job.jobID) {
-      <div>
-        <div>
-          <button (click)="getJob(job)">Load Links</button>
-          {{ job.serviceName }} - {{ job.status }} ({{ job.labels }})
-        </div>
-        @if (job.links.length > 1) {
-          @for (link of job.links; track link.href) {
-            <ul>
-              <li>
-                <a href="link.href">{{ link.title }} ({{ link.type }})</a>
-              </li>
-            </ul>
-          }
-        }
-      </div>
+<div class="harmony-jobs">
+  <header class="jobs-header">
+    <app-token-input (valueChange)="store.setToken($event)" />
+  </header>
+
+  <main class="jobs-list">
+    @if (loadingJobs()) {
+      <div class="loading-message">Loading Jobs...</div>
     }
-  }
+
+    <mat-nav-list>
+      @for (job of jobs(); track job.jobID) {
+        <mat-list-item (click)="getJob(job)">
+          <span class="job">
+            <span class="job-info">
+              <span matListItemTitle>
+                <b>{{ job.createdAt | date }}</b>
+              </span>
+              <span matListItemLine>{{ job.serviceName }}</span>
+            </span>
+
+            <span class="job-actions">
+              <mat-chip>{{ job.status }}</mat-chip>
+            </span>
+          </span>
+        </mat-list-item>
+
+        @if (job.links.length > 1) {
+          <ul class="job-links">
+            @for (link of job.links; track link.href) {
+              <li>
+                <a [href]="link.href" target="_blank" rel="noopener">
+                  <span class="link-title">{{ link.title }}</span>
+                  <span class="link-type">{{ link.type }}</span>
+                </a>
+              </li>
+            }
+          </ul>
+        }
+      }
+    </mat-nav-list>
+  </main>
+
+  <footer class="jobs-footer">
+    <span>{{ jobs().length }} jobs</span>
+  </footer>
 </div>

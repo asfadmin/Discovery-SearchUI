@@ -8,7 +8,7 @@ import { MatInputModule } from '@angular/material/input';
   imports: [FormsModule, MatFormFieldModule, MatInputModule],
   template: `
     <mat-form-field appearance="outline">
-      <mat-label>Token</mat-label>
+      <mat-label>Bearer Token</mat-label>
       <input
         matInput
         [ngModel]="value()"
@@ -17,9 +17,15 @@ import { MatInputModule } from '@angular/material/input';
         spellcheck="false"
       />
     </mat-form-field>
+
     <a href="https://urs.earthdata.nasa.gov/profile" target="_blank"
       >EDL Profile</a
     >
+  `,
+  styles: `
+    a {
+      padding: 0.5em;
+    }
   `,
 })
 export class TokenInputComponent {

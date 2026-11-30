@@ -43,7 +43,7 @@ export const HarmonyStore = signalStore(
   withMethods((store, harmony = inject(HarmonyService)) => ({
     setToken: (token: string | null) =>
       patchState(store, token ? { token } : { token, jobs: [] }),
-    getJobs: rxMethod<string | null>(
+    loadJobs: rxMethod<string | null>(
       pipe(
         debounceTime(300),
         distinctUntilChanged(),
@@ -52,8 +52,11 @@ export const HarmonyStore = signalStore(
         switchMap((token) =>
           harmony.getJobs$(token).pipe(
             tapResponse({
-              next: (resp) =>
-                patchState(store, { jobs: resp.jobs, isLoading: false }),
+              next: (resp) => {
+                const jobs = resp.jobs;
+                console.log(jobs);
+                patchState(store, { jobs, isLoading: false });
+              },
               error: (err) => {
                 patchState(store, { jobs: [], isLoading: false });
                 console.error(err);
@@ -87,6 +90,6 @@ export const HarmonyStore = signalStore(
     ),
   })),
   withHooks({
-    onInit: ({ getJobs, token }) => getJobs(token),
+    onInit: ({ loadJobs, token }) => loadJobs(token),
   }),
 );
