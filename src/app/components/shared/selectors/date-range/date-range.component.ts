@@ -7,6 +7,7 @@ import {
   effect,
   input,
   output,
+  computed,
 } from '@angular/core';
 import {
   UntypedFormGroup,
@@ -84,6 +85,13 @@ export class DateRangeComponent implements OnInit, OnDestroy {
   readonly startDateError = output<void>();
   readonly endDateError = output<void>();
 
+  readonly pickerMinDate = computed(() => this.toPickerDate(this.minDate()));
+  readonly pickerMaxDate = computed(() => this.toPickerDate(this.maxDate()));
+  readonly pickerStartDate = computed(() =>
+    this.toPickerDate(this.startDate()),
+  );
+  readonly pickerEndDate = computed(() => this.toPickerDate(this.endDate()));
+
   public startDateErrors$ = new Subject<void>();
   public endDateErrors$ = new Subject<void>();
   public invalidDateError$ = new Subject<UntypedFormControl>();
@@ -94,11 +102,13 @@ export class DateRangeComponent implements OnInit, OnDestroy {
   public breakpoint: models.Breakpoints;
   public breakpoints = models.Breakpoints;
   public currentLanguage = this.store$.selectSignal(uiStore.getCurrentLanguage);
+
   constructor() {
     effect(() => {
       this.setCalLang(this.currentLanguage());
     });
   }
+
   ngOnInit(): void {
     this.screenSize.breakpoint$.subscribe(
       (breakpoint) => (this.breakpoint = breakpoint),
@@ -106,14 +116,14 @@ export class DateRangeComponent implements OnInit, OnDestroy {
 
     this.dateAdapter.setLocale(moment.locale());
 
-    const startDate = this.startDate();
+    const startDate = this.pickerStartDate();
     // eslint-disable-next-line no-constant-binary-expression
     if (!!startDate && startDate !== new Date()) {
       this.dateRangeForm.patchValue({
         StartDateControl: startDate,
       });
     }
-    const endDate = this.endDate();
+    const endDate = this.pickerEndDate();
     if (endDate) {
       this.dateRangeForm.patchValue({
         EndDateControl: endDate,
@@ -139,7 +149,7 @@ export class DateRangeComponent implements OnInit, OnDestroy {
       return;
     }
 
-    const momentDate = moment(new Date(e.value)).set({ h: 0 });
+    const momentDate = moment(new Date(e.value)).utc(true).startOf('day');
     const date = this.toJSDate(momentDate);
     this.newStart.emit(date);
   }
@@ -174,12 +184,16 @@ export class DateRangeComponent implements OnInit, OnDestroy {
   }
 
   private endDateFormat(date: Date) {
-    const endDate = moment(new Date(date)).set({ h: 23, m: 59, s: 59 });
+    const endDate = moment(new Date(date)).utc(true).endOf('day');
     return this.toJSDate(endDate);
   }
 
   private toJSDate(date: moment.Moment) {
     return new Date(date.toDate());
+  }
+
+  private toPickerDate(date: Date) {
+    return date ? moment.utc(date).local(true).toDate() : date;
   }
 
   private handleDateErrors(): void {
