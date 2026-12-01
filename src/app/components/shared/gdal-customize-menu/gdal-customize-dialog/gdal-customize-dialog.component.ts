@@ -1,4 +1,3 @@
-import { KeyValuePipe } from '@angular/common';
 import {
   Component,
   inject,
@@ -16,12 +15,7 @@ import {
   pattern,
 } from '@angular/forms/signals';
 import { MatButton, MatIconButton } from '@angular/material/button';
-import {
-  MatButtonToggle,
-  MatButtonToggleGroup,
-} from '@angular/material/button-toggle';
 import { MatCheckbox } from '@angular/material/checkbox';
-import { MatPseudoCheckbox } from '@angular/material/core';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 import { MatExpansionModule } from '@angular/material/expansion';
 import { MatIcon } from '@angular/material/icon';
@@ -38,10 +32,7 @@ import { TranslateModule } from '@ngx-translate/core';
 
 import { CodeBlockComponent } from '@components/shared/code-block/code-block.component';
 import { CopyToClipboardComponent } from '@components/shared/copy-to-clipboard';
-import { CovarianceGraphicComponent } from '@components/shared/covariance-graphic/covariance-graphic.component';
 import { DocsModalComponent } from '@components/shared/docs-modal/docs-modal.component';
-import { PolarizationGraphicComponent } from '@components/shared/polarization-graphic/polarization-graphic.component';
-import { CategoryType, DatasetNode, GDALCategory } from '@models';
 import {
   GdalFormats,
   GdalOptions,
@@ -58,7 +49,7 @@ import {
   GdalCustomizeMenuComponent,
   GdalCustomizeDialogData,
 } from '../gdal-customize-menu.component';
-import { TypeSafeMatTreeNodeDefDirective } from './gdal-customize-dialog-typing.directive';
+import { DatasetSelectorComponent } from './dataset-selector/dataset-selector.component';
 
 interface GdalConfigModel {
   selectedDatasets: string[];
@@ -84,11 +75,8 @@ interface GdalConfigModel {
 @Component({
   selector: 'app-gdal-customize-dialog',
   imports: [
-    MatPseudoCheckbox,
     TranslateModule,
     MatExpansionModule,
-    MatButtonToggleGroup,
-    MatButtonToggle,
     MatTooltip,
     MatCheckbox,
     MatFormField,
@@ -107,10 +95,7 @@ interface GdalConfigModel {
     DocsModalComponent,
     CodeBlockComponent,
     CopyToClipboardComponent,
-    PolarizationGraphicComponent,
-    CovarianceGraphicComponent,
-    KeyValuePipe,
-    TypeSafeMatTreeNodeDefDirective,
+    DatasetSelectorComponent,
   ],
   templateUrl: './gdal-customize-dialog.component.html',
   styleUrl: './gdal-customize-dialog.component.scss',
@@ -118,7 +103,6 @@ interface GdalConfigModel {
 export class GdalCustomizeDialogComponent {
   readonly dialogRef = inject(MatDialogRef<GdalCustomizeMenuComponent>);
   readonly data = inject<GdalCustomizeDialogData>(MAT_DIALOG_DATA);
-  datasets = this.toAngularMaterialTree(this.data.datasets);
   gdalService = inject(GdalService);
   outputFormats = GDAL_FORMATS;
   outputOSList = GDAL_OS;
@@ -337,60 +321,6 @@ machine urs.earthdata.nasa.gov
     }
 
     return 'Unix';
-  }
-
-  childrenAccessor = (node: DatasetNode) =>
-    node.kind === 'category' ? node.children : [];
-
-  hasChild = (_: number, node: DatasetNode) =>
-    node.kind === 'category' && node.children.length > 0;
-
-  enforceDatasetNode(node: any): DatasetNode {
-    return node as DatasetNode;
-  }
-
-  toAngularMaterialTree(datasets: GDALCategory): DatasetNode[] {
-    return datasets
-      .pruneEmptyCategories()
-      .toDisplayTree()
-      .removeFrivolousNodes()
-      .removeTopLevelCategories()
-      .getNodes();
-  }
-
-  categoryTypeToGrid(type: CategoryType): string[][] {
-    if (type === 'covariance_grid') {
-      return [
-        ['HHHH', 'HHHV', 'HHVH', 'HHVV'],
-        ['', 'HVHV', 'HVVH', 'HVVV'],
-        ['', '', 'VHVH', 'VHVV'],
-        ['', '', '', 'VVVV'],
-      ];
-    }
-
-    if (type === 'polarization_grid') {
-      return [
-        ['HH', 'HV'],
-        ['VH', 'VV'],
-      ];
-    }
-  }
-
-  hoverPolarizations = signal<string[]>([]);
-
-  registerHoverPolarization(polarization: string) {
-    this.hoverPolarizations.update((currentHoverPolarizations) => [
-      ...currentHoverPolarizations,
-      polarization,
-    ]);
-  }
-
-  deregisterHoverPolarization(polarization: string) {
-    this.hoverPolarizations.update((currentHoverPolarizations) =>
-      currentHoverPolarizations.filter(
-        (hoverPolarization) => hoverPolarization != polarization,
-      ),
-    );
   }
 
   constructor() {
