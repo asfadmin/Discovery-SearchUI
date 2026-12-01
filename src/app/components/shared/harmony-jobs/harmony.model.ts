@@ -26,4 +26,13 @@ export interface HarmonyJob {
   steps: string;
   updatedAt: string;
   username: string;
+  state?: 'loading' | 'loaded' | 'error';
+}
+
+export interface HarmonyPagination {
+  first: HarmonyLink;
+  prev: HarmonyLink;
+  self: HarmonyLink;
+  next: HarmonyLink;
+  last: HarmonyLink;
 }

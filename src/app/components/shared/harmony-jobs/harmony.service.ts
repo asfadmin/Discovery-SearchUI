@@ -23,6 +23,18 @@ export class HarmonyService {
     );
   }
 
+  getPage$(pageUrl: string, token: string): Observable<HarmonyJobsResp> {
+    const headers = new HttpHeaders({
+      Accept: 'application/json',
+      Authorization: `Bearer ${token}`,
+    });
+
+    return this.http.get<HarmonyJobsResp>(pageUrl, {
+      headers,
+      withCredentials: false,
+    });
+  }
+
   getJob$(jobId: string, token: string): Observable<HarmonyJob> {
     const headers = new HttpHeaders({
       Accept: 'application/json',

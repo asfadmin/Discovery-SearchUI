@@ -20,7 +20,11 @@
             </span>
 
             <span class="job-actions">
-              <mat-chip>{{ job.status }}</mat-chip>
+              @if (job?.state === 'loading') {
+                <mat-chip>Loading...</mat-chip>
+              } @else {
+                <mat-chip>{{ job.status }}</mat-chip>
+              }
             </span>
           </span>
         </mat-list-item>
@@ -42,6 +46,30 @@
   </main>
 
   <footer class="jobs-footer">
-    <span>{{ jobs().length }} jobs</span>
+    @if (!loadingJobs()) {
+      @if (links(); as paginator) {
+        <div>
+          @if (paginator.first; as first) {
+            <button (click)="loadPage(first)">First</button>
+          }
+          @if (paginator.prev; as prev) {
+            <button (click)="loadPage(prev)">Previous</button>
+          }
+        </div>
+        <div>
+          {{ paginator.self.title }}
+        </div>
+
+        <div>
+          @if (paginator.next; as next) {
+            <button (click)="loadPage(next)">Next</button>
+          }
+
+          @if (paginator.last; as last) {
+            <button (click)="loadPage(last)">Last</button>
+          }
+        </div>
+      }
+    }
   </footer>
 </div>
