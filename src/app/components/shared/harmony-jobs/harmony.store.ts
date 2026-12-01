@@ -45,7 +45,7 @@ export const HarmonyStore = signalStore(
   withState(initialState),
   withComputed((store) => ({
     areJobsLoading: computed(() => store.token() && store.isLoading()),
-    links: computed<HarmonyPagination>(() => {
+    paginator: computed<HarmonyPagination>(() => {
       const links = store.pageLinks();
 
       if (links.length === 0) {
@@ -96,7 +96,7 @@ export const HarmonyStore = signalStore(
       }
 
       try {
-        patchState(store, { isLoading: true });
+        patchState(store, { isLoading: true, jobs: [], pageLinks: [] });
         const resp = await firstValueFrom(
           harmony.getPage$(pageLink.href, token),
         );

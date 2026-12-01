@@ -24,8 +24,8 @@ export class HarmonyJobsComponent {
 
     return jobs;
   });
-  links = computed(() => {
-    const links = this.store.links();
+  paginator = computed(() => {
+    const links = this.store.paginator();
     console.log(links);
     return links;
   });
