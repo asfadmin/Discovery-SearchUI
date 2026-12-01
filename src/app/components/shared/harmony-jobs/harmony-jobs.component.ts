@@ -19,16 +19,8 @@ export class HarmonyJobsComponent {
   harmony = inject(HarmonyService);
   store = inject(HarmonyStore);
 
-  jobs = computed(() => {
-    const jobs = this.store.jobs();
-
-    return jobs;
-  });
-  paginator = computed(() => {
-    const links = this.store.paginator();
-    console.log(links);
-    return links;
-  });
+  jobs = computed(() => this.store.jobs());
+  paginator = computed(() => this.store.paginator());
   loadingJobs = computed(() => this.store.areJobsLoading());
 
   async getJob(job: HarmonyJob) {
