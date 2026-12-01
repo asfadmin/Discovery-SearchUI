@@ -211,7 +211,7 @@ export class BridgeSubmitDialogComponent {
     const subset = this.wktValidForSubset() ? this.wkt() : null;
 
     const { frame_number, relative_orbit, orbit_direction } = this.data;
-    const stackId = `${frame_number}_${orbit_direction}_${relative_orbit}`;
+    const stackId = `${relative_orbit}_${orbit_direction}_${frame_number}`;
 
     const job_parameters: BridgeJobParamters = {
       start_date: this.toYmd(startDate),
