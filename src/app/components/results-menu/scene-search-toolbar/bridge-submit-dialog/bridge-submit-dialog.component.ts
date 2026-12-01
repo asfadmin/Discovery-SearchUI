@@ -210,7 +210,6 @@ export class BridgeSubmitDialogComponent {
 
     const subset = this.wktValidForSubset() ? this.wkt() : null;
 
-    
     const { frame_number, relative_orbit, orbit_direction } = this.data;
     const stackId = `${frame_number}_${orbit_direction}_${relative_orbit}`;
 
