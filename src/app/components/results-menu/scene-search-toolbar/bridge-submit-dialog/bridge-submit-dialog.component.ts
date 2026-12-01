@@ -50,12 +50,8 @@ interface BridgeJobParamters {
   start_date: string;
   // End date of CV calculation in YYYY-MM-DD format. (min: nisar launch day, max: today)
   end_date: string;
-  // NISAR relative orbit number. minimum: 1, maximum: 173
-  relative_orbit: number;
-  // A = Ascending, D = Descending
-  orbit_direction: 'A' | 'D';
-  // NISAR track frame number containing scene. minimum: 1, maximum: 176
-  frame_number: number;
+  //NISAR stack ID, joining of relative orbit, orbit direction, and frame number
+  stack_id: string;
   // Polarization of input granules to use.
   pol: 'HHHH';
   // Geographic subset of the granules to use, in the format of a WKT string.
@@ -214,15 +210,13 @@ export class BridgeSubmitDialogComponent {
 
     const subset = this.wktValidForSubset() ? this.wkt() : null;
 
-    const { frame_number, relative_orbit, orbit_direction } = this.data;
+    const stackId = this.data.join('_');
 
     const job_parameters: BridgeJobParamters = {
       start_date: this.toYmd(startDate),
       end_date: this.toYmd(endDate),
       cv_threshold: cvThreshold,
-      relative_orbit,
-      orbit_direction,
-      frame_number,
+      stack_id: stackId,
       subset,
       pol: 'HHHH',
       crop_area: true,
