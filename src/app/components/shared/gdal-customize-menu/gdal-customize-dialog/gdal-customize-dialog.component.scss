@@ -1,56 +1,9 @@
 @use '@angular/material' as mat;
 @use 'asf-theme-variables' as *;
 
-:host {
-  @include themify($themes) {
-    color: themed('light-black');
-  }
-
-  overflow: hidden auto;
-}
-
-.exit-button {
-  position: absolute;
-  top: 0;
-  right: 0.4em;
-  z-index: 10;
-}
-
 .error {
   @include themify($themes) {
     color: themed('err');
-  }
-}
-
-.step-card.expanded {
-  padding: 0.1em 0.5em 1em;
-}
-
-.step-card-content {
-  padding: 0 1em;
-}
-
-.step-card-content.dataset-selector {
-  padding: 0;
-}
-
-.step-card {
-  padding: 0 0.5em;
-  margin: 0.5em 0;
-  border-radius: 15px;
-  box-shadow: 0 0 5px rgb(0 0 0 / 30%);
-}
-
-.header-container {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  padding: 0.5em;
-  margin: 0.5em;
-
-  .subheader-container {
-    padding: 0;
-    margin: 0;
   }
 }
 
@@ -58,18 +11,6 @@
   @include themify($themes) {
     color: themed('dark-secondary-text');
   }
-}
-
-.error {
-  @include themify($themes) {
-    color: themed('err');
-  }
-}
-
-.gdal-export-wrapper {
-  height: 100%;
-  padding: 1em;
-  overflow-x: hidden;
 }
 
 h1 {
@@ -112,10 +53,6 @@ h3 {
   margin: 0;
   overflow: visible;
   text-wrap: nowrap;
-}
-
-.options-list-card {
-  flex-shrink: 1;
 }
 
 .output-type {
@@ -161,12 +98,6 @@ h3 {
   display: flex;
 }
 
-.gdal-output-list {
-  display: flex;
-  flex-direction: column;
-  gap: 1em;
-}
-
 .filename {
   flex-grow: 1;
   min-width: 80%;
@@ -185,18 +116,4 @@ h3 {
 
 .short {
   width: 15ch;
-}
-
-.footer {
-  @include themify($themes) {
-    background-color: themed('background-white');
-  }
-
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  justify-content: space-between;
-  padding: 1em;
-  margin-top: 1em;
-  box-shadow: 0 -10px 10px -5px rgb(0 0 0 / 15%);
 }

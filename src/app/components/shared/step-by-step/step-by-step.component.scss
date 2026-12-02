@@ -1,0 +1,56 @@
+@use '@angular/material' as mat;
+@use 'asf-theme-variables' as *;
+
+.gdal-export-wrapper {
+  height: 100%;
+  padding: 1em;
+  overflow-x: hidden;
+}
+
+.exit-button {
+  position: absolute;
+  top: 0;
+  right: 0.4em;
+  z-index: 10;
+}
+
+.footer {
+  @include themify($themes) {
+    background-color: themed('background-white');
+  }
+
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1em;
+  margin-top: 1em;
+  box-shadow: 0 -10px 10px -5px rgb(0 0 0 / 15%);
+
+  position: sticky;
+  bottom: 0;
+}
+
+:host {
+  @include themify($themes) {
+    color: themed('light-black');
+  }
+
+  display: flex;
+  flex-direction: column;
+
+  overflow: hidden auto;
+
+  height: 100%;
+}
+
+.step-list {
+  display: flex;
+  flex-direction: column;
+  padding: 0 1em;
+}
+
+.flex-grow {
+  flex-grow: 1;
+  max-height: 100%;
+}

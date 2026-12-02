@@ -1,392 +1,345 @@
-<div class="gdal-export-wrapper">
-  <span class="exit-button">
-    <button
-      matIconButton
-      (click)="dialogRef.close()"
-      [aria-label]="'CLOSE' | translate"
+<app-step-by-step>
+  <app-step-by-step-header>
+    {{ 'EXPORT_GDAL' | translate }}
+    <span class="subtitle">
+      <app-docs-modal
+        class="subtitle"
+        text="DOCUMENTATION"
+        url="https://nisar-docs.asf.alaska.edu/vertex#vertex-gdal-snippet-exporter"
+      ></app-docs-modal>
+    </span>
+  </app-step-by-step-header>
+
+  <app-step
+    #datasetSelector
+    [fieldTree]="gdalConfigForm.selectedDatasets"
+    errorType="info"
+  >
+    <span class="step-header">1. {{ 'SELECT_DATASETS' | translate }}</span>
+    <app-dataset-selector
+      [datasetField]="gdalConfigForm.selectedDatasets"
+      [datasets]="data.datasets"
+    ></app-dataset-selector>
+  </app-step>
+
+  <app-step
+    #outputOptions
+    [fieldTree]="gdalConfigForm.configureOptions"
+    [predecessor]="datasetSelector"
+    class="no-bottom-padding"
+  >
+    <span class="step-header"
+      >2. {{ 'CONFIGURE_GDAL_OPTIONS' | translate }}</span
     >
-      <mat-icon fontIcon="close"></mat-icon>
-    </button>
-  </span>
-  <h1>{{ 'EXPORT_GDAL' | translate }}</h1>
-  <span class="subtitle">
-    <app-docs-modal
-      class="subtitle"
-      text="DOCUMENTATION"
-      url="https://nisar-docs.asf.alaska.edu/vertex#vertex-gdal-snippet-exporter"
-    ></app-docs-modal>
-  </span>
-  <div class="dataset-list-card step-card expanded">
-    <div class="header-container">
-      <h2>1. {{ 'SELECT_DATASETS' | translate }}</h2>
-      <span class="flex-grow"></span>
-      @for (error of gdalConfigForm.selectedDatasets().errors(); track error) {
-        <p class="gdal-dataset-error info">{{ error.message | translate }}</p>
-      }
-      <mat-icon
-        [fontIcon]="this.datasetSelected() ? 'check' : 'info'"
-        [matTooltip]="datasetSelectedTooltip() | translate"
-        [class.info]="!this.datasetSelected()"
-      ></mat-icon>
+    <div class="header-container subheader-container">
+      <h3>{{ 'CONFIGURE_GEOSPATIAL_OPTIONS' | translate }}</h3>
     </div>
-    <div class="step-card-content dataset-selector">
-      <app-dataset-selector
-        [datasetField]="gdalConfigForm.selectedDatasets"
-        [datasets]="data.datasets"
-      ></app-dataset-selector>
-    </div>
-  </div>
-
-  <div
-    class="options-list-card step-card"
-    [class.expanded]="this.datasetSelected()"
-    [matTooltip]="
-      (!this.datasetSelected() ? 'SELECT_A_DATASET_TO_CONTINUE' : null)
-        | translate
-    "
-  >
-    <div class="header-container">
-      <h2>2. {{ 'CONFIGURE_GDAL_OPTIONS' | translate }}</h2>
-      <span class="flex-grow"></span>
-      <mat-icon
-        [fontIcon]="this.configureIcon()"
-        [class.error]="this.configureError()"
-      ></mat-icon>
-    </div>
-    <div class="step-card-content">
-      @if (this.datasetSelected()) {
-        <div class="header-container subheader-container">
-          <h3>{{ 'CONFIGURE_GEOSPATIAL_OPTIONS' | translate }}</h3>
-        </div>
-        <div class="options-list">
-          <span class="option reproject">
-            <mat-form-field>
-              <mat-label> {{ 'REPROJECT' | translate }}</mat-label>
-              <input
-                class="reproject"
-                matInput
-                [matTooltip]="'REPROJECT_TOOLTIP' | translate"
-                [formField]="gdalConfigForm.geospatial.selectedProjection"
-              />
-              @for (
-                error of gdalConfigForm.geospatial
-                  .selectedProjection()
-                  .errors();
-                track error
-              ) {
-                <mat-error class="error-overflow">
-                  {{ error.message | translate }}
-                </mat-error>
-              }
-            </mat-form-field>
-          </span>
-          <span class="option checkbox">
-            <mat-checkbox
-              [formField]="gdalConfigForm.geospatial.cropToAOI"
-              [matTooltip]="
-                !gdalService.isCropToAOIAvailable()
-                  ? ('CROP_TO_AOI_DISABLED' | translate)
-                  : ('CROP_TO_AOI_TOOLTIP' | translate)
-              "
-              >{{
-                (gdalService.isCropToAOIAvailable()
-                  ? 'CROP_TO_AOI'
-                  : 'CROP_TO_WKT_POLYGON_STRING'
-                ) | translate
-              }}</mat-checkbox
-            >
-          </span>
-          @if (
-            gdalService.isCropToAOIAvailable() ||
-            gdalConfigForm.geospatial.cropToAOI().value()
+    <div class="options-list">
+      <span class="option reproject">
+        <mat-form-field>
+          <mat-label> {{ 'REPROJECT' | translate }}</mat-label>
+          <input
+            class="reproject"
+            matInput
+            [matTooltip]="'REPROJECT_TOOLTIP' | translate"
+            [formField]="
+              gdalConfigForm.configureOptions.geospatial.selectedProjection
+            "
+          />
+          @for (
+            error of gdalConfigForm.configureOptions.geospatial
+              .selectedProjection()
+              .errors();
+            track error
           ) {
-            <span class="option cutline">
-              <mat-form-field>
-                <mat-label>{{ 'AREA_OF_INTEREST_WKT' | translate }}</mat-label>
-                <input
-                  matInput
-                  disabledInteractive
-                  [matTooltip]="enableCutlineWKTString() | translate"
-                  [formField]="gdalConfigForm.geospatial.cutlineWKT"
-                />
-                @for (
-                  error of gdalConfigForm.geospatial.cutlineWKT().errors();
-                  track error
-                ) {
-                  <mat-error> {{ error.message | translate }}</mat-error>
-                }
-              </mat-form-field>
-            </span>
+            <mat-error class="error-overflow">
+              {{ error.message | translate }}
+            </mat-error>
           }
-        </div>
-        <div class="header-container subheader-container">
-          <h3>{{ 'CONFIGURE_GDAL_OUTPUTFILE' | translate }}</h3>
-        </div>
-        <div class="options-list">
-          <span class="option short">
-            <mat-form-field>
-              <mat-label> {{ 'OUTPUT_FORMAT' | translate }}</mat-label>
-              <mat-select
-                [formField]="gdalConfigForm.output.format"
-                [matTooltip]="'OUTPUT_FORMAT_TOOLTIP' | translate"
-              >
-                @for (format of outputFormats; track format) {
-                  <mat-option [value]="format">
-                    {{ format.toUpperCase() | translate }}
-                  </mat-option>
-                }
-              </mat-select>
-            </mat-form-field>
-          </span>
-          <span class="option filename">
-            <mat-form-field>
-              <mat-label class="filename">
-                {{ 'OUTPUT_FILENAME' | translate }}</mat-label
-              >
-              <input
-                matInput
-                [formField]="gdalConfigForm.output.filename"
-                [matTooltip]="
-                  (gdalConfigForm.output.filename().disabled()
-                    ? 'OUTPUT_FILENAME_TOOLTIP_DISABLED'
-                    : 'OUTPUT_FILENAME_TOOLTIP'
-                  ) | translate
-                "
-              />
-            </mat-form-field>
-          </span>
-        </div>
-        <div class="header-container subheader-container">
-          <h3>{{ 'CONFIGURE_GDAL_ENVIRONMENT' | translate }}</h3>
-        </div>
-        <span class="flex-grow"></span>
-        <div class="options-list">
-          <span class="option short">
-            <mat-form-field>
-              <mat-label> {{ 'GDAL_VERSION' | translate }}</mat-label>
-              <mat-select
-                [formField]="gdalConfigForm.environment.gdalVersion"
-                [matTooltip]="'GDAL_313_ADMONITION' | translate"
-              >
-                @for (version of gdalVersions; track version) {
-                  <mat-option [value]="version"> {{ version }} </mat-option>
-                }
-              </mat-select>
-            </mat-form-field>
-          </span>
-          <span class="option">
-            <mat-form-field>
-              <mat-label> {{ 'OUTPUT_OS' | translate }}</mat-label>
-              <mat-select
-                [formField]="gdalConfigForm.environment.os"
-                [matTooltip]="'OUTPUT_OS_TOOLTIP' | translate"
-              >
-                @for (os of outputOSList; track os) {
-                  <mat-option [value]="os"> {{ os }} </mat-option>
-                }
-              </mat-select>
-            </mat-form-field>
-          </span>
-          <span class="option checkbox">
-            <mat-checkbox
-              [formField]="gdalConfigForm.environment.minimalCommand"
+        </mat-form-field>
+      </span>
+      <span class="option checkbox">
+        <mat-checkbox
+          [formField]="gdalConfigForm.configureOptions.geospatial.cropToAOI"
+          [matTooltip]="
+            !gdalService.isCropToAOIAvailable()
+              ? ('CROP_TO_AOI_DISABLED' | translate)
+              : ('CROP_TO_AOI_TOOLTIP' | translate)
+          "
+          >{{
+            (gdalService.isCropToAOIAvailable()
+              ? 'CROP_TO_AOI'
+              : 'CROP_TO_WKT_POLYGON_STRING'
+            ) | translate
+          }}</mat-checkbox
+        >
+      </span>
+      @if (
+        gdalService.isCropToAOIAvailable() ||
+        gdalConfigForm.configureOptions.geospatial.cropToAOI().value()
+      ) {
+        <span class="option cutline">
+          <mat-form-field>
+            <mat-label>{{ 'AREA_OF_INTEREST_WKT' | translate }}</mat-label>
+            <input
+              matInput
               disabledInteractive
-              [matTooltip]="
-                gdalConfigForm.environment.minimalCommand().disabled()
-                  ? ('MINIMAL_COMMAND_IS_DISABLED' | translate)
-                  : ('MINIMAL_COMMAND_TOOLTIP' | translate)
+              [matTooltip]="enableCutlineWKTString() | translate"
+              [formField]="
+                gdalConfigForm.configureOptions.geospatial.cutlineWKT
               "
-            >
-              {{ 'MINIMAL_COMMAND' | translate }}
-            </mat-checkbox>
-          </span>
-          <span class="option checkbox">
-            <mat-checkbox
-              [formField]="gdalConfigForm.environment.nisarDriver"
-              disabledInteractive
-              [matTooltip]="
-                gdalConfigForm.environment.nisarDriver().disabled()
-                  ? ('JPL_NISAR_DRIVER_IS_DISABLED' | translate)
-                  : ('JPL_NISAR_DRIVER_TOOLTIP' | translate)
-              "
-            >
-              {{ 'JPL_NISAR_DRIVER' | translate }}
-            </mat-checkbox>
-          </span>
-        </div>
+            />
+            @for (
+              error of gdalConfigForm.configureOptions.geospatial
+                .cutlineWKT()
+                .errors();
+              track error
+            ) {
+              <mat-error> {{ error.message | translate }}</mat-error>
+            }
+          </mat-form-field>
+        </span>
       }
     </div>
-  </div>
-
-  <div
-    class="gdal-configure-card step-card"
-    [class.expanded]="datasetSelected() && !configureError()"
-    [matTooltip]="cardErrorTooltip() | translate"
-  >
-    <div class="header-container">
-      <h2>3. {{ 'CONFIGURE_ENVIRONMENT' | translate }}</h2>
-      <span class="flex-grow"></span>
-      <mat-icon
-        [fontIcon]="
-          this.datasetSelected() ? 'keyboard_arrow_down' : 'keyboard_arrow_up'
-        "
-      ></mat-icon>
+    <div class="header-container subheader-container">
+      <h3>{{ 'CONFIGURE_GDAL_OUTPUTFILE' | translate }}</h3>
     </div>
-    <div class="step-card-content">
-      @if (this.datasetSelected() && !this.configureError()) {
-        @if (gdalConfigForm.environment.nisarDriver().value()) {
-          <p>
-            {{ 'JPL_NISAR_DRIVER_HELP_BODY' | translate }}
-            <app-docs-modal
-              class="info-text"
-              text="JPL_NISAR_DRIVER_HELP_LINK"
-              url="https://nisar-docs.asf.alaska.edu/gdal/#jpl-nisar-hdf5-gdal-plugin"
-            ></app-docs-modal>
-          </p>
-          <app-code-block
-            [isCommand]="true"
-            [codeContentByTab]="[
-              {
-                key: 'INSTALL_VIA_CONDA',
-                value:
-                  'conda install -c nisar-forge -c conda-forge gdal-driver-nisar',
-              },
-              {
-                key: 'INSTALL_VIA_MAMBA',
-                value:
-                  'mamba install -c nisar-forge -c conda-forge gdal-driver-nisar',
-              },
-              {
-                key: 'INSTALL_VIA_MICROMAMBA',
-                value:
-                  'micromamba install -c nisar-forge -c conda-forge gdal-driver-nisar',
-              },
-              {
-                key: 'INSTALL_VIA_PIXI',
-                value:
-                  'pixi global install -c nisar-forge -c conda-forge gdal-driver-nisar',
-              },
-            ]"
-            copyPrompt="COPY_TO_CLIPBOARD"
-            copyMessage="COPIED_TO_CLIPBOARD"
-            language="bash"
+    <div class="options-list">
+      <span class="option short">
+        <mat-form-field>
+          <mat-label> {{ 'OUTPUT_FORMAT' | translate }}</mat-label>
+          <mat-select
+            [formField]="gdalConfigForm.configureOptions.output.format"
+            [matTooltip]="'OUTPUT_FORMAT_TOOLTIP' | translate"
           >
-          </app-code-block>
-        } @else if (gdalConfigForm.environment.os().value() === 'Unix') {
-          <p>{{ 'INSTALL_GDAL' | translate }}</p>
-          <app-code-block
-            [isCommand]="true"
-            [codeContentByTab]="[
-              {
-                key: 'INSTALL_VIA_CONDA',
-                value: 'conda install -c conda-forge gdal',
-              },
-              {
-                key: 'INSTALL_VIA_MAMBA',
-                value: 'mamba install -c conda-forge gdal',
-              },
-              {
-                key: 'INSTALL_VIA_MICROMAMBA',
-                value: 'micromamba install -c conda-forge gdal',
-              },
-              {
-                key: 'INSTALL_VIA_PIXI',
-                value: 'pixi global install -c conda-forge gdal',
-              },
-              { key: 'INSTALL_VIA_APT', value: 'sudo apt install gdal-bin' },
-              { key: 'INSTALL_VIA_PACMAN', value: 'sudo pacman -S gdal' },
-              { key: 'RUN_VIA_NIX', value: 'nix-shell -p gdal' },
-            ]"
-            copyPrompt="COPY_TO_CLIPBOARD"
-            copyMessage="COPIED_TO_CLIPBOARD"
-            language="bash"
+            @for (format of outputFormats; track format) {
+              <mat-option [value]="format">
+                {{ format.toUpperCase() | translate }}
+              </mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+      </span>
+      <span class="option filename">
+        <mat-form-field>
+          <mat-label class="filename">
+            {{ 'OUTPUT_FILENAME' | translate }}</mat-label
           >
-          </app-code-block>
-        } @else {
-          <p>
-            {{ 'INSTALL_GDAL_WINDOWS' | translate }}
-            <app-docs-modal
-              class="info-text"
-              text="INSTALL_GDAL_WINDOWS_LINK"
-              url="https://nisar-docs.asf.alaska.edu/gdal#installing-gdal"
-            ></app-docs-modal>
-          </p>
-        }
-        <p>{{ 'SETUP_NETRC' | translate }}</p>
-        <app-code-block
-          [codeDescription]="`${homeDirectory()}/.netrc`"
-          [codeContent]="netrcContent"
-          copyPrompt="EXPORT_NETRC_CLIPBOARD"
-          copyMessage="EXPORTED_NETRC_CLIPBOARD"
-          language="bash"
+          <input
+            matInput
+            [formField]="gdalConfigForm.configureOptions.output.filename"
+            [matTooltip]="
+              (gdalConfigForm.configureOptions.output.filename().disabled()
+                ? 'OUTPUT_FILENAME_TOOLTIP_DISABLED'
+                : 'OUTPUT_FILENAME_TOOLTIP'
+              ) | translate
+            "
+          />
+        </mat-form-field>
+      </span>
+    </div>
+    <div class="header-container subheader-container">
+      <h3>{{ 'CONFIGURE_GDAL_ENVIRONMENT' | translate }}</h3>
+    </div>
+    <span class="flex-grow"></span>
+    <div class="options-list">
+      <span class="option short">
+        <mat-form-field>
+          <mat-label> {{ 'GDAL_VERSION' | translate }}</mat-label>
+          <mat-select
+            [formField]="
+              gdalConfigForm.configureOptions.environment.gdalVersion
+            "
+            [matTooltip]="'GDAL_313_ADMONITION' | translate"
+          >
+            @for (version of gdalVersions; track version) {
+              <mat-option [value]="version"> {{ version }} </mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+      </span>
+      <span class="option">
+        <mat-form-field>
+          <mat-label> {{ 'OUTPUT_OS' | translate }}</mat-label>
+          <mat-select
+            [formField]="gdalConfigForm.configureOptions.environment.os"
+            [matTooltip]="'OUTPUT_OS_TOOLTIP' | translate"
+          >
+            @for (os of outputOSList; track os) {
+              <mat-option [value]="os"> {{ os }} </mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+      </span>
+      <span class="option checkbox">
+        <mat-checkbox
+          [formField]="
+            gdalConfigForm.configureOptions.environment.minimalCommand
+          "
+          disabledInteractive
+          [matTooltip]="
+            gdalConfigForm.configureOptions.environment
+              .minimalCommand()
+              .disabled()
+              ? ('MINIMAL_COMMAND_IS_DISABLED' | translate)
+              : ('MINIMAL_COMMAND_TOOLTIP' | translate)
+          "
         >
-        </app-code-block>
+          {{ 'MINIMAL_COMMAND' | translate }}
+        </mat-checkbox>
+      </span>
+      <span class="option checkbox">
+        <mat-checkbox
+          [formField]="gdalConfigForm.configureOptions.environment.nisarDriver"
+          disabledInteractive
+          [matTooltip]="
+            gdalConfigForm.configureOptions.environment.nisarDriver().disabled()
+              ? ('JPL_NISAR_DRIVER_IS_DISABLED' | translate)
+              : ('JPL_NISAR_DRIVER_TOOLTIP' | translate)
+          "
+        >
+          {{ 'JPL_NISAR_DRIVER' | translate }}
+        </mat-checkbox>
+      </span>
+    </div>
+  </app-step>
 
-        @if (gdalConfigForm.environment.minimalCommand().value()) {
-          <p>{{ 'SETUP_GDALRC' | translate }}</p>
-          <app-code-block
-            [codeDescription]="`${homeDirectory()}/.gdal/gdalrc`"
-            [codeContent]="gdalRC()"
-            copyPrompt="EXPORT_GDALRC_CLIPBOARD"
-            copyMessage="EXPORTED_GDALRC_CLIPBOARD"
-            language="bash"
-          >
-          </app-code-block>
-        }
-
-        <div><br /></div>
+  <app-step #configureEnvironment [predecessor]="outputOptions">
+    <span class="step-header"
+      >3. {{ 'CONFIGURE_ENVIRONMENT' | translate }}</span
+    >
+    @if (gdalConfigForm.configureOptions.environment.nisarDriver().value()) {
+      <p>
+        {{ 'JPL_NISAR_DRIVER_HELP_BODY' | translate }}
         <app-docs-modal
           class="info-text"
-          text="EXPORT_GDAL_HELP_LINK"
+          text="JPL_NISAR_DRIVER_HELP_LINK"
+          url="https://nisar-docs.asf.alaska.edu/gdal/#jpl-nisar-hdf5-gdal-plugin"
+        ></app-docs-modal>
+      </p>
+      <app-code-block
+        [isCommand]="true"
+        [codeContentByTab]="[
+          {
+            key: 'INSTALL_VIA_CONDA',
+            value:
+              'conda install -c nisar-forge -c conda-forge gdal-driver-nisar',
+          },
+          {
+            key: 'INSTALL_VIA_MAMBA',
+            value:
+              'mamba install -c nisar-forge -c conda-forge gdal-driver-nisar',
+          },
+          {
+            key: 'INSTALL_VIA_MICROMAMBA',
+            value:
+              'micromamba install -c nisar-forge -c conda-forge gdal-driver-nisar',
+          },
+          {
+            key: 'INSTALL_VIA_PIXI',
+            value:
+              'pixi global install -c nisar-forge -c conda-forge gdal-driver-nisar',
+          },
+        ]"
+        copyPrompt="COPY_TO_CLIPBOARD"
+        copyMessage="COPIED_TO_CLIPBOARD"
+        language="bash"
+      >
+      </app-code-block>
+    } @else if (
+      gdalConfigForm.configureOptions.environment.os().value() === 'Unix'
+    ) {
+      <p>{{ 'INSTALL_GDAL' | translate }}</p>
+      <app-code-block
+        [isCommand]="true"
+        [codeContentByTab]="[
+          {
+            key: 'INSTALL_VIA_CONDA',
+            value: 'conda install -c conda-forge gdal',
+          },
+          {
+            key: 'INSTALL_VIA_MAMBA',
+            value: 'mamba install -c conda-forge gdal',
+          },
+          {
+            key: 'INSTALL_VIA_MICROMAMBA',
+            value: 'micromamba install -c conda-forge gdal',
+          },
+          {
+            key: 'INSTALL_VIA_PIXI',
+            value: 'pixi global install -c conda-forge gdal',
+          },
+          { key: 'INSTALL_VIA_APT', value: 'sudo apt install gdal-bin' },
+          { key: 'INSTALL_VIA_PACMAN', value: 'sudo pacman -S gdal' },
+          { key: 'RUN_VIA_NIX', value: 'nix-shell -p gdal' },
+        ]"
+        copyPrompt="COPY_TO_CLIPBOARD"
+        copyMessage="COPIED_TO_CLIPBOARD"
+        language="bash"
+      >
+      </app-code-block>
+    } @else {
+      <p>
+        {{ 'INSTALL_GDAL_WINDOWS' | translate }}
+        <app-docs-modal
+          class="info-text"
+          text="INSTALL_GDAL_WINDOWS_LINK"
           url="https://nisar-docs.asf.alaska.edu/gdal#installing-gdal"
         ></app-docs-modal>
-      }
-    </div>
-  </div>
-  @if (gdalConfigForm.output.type().value() === 'gdal') {
-    <div
-      class="gdal-output-card step-card"
-      [class.expanded]="this.datasetSelected() && !this.configureError()"
-      [matTooltip]="cardErrorTooltip() | translate"
+      </p>
+    }
+    <p>{{ 'SETUP_NETRC' | translate }}</p>
+    <app-code-block
+      [codeDescription]="`${homeDirectory()}/.netrc`"
+      [codeContent]="netrcContent"
+      copyPrompt="EXPORT_NETRC_CLIPBOARD"
+      copyMessage="EXPORTED_NETRC_CLIPBOARD"
+      language="bash"
     >
-      <div class="header-container">
-        <h2>4. {{ 'RUN_GDAL_SNIPPET' | translate }}</h2>
-        <span class="flex-grow"></span>
-        <mat-icon
-          [fontIcon]="
-            this.datasetSelected() ? 'keyboard_arrow_down' : 'keyboard_arrow_up'
-          "
-        ></mat-icon>
-      </div>
-      @if (this.datasetSelected() && !this.configureError()) {
-        <div class="gdal-output-list">
-          <app-code-block
-            [codeDescription]="'GDAL_COMMAND_DESCRIPTION' | translate"
-            [codeContent]="gdalCommand()"
-            copyPrompt="EXPORT_GDAL_CLIPBOARD"
-            copyMessage="EXPORTED_GDAL_CLIPBOARD"
-            [isCommand]="true"
-            language="bash"
-          >
-          </app-code-block>
-        </div>
-      }
-    </div>
-  }
-</div>
+    </app-code-block>
 
-<div class="footer">
+    @if (gdalConfigForm.configureOptions.environment.minimalCommand().value()) {
+      <p>{{ 'SETUP_GDALRC' | translate }}</p>
+      <app-code-block
+        [codeDescription]="`${homeDirectory()}/.gdal/gdalrc`"
+        [codeContent]="gdalRC()"
+        copyPrompt="EXPORT_GDALRC_CLIPBOARD"
+        copyMessage="EXPORTED_GDALRC_CLIPBOARD"
+        language="bash"
+      >
+      </app-code-block>
+    }
+
+    <div><br /></div>
+    <app-docs-modal
+      class="info-text"
+      text="EXPORT_GDAL_HELP_LINK"
+      url="https://nisar-docs.asf.alaska.edu/gdal#installing-gdal"
+    ></app-docs-modal>
+  </app-step>
+
+  <app-step [predecessor]="configureEnvironment">
+    <span class="step-header">4. {{ 'RUN_GDAL_SNIPPET' | translate }}</span>
+    <div class="gdal-output-list">
+      <app-code-block
+        [codeDescription]="'GDAL_COMMAND_DESCRIPTION' | translate"
+        [codeContent]="gdalCommand()"
+        copyPrompt="EXPORT_GDAL_CLIPBOARD"
+        copyMessage="EXPORTED_GDAL_CLIPBOARD"
+        [isCommand]="true"
+        language="bash"
+      >
+      </app-code-block>
+    </div>
+  </app-step>
+
   @if (gdalConfigForm.selectedDatasets().value()) {
     <app-copy-to-clipboard
       [prompt]="'EXPORT_GDAL_CLIPBOARD' | translate"
       [message]="'EXPORTED_GDAL_CLIPBOARD' | translate"
       [value]="gdalCommand()"
+      class="footer-extras"
     >
     </app-copy-to-clipboard>
-  } @else {
-    <div></div>
   }
-  <button matButton (click)="dialogRef.close()">
-    <h2>{{ 'CLOSE' | translate }}</h2>
-  </button>
-</div>
+</app-step-by-step>
