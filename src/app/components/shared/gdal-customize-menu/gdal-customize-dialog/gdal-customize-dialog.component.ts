@@ -31,6 +31,9 @@ import { TranslateModule } from '@ngx-translate/core';
 import { CodeBlockComponent } from '@components/shared/code-block/code-block.component';
 import { CopyToClipboardComponent } from '@components/shared/copy-to-clipboard';
 import { DocsModalComponent } from '@components/shared/docs-modal/docs-modal.component';
+import { StepComponent } from '@components/shared/step-by-step/step/step.component';
+import { StepByStepHeaderComponent } from '@components/shared/step-by-step/step-by-step-header/step-by-step-header.component';
+import { StepByStepComponent } from '@components/shared/step-by-step/step-by-step.component';
 import {
   GdalFormats,
   GdalOptions,
@@ -45,9 +48,6 @@ import {
 
 import { GdalCustomizeDialogData } from '../gdal-customize-menu.component';
 import { DatasetSelectorComponent } from './dataset-selector/dataset-selector.component';
-import { StepByStepComponent } from '@components/shared/step-by-step/step-by-step.component';
-import { StepByStepHeaderComponent } from '@components/shared/step-by-step/step-by-step-header/step-by-step-header.component';
-import { StepComponent } from '@components/shared/step-by-step/step/step.component';
 
 interface GdalConfigModel {
   selectedDatasets: string[];
