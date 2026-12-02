@@ -247,7 +247,7 @@ export function datasetsForGDALProduct(product: GdalProductInfo): GDALCategory {
               [
                 {
                   path: `//science/LSAR/GUNW/grids/frequencyA/unwrappedInterferogram/${polarization}/ionospherePhaseScreen`,
-                  name: `Frequency A ${polarization} Unwrapped Ionosphere Phase Screen`,
+                  name: `Frequency A ${polarization} Unwrapped Ionosphere Phase Screen Uncertainty`,
                   type: 'Float32',
                   ancillary: true,
                   polarization: polarization,
@@ -256,7 +256,7 @@ export function datasetsForGDALProduct(product: GdalProductInfo): GDALCategory {
               'polarization_grid',
               {
                 path: `//science/LSAR/GUNW/grids/frequencyA/unwrappedInterferogram/<POLARIZATION>/ionospherePhaseScreen`,
-                name: `Frequency A Unwrapped Ionosphere Phase Screen`,
+                name: `Frequency A Unwrapped Ionosphere Phase Screen Uncertainty`,
                 type: 'Float32',
                 ancillary: true,
               },
