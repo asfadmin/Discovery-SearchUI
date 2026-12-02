@@ -11,10 +11,13 @@
   left: -50px;
   min-width: 200px;
   padding: 15px;
-  background-color: white;
-  border: 1px solid #ccc;
   border-radius: 10px;
   box-shadow: 0 1px 4px rgb(0 0 0 / 20%);
+
+  @include themify($themes) {
+    background-color: themed('background-white');
+    border: 1px solid themed('dark-dividers');
+  }
 }
 
 .hidden {
