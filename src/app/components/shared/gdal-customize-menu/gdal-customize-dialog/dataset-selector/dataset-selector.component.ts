@@ -14,6 +14,7 @@ import { PolarizationGraphicComponent } from '@components/shared/polarization-gr
 import { CategoryType, DatasetNode, GDALCategory } from '@models';
 
 import { TypeSafeMatTreeNodeDefDirective } from './angular-material-tree-typing.directive';
+import { DatasetInfoComponent } from './dataset-info/dataset-info.component';
 
 @Component({
   selector: 'app-dataset-selector',
@@ -30,6 +31,7 @@ import { TypeSafeMatTreeNodeDefDirective } from './angular-material-tree-typing.
     TypeSafeMatTreeNodeDefDirective,
     FormField,
     MatIconButton,
+    DatasetInfoComponent,
   ],
   templateUrl: './dataset-selector.component.html',
   styleUrl: './dataset-selector.component.scss',

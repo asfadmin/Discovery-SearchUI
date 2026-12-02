@@ -108,15 +108,6 @@
   font-style: italic;
 }
 
-.gdal-dataset-info {
-  display: flex;
-  flex-shrink: 1;
-  flex-flow: row wrap;
-  gap: 0 0.5em;
-  align-items: center;
-  min-width: 0;
-}
-
 .gdal-dataset {
   box-sizing: border-box;
   display: flex;
@@ -186,50 +177,6 @@
   display: flex;
   flex-direction: column;
   width: 100%;
-}
-
-.gdal-dataset-name {
-  flex-shrink: 1;
-  min-width: 0;
-  max-width: 100%;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.gdal-dataset-chip {
-  @include themify($themes) {
-    color: themed('dark-primary-text');
-  }
-
-  max-width: 100%;
-  height: fit-content;
-  padding: 0 0.4em;
-  text-overflow: ellipsis;
-  font-size: 0.75rem;
-  font-style: italic;
-  white-space: nowrap;
-  background: rgb(0 0 0 / 7.5%);
-  border-radius: 5px;
-  box-shadow:
-    0 2px 5px rgb(0 0 0 / 30%),
-    0 -1px 2px rgb(0 0 0 / 15%);
-}
-
-.gdal-dataset-path {
-  @include themify($themes) {
-    color: themed('dark-secondary-text');
-  }
-
-  flex-shrink: 1;
-  min-width: 0;
-  max-width: 100%;
-  padding-left: 1em;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  font-size: 0.75rem;
-  text-align: right;
-  white-space: nowrap;
 }
 
 .gdal-dataset-check {

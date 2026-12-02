@@ -18,25 +18,9 @@
           <div class="polarization-container">
             <div class="polarization-card">
               <div class="gdal-dataset">
-                <div class="gdal-dataset-info">
-                  <span class="gdal-dataset-name">{{
-                    node.value.dataset.name
-                  }}</span>
-                  @if (node.value.dataset.type) {
-                    <span class="gdal-dataset-chip">{{
-                      node.value.dataset.type
-                    }}</span>
-                  }
-                  @if (node.value.dataset.unit) {
-                    <span class="gdal-dataset-chip">{{
-                      node.value.dataset.unit
-                    }}</span>
-                  }
-                  <span class="flex-break"></span>
-                  <span class="gdal-dataset-path">{{
-                    node.value.dataset.path
-                  }}</span>
-                </div>
+                <app-dataset-info
+                  [dataset]="node.value.dataset"
+                ></app-dataset-info>
               </div>
               <div class="dataset-polarization-selector-container">
                 <div class="polarization-grid-vertical-container">
@@ -197,17 +181,7 @@
                     : 'unchecked'
                 "
               />
-              <div class="gdal-dataset-info">
-                <span class="gdal-dataset-name">{{ node.value.name }}</span>
-                @if (node.value.type) {
-                  <span class="gdal-dataset-chip">{{ node.value.type }}</span>
-                }
-                @if (node.value.unit) {
-                  <span class="gdal-dataset-chip">{{ node.value.unit }}</span>
-                }
-                <span class="flex-break"></span>
-                <span class="gdal-dataset-path">{{ node.value.path }}</span>
-              </div>
+              <app-dataset-info [dataset]="node.value"> </app-dataset-info>
             </div>
           </mat-button-toggle>
         }
