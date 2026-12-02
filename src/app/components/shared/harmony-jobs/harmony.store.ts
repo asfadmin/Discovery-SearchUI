@@ -7,8 +7,10 @@ import {
   patchState,
   withHooks,
   withComputed,
+  withProps,
 } from '@ngrx/signals';
 import { rxMethod } from '@ngrx/signals/rxjs-interop';
+import { Store } from '@ngrx/store';
 import {
   debounceTime,
   distinctUntilChanged,
@@ -19,6 +21,9 @@ import {
   tap,
 } from 'rxjs';
 
+import { AppState } from '@store';
+import * as userStore from '@store/user';
+
 import { HarmonyJob, HarmonyLink, HarmonyPagination } from './harmony.model';
 import { HarmonyService } from './harmony.service';
 
@@ -26,7 +31,6 @@ interface HarmonyState {
   jobs: HarmonyJob[];
   pageLinks: HarmonyLink[];
   curr: string | null;
-  token: string | null;
   isLoading: boolean;
   loadedJobs: Set<string>;
 }
@@ -36,13 +40,17 @@ const initialState: HarmonyState = {
   pageLinks: [],
   curr: null,
   loadedJobs: new Set<string>(),
-  token: null,
   isLoading: false,
 };
 
 export const HarmonyStore = signalStore(
   { providedIn: 'root' },
   withState(initialState),
+  withProps(() => ({
+    token: inject<Store<AppState>>(Store).selectSignal(
+      userStore.getUserEDLToken,
+    ),
+  })),
   withComputed((store) => ({
     areJobsLoading: computed(() => store.token() && store.isLoading()),
     paginator: computed<HarmonyPagination>(() => {
@@ -65,8 +73,6 @@ export const HarmonyStore = signalStore(
     }),
   })),
   withMethods((store, harmony = inject(HarmonyService)) => ({
-    setToken: (token: string | null) =>
-      patchState(store, token ? { token } : { token, jobs: [] }),
     loadJobs: rxMethod<string | null>(
       pipe(
         debounceTime(300),

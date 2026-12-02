@@ -1,33 +1,12 @@
-import { DatePipe } from '@angular/common';
-import { Component, computed, inject } from '@angular/core';
-import { MatChipsModule } from '@angular/material/chips';
-import { MatListModule } from '@angular/material/list';
+import { Component } from '@angular/core';
 
-import { TokenInputComponent } from 'src/app/token-input.component';
-
-import { HarmonyJob, HarmonyLink } from './harmony.model';
-import { HarmonyService } from './harmony.service';
-import { HarmonyStore } from './harmony.store';
+import { HarmonyJobsListComponent } from './harmony-jobs-list/harmony-jobs-list.component';
+import { HarmonyJobsPaginatorComponent } from './harmony-jobs-paginator/harmony-jobs-paginator.component';
 
 @Component({
   selector: 'app-harmony-jobs',
-  imports: [TokenInputComponent, DatePipe, MatListModule, MatChipsModule],
+  imports: [HarmonyJobsListComponent, HarmonyJobsPaginatorComponent],
   templateUrl: './harmony-jobs.component.html',
   styleUrl: './harmony-jobs.component.scss',
 })
-export class HarmonyJobsComponent {
-  harmony = inject(HarmonyService);
-  store = inject(HarmonyStore);
-
-  jobs = computed(() => this.store.jobs());
-  paginator = computed(() => this.store.paginator());
-  loadingJobs = computed(() => this.store.areJobsLoading());
-
-  async getJob(job: HarmonyJob) {
-    await this.store.getJob(job.jobID);
-  }
-
-  async loadPage(page: HarmonyLink) {
-    await this.store.loadPage(page);
-  }
-}
+export class HarmonyJobsComponent {}
