@@ -37,10 +37,10 @@
     margin-bottom: 0;
   }
 
-  align-items: center;
   display: flex;
   flex-direction: column;
-  margin: 1em 0 2em 0;
+  align-items: center;
+  margin: 1em 0 2em;
 }
 
 .step-card-content {
@@ -50,10 +50,10 @@
 .header-container {
   display: flex;
   flex-direction: row;
+  gap: 0.5em;
   align-items: center;
   padding: 0.5em;
   margin: 0.5em;
-  gap: 0.5em;
 
   .subheader-container {
     padding: 0;

@@ -19,6 +19,8 @@
     background-color: themed('background-white');
   }
 
+  position: sticky;
+  bottom: 0;
   display: flex;
   flex-direction: row;
   align-items: center;
@@ -26,9 +28,6 @@
   padding: 1em;
   margin-top: 1em;
   box-shadow: 0 -10px 10px -5px rgb(0 0 0 / 15%);
-
-  position: sticky;
-  bottom: 0;
 }
 
 :host {
@@ -38,10 +37,8 @@
 
   display: flex;
   flex-direction: column;
-
-  overflow: hidden auto;
-
   height: 100%;
+  overflow: hidden auto;
 }
 
 .step-list {
