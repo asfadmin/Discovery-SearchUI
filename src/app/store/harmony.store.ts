@@ -31,7 +31,6 @@ interface HarmonyState {
   pageLinks: HarmonyLink[];
   curr: string | null;
   isLoading: boolean;
-  loadedJobs: Set<string>;
   labels: string[];
 }
 
@@ -39,7 +38,6 @@ const initialState: HarmonyState = {
   jobs: [],
   pageLinks: [],
   curr: null,
-  loadedJobs: new Set<string>(),
   isLoading: false,
   labels: [],
 };
@@ -88,7 +86,7 @@ export const HarmonyStore = signalStore(
 
     loadJobs: rxMethod<JobsQuery>(
       pipe(
-        debounceTime(300),
+        debounceTime(500),
         distinctUntilChanged(sameQuery),
         filter((q): q is JobsQuery & { token: string } => q.token !== null),
         tap(() => patchState(store, { isLoading: true })),

@@ -11,7 +11,8 @@ import { HarmonyJob, HarmonyJobsResp } from '@models';
 
 const HARMONY_JOBS_URL = 'https://harmony.earthdata.nasa.gov/jobs';
 
-// Angular's default codec leaves characters like , + & = unescaped in values.
+// Angular's default codec leaves characters like , + & = unescaped in values and get jobs escapes commas.
+// https://harmony.earthdata.nasa.gov/docs#getting-the-list-of-jobs-for-a-user
 const strictCodec: HttpParameterCodec = {
   encodeKey: (k) => encodeURIComponent(k),
   encodeValue: (v) => encodeURIComponent(v),
