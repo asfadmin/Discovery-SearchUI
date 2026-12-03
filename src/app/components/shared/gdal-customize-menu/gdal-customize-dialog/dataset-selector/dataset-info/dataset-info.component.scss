@@ -7,8 +7,8 @@
   max-width: 100%;
   overflow: hidden;
   text-overflow: ellipsis;
-  white-space: nowrap;
   font-weight: normal;
+  white-space: nowrap;
 }
 
 .gdal-dataset-chip {
@@ -55,8 +55,8 @@
 .gdal-dataset-row {
   display: flex;
   flex-shrink: 1;
-  align-items: center;
   gap: 0 0.5em;
+  align-items: center;
 }
 
 .flex-grow {

@@ -11,8 +11,8 @@ import { DatasetNode, GDALCategory } from '@models';
 
 import { TypeSafeMatTreeNodeDefDirective } from './angular-material-tree-typing.directive';
 import { DatasetInfoComponent } from './dataset-info/dataset-info.component';
-import { PolarizationSelectorComponent } from './polarization-selector/polarization-selector.component';
 import { DatasetToggleComponent } from './dataset-toggle/dataset-toggle.component';
+import { PolarizationSelectorComponent } from './polarization-selector/polarization-selector.component';
 
 @Component({
   selector: 'app-dataset-selector',

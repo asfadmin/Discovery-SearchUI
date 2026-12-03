@@ -1,13 +1,15 @@
-import { Component, input, signal } from '@angular/core';
-import { DatasetInfoComponent } from '../dataset-info/dataset-info.component';
-import { CategoryType, DatasetNode } from '@models';
-import { TranslatePipe } from '@ngx-translate/core';
-import { FieldTree, FormField } from '@angular/forms/signals';
-import { PolarizationGraphicComponent } from '@components/shared/polarization-graphic/polarization-graphic.component';
-import { CovarianceGraphicComponent } from '@components/shared/covariance-graphic/covariance-graphic.component';
 import { KeyValuePipe } from '@angular/common';
-import { DatasetToggleComponent } from '../dataset-toggle/dataset-toggle.component';
+import { Component, input, signal } from '@angular/core';
+import { FieldTree, FormField } from '@angular/forms/signals';
 import { MatFormFieldModule } from '@angular/material/form-field';
+import { TranslatePipe } from '@ngx-translate/core';
+
+import { CovarianceGraphicComponent } from '@components/shared/covariance-graphic/covariance-graphic.component';
+import { PolarizationGraphicComponent } from '@components/shared/polarization-graphic/polarization-graphic.component';
+import { CategoryType, DatasetNode } from '@models';
+
+import { DatasetInfoComponent } from '../dataset-info/dataset-info.component';
+import { DatasetToggleComponent } from '../dataset-toggle/dataset-toggle.component';
 
 @Component({
   selector: 'app-polarization-selector',

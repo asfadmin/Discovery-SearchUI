@@ -12,9 +12,9 @@
 
 .dataset-toggle {
   display: flex;
-  width: 100%;
-  align-items: center;
   gap: 0.75em;
+  align-items: center;
+  width: 100%;
 }
 
 .dataset-toggle.disabled {
