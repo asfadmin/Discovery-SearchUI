@@ -9,79 +9,8 @@ import { HarmonyStore } from '../harmony.store';
 @Component({
   selector: 'app-harmony-jobs-paginator',
   imports: [MatIconButton, MatIcon, MatTooltip],
-  template: `
-    <div class="jobs-footer">
-      @if (paginator(); as paginator) {
-        <div>
-          @if (paginator.first; as first) {
-            <button
-              mat-icon-button
-              matTooltip="First page"
-              aria-label="First page"
-              (click)="loadPage(first)"
-            >
-              <mat-icon>first_page</mat-icon>
-            </button>
-          }
-          @if (paginator.prev; as prev) {
-            <button
-              mat-icon-button
-              matTooltip="Previous page"
-              aria-label="Previous page"
-              (click)="loadPage(prev)"
-            >
-              <mat-icon>chevron_left</mat-icon>
-            </button>
-          }
-        </div>
-
-        <div>
-          {{ title() }}
-        </div>
-
-        <div>
-          @if (paginator.next; as next) {
-            <button
-              mat-icon-button
-              matTooltip="Next page"
-              aria-label="Next page"
-              (click)="loadPage(next)"
-            >
-              <mat-icon>chevron_right</mat-icon>
-            </button>
-          }
-
-          @if (paginator.last; as last) {
-            <button
-              mat-icon-button
-              matTooltip="Last page"
-              aria-label="Last page"
-              (click)="loadPage(last)"
-            >
-              <mat-icon>last_page</mat-icon>
-            </button>
-          }
-        </div>
-      }
-    </div>
-  `,
-  styles: `
-    .jobs-footer {
-      flex: none;
-      padding: 0.5em 1em;
-      display: flex;
-      flex-direction: row;
-      align-items: center;
-      justify-content: center;
-      gap: 1em;
-    }
-
-    .jobs-footer > div {
-      display: flex;
-      flex-direction: row;
-      align-items: center;
-    }
-  `,
+  templateUrl: 'harmony-jobs-paginator.component.html',
+  styleUrl: 'harmony-jobs-paginator.component.scss',
 })
 export class HarmonyJobsPaginatorComponent {
   store = inject(HarmonyStore);

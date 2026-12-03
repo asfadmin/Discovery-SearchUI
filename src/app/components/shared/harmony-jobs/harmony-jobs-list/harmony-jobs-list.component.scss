@@ -1,0 +1,46 @@
+.loading-message {
+  padding: 0.5em 0;
+}
+
+.job {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+
+.job-info {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.job-actions {
+  flex: none;
+}
+
+.job-links {
+  list-style: none;
+  margin: 0 0 0.75em 1em;
+  padding: 0 0 0 1em;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35em;
+}
+
+.job-links a {
+  display: flex;
+  justify-content: space-between;
+  gap: 1em;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.job-links a:hover {
+  text-decoration: underline;
+}
+
+.link-type {
+  flex: none;
+  font-size: 0.85em;
+}

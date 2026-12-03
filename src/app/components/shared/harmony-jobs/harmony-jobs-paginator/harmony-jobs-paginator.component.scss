@@ -1,0 +1,15 @@
+.jobs-footer {
+  flex: none;
+  padding: 0.5em 1em;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 1em;
+}
+
+.jobs-footer > div {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}

@@ -14,7 +14,7 @@ import { MatInputModule } from '@angular/material/input';
         [formField]="labelForm.text"
         placeholder="my-label, other-label"
       />
-      <mat-hint>Comma-separated</mat-hint>
+      <mat-hint>Comma-separated list</mat-hint>
     </mat-form-field>
   `,
 })
@@ -32,12 +32,17 @@ export class HarmonyLabelFilterComponent {
         .filter(Boolean);
 
       const curr = this.labels();
-      const unchanged =
-        next.length === curr.length && next.every((l, i) => l === curr[i]);
+      const unchanged = this.sameLabels(curr, next);
 
       if (!unchanged) {
         this.labels.set(next);
       }
     });
   }
+
+  sameLabels = (a: string[], b: string[]) => {
+    const sa = new Set(a);
+    const sb = new Set(b);
+    return sa.size === sb.size && [...sa].every((l) => sb.has(l));
+  };
 }
