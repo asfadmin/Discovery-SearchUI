@@ -3,9 +3,9 @@ import { Component, computed, inject } from '@angular/core';
 import { MatChipsModule } from '@angular/material/chips';
 import { MatListModule } from '@angular/material/list';
 
-import { HarmonyJob } from '../harmony.model';
-import { HarmonyService } from '../harmony.service';
-import { HarmonyStore } from '../harmony.store';
+import { HarmonyJob } from '@models';
+import { HarmonyService } from '@services';
+import { HarmonyStore } from '@store';
 
 @Component({
   selector: 'app-harmony-jobs-list',

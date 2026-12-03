@@ -21,11 +21,10 @@ import {
   tap,
 } from 'rxjs';
 
+import { HarmonyJob, HarmonyLink, HarmonyPagination } from '@models';
+import { HarmonyService } from '@services';
 import { AppState } from '@store';
 import * as userStore from '@store/user';
-
-import { HarmonyJob, HarmonyLink, HarmonyPagination } from './harmony.model';
-import { HarmonyService } from './harmony.service';
 
 interface HarmonyState {
   jobs: HarmonyJob[];

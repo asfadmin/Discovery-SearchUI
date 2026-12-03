@@ -3,8 +3,8 @@ import { MatIconButton } from '@angular/material/button';
 import { MatIcon } from '@angular/material/icon';
 import { MatTooltip } from '@angular/material/tooltip';
 
-import { HarmonyLink } from '../harmony.model';
-import { HarmonyStore } from '../harmony.store';
+import { HarmonyLink } from '@models';
+import { HarmonyStore } from '@store';
 
 @Component({
   selector: 'app-harmony-jobs-paginator',

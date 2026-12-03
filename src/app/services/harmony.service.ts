@@ -7,7 +7,7 @@ import {
 import { Injectable, inject } from '@angular/core';
 import { Observable } from 'rxjs';
 
-import { HarmonyJob, HarmonyJobsResp } from './harmony.model';
+import { HarmonyJob, HarmonyJobsResp } from '@models';
 
 const HARMONY_JOBS_URL = 'https://harmony.earthdata.nasa.gov/jobs';
 
