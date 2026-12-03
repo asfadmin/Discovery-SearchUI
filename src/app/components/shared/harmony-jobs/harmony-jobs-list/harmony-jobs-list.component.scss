@@ -5,8 +5,8 @@
 .job {
   display: flex;
   flex-direction: row;
-  justify-content: space-between;
   align-items: center;
+  justify-content: space-between;
   width: 100%;
 }
 
@@ -20,20 +20,20 @@
 }
 
 .job-links {
-  list-style: none;
-  margin: 0 0 0.75em 1em;
-  padding: 0 0 0 1em;
   display: flex;
   flex-direction: column;
   gap: 0.35em;
+  padding: 0 0 0 1em;
+  margin: 0 0 0.75em 1em;
+  list-style: none;
 }
 
 .job-links a {
   display: flex;
-  justify-content: space-between;
   gap: 1em;
-  text-decoration: none;
+  justify-content: space-between;
   overflow-wrap: anywhere;
+  text-decoration: none;
 }
 
 .job-links a:hover {
