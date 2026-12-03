@@ -1,211 +1,44 @@
-<mat-button-toggle-group
-  [formField]="datasetField()"
-  vertical
-  multiple
-  hideMultipleSelectionIndicator
-  class="dataset-list"
+<mat-tree
+  #tree
+  [dataSource]="datasetDisplayTree()"
+  [childrenAccessor]="childrenAccessor"
 >
-  <mat-tree
-    #tree
-    [dataSource]="datasetDisplayTree()"
-    [childrenAccessor]="childrenAccessor"
+  <mat-tree-node *matTreeNodeDef="let node; tree: tree" matTreeNodePadding>
+    @if (node.kind === 'covariance_grid' || node.kind === 'polarization_grid') {
+      <app-polarization-selector
+        [node]="node"
+        [datasetField]="datasetField()"
+      ></app-polarization-selector>
+    } @else if (node.kind === 'dataset') {
+      <app-dataset-toggle
+        class="dataset-button"
+        [datasetPath]="node.value.path"
+        [formField]="datasetField()"
+        [aria-label]="`${('SELECT' | translate)} ${node.value.name}`"
+        [matTooltip]="`${('SELECT' | translate)} ${node.value.name}`"
+      >
+        <app-dataset-info [dataset]="node.value"> </app-dataset-info>
+      </app-dataset-toggle>
+    }
+  </mat-tree-node>
+  <mat-tree-node
+    *matTreeNodeDef="let node; when: hasChild; tree: tree"
+    matTreeNodePadding
+    matTreeNodeToggle
   >
-    <mat-tree-node *matTreeNodeDef="let node; tree: tree" matTreeNodePadding>
-      <div class="dataset-toggle-container">
-        @if (
-          node.kind === 'covariance_grid' || node.kind === 'polarization_grid'
-        ) {
-          <div class="polarization-container">
-            <div class="polarization-card">
-              <div class="gdal-dataset">
-                <app-dataset-info
-                  [dataset]="node.value.dataset"
-                ></app-dataset-info>
-              </div>
-              <div class="dataset-polarization-selector-container">
-                <div class="polarization-grid-vertical-container">
-                  <div class="polarization-grid-horizontal-container">
-                    <div class="polarization-grid-label y">
-                      {{
-                        (node.kind !== 'covariance_grid'
-                          ? 'TRANSMIT_POLARIZATION'
-                          : 'SLC_X'
-                        ) | translate
-                      }}
-                    </div>
-                    <div class="polarization-grid">
-                      @for (
-                        row of categoryTypeToGrid(node.kind);
-                        track $index
-                      ) {
-                        <div class="polarization-row">
-                          <p class="polarization-legend y">
-                            {{ row.at(-1).slice(0, row.at(-1).length / 2) }}
-                          </p>
-
-                          @for (polarization of row; track $index) {
-                            @if (polarization === '') {
-                              <span class="polarization-element spacer"> </span>
-                            } @else {
-                              <span
-                                class="polarization-element"
-                                [class.enabled]="
-                                  polarization in node.value.polarizations
-                                "
-                                (mouseenter)="
-                                  node.kind === 'covariance_grid' &&
-                                    registerHoverPolarization(polarization)
-                                "
-                                (mouseleave)="
-                                  node.kind === 'covariance_grid' &&
-                                    deregisterHoverPolarization(polarization)
-                                "
-                              >
-                                <mat-button-toggle
-                                  class="dataset-button"
-                                  [disabled]="
-                                    !(polarization in node.value.polarizations)
-                                  "
-                                  [value]="
-                                    node.value.polarizations[polarization]?.path
-                                  "
-                                >
-                                  <span
-                                    class="polarization-button hover"
-                                    [class.highlight]="
-                                      hoverPolarizations().includes(
-                                        polarization
-                                      )
-                                    "
-                                  >
-                                    <mat-pseudo-checkbox
-                                      class="gdal-dataset-check"
-                                      [state]="
-                                        datasetField()()
-                                          .value()
-                                          .includes(
-                                            node.value.polarizations[
-                                              polarization
-                                            ]?.path
-                                          )
-                                          ? 'checked'
-                                          : 'unchecked'
-                                      "
-                                    />
-                                    <span class="polarization-button-text">
-                                      @for (
-                                        letter of polarization;
-                                        track `${letter}${$index}`
-                                      ) {
-                                        <span
-                                          [class.v]="letter === 'V'"
-                                          [class.h]="letter === 'H'"
-                                          >{{ letter }}</span
-                                        >
-                                      }
-                                    </span>
-                                  </span>
-                                </mat-button-toggle>
-                              </span>
-                            }
-                          }
-                        </div>
-                      }
-                      <div class="polarization-row">
-                        <p class="polarization-legend y"></p>
-                        @for (
-                          polarization of categoryTypeToGrid(node.kind)[0];
-                          track polarization
-                        ) {
-                          <p class="polarization-legend x">
-                            {{ polarization.slice(polarization.length / 2) }}
-                          </p>
-                        }
-                      </div>
-                    </div>
-                  </div>
-                  <div class="polarization-grid-label x">
-                    {{
-                      (node.kind !== 'covariance_grid'
-                        ? 'RECEIVE_POLARIZATION'
-                        : 'SLC_Y'
-                      ) | translate
-                    }}
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div class="flex-grow"></div>
-            @if (node.kind === 'polarization_grid') {
-              @for (
-                polarization of node.value.polarizations | keyvalue;
-                track polarization
-              ) {
-                @if (
-                  datasetField()().value().includes(polarization.value.path)
-                ) {
-                  <app-polarization-graphic
-                    [polarization]="polarization.key"
-                    class="polarization-graphic"
-                    (mouseenter)="registerHoverPolarization(polarization.key)"
-                    (mouseleave)="deregisterHoverPolarization(polarization.key)"
-                  >
-                  </app-polarization-graphic>
-                }
-              }
-            }
-            @if (node.kind === 'covariance_grid') {
-              @for (polarization of hoverPolarizations(); track polarization) {
-                <app-covariance-graphic
-                  [covariance]="polarization"
-                  class="polarization-graphic"
-                >
-                </app-covariance-graphic>
-              }
-            }
-          </div>
-        } @else if (node.kind === 'dataset') {
-          <mat-button-toggle
-            #toggle
-            class="dataset-button"
-            [value]="node.value.path"
-            [aria-label]="`${('SELECT' | translate)} ${node.value.name}`"
-            [matTooltip]="`${('SELECT' | translate)} ${node.value.name}`"
-          >
-            <div class="gdal-dataset hover">
-              <mat-pseudo-checkbox
-                class="gdal-dataset-check"
-                [state]="
-                  datasetField()().value().includes(node.value.path)
-                    ? 'checked'
-                    : 'unchecked'
-                "
-              />
-              <app-dataset-info [dataset]="node.value"> </app-dataset-info>
-            </div>
-          </mat-button-toggle>
-        }
+    @if (node.kind === 'category') {
+      <div class="hover dataset-category-node">
+        <button
+          matIconButton
+          matTreeNodeToggle
+          [attr.aria-label]="'Toggle ' + node.value"
+        >
+          <mat-icon class="mat-icon-rtl-mirror">
+            {{ tree.isExpanded(node) ? 'expand_more' : 'chevron_right' }}
+          </mat-icon>
+        </button>
+        {{ node.value | translate }}
       </div>
-    </mat-tree-node>
-    <mat-tree-node
-      *matTreeNodeDef="let node; when: hasChild; tree: tree"
-      matTreeNodePadding
-      matTreeNodeToggle
-    >
-      @if (node.kind === 'category') {
-        <div class="hover dataset-category-node">
-          <button
-            matIconButton
-            matTreeNodeToggle
-            [attr.aria-label]="'Toggle ' + node.value"
-          >
-            <mat-icon class="mat-icon-rtl-mirror">
-              {{ tree.isExpanded(node) ? 'expand_more' : 'chevron_right' }}
-            </mat-icon>
-          </button>
-          {{ node.value | translate }}
-        </div>
-      }
-    </mat-tree-node>
-  </mat-tree>
-</mat-button-toggle-group>
+    }
+  </mat-tree-node>
+</mat-tree>

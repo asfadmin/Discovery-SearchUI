@@ -1,37 +1,33 @@
-import { KeyValuePipe } from '@angular/common';
-import { Component, computed, input, signal } from '@angular/core';
+import { Component, computed, input } from '@angular/core';
 import { FieldTree, FormField } from '@angular/forms/signals';
 import { MatIconButton } from '@angular/material/button';
 import { MatButtonToggleModule } from '@angular/material/button-toggle';
-import { MatPseudoCheckbox } from '@angular/material/core';
 import { MatIcon } from '@angular/material/icon';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { MatTreeModule } from '@angular/material/tree';
 import { TranslatePipe } from '@ngx-translate/core';
 
-import { CovarianceGraphicComponent } from '@components/shared/covariance-graphic/covariance-graphic.component';
-import { PolarizationGraphicComponent } from '@components/shared/polarization-graphic/polarization-graphic.component';
-import { CategoryType, DatasetNode, GDALCategory } from '@models';
+import { DatasetNode, GDALCategory } from '@models';
 
 import { TypeSafeMatTreeNodeDefDirective } from './angular-material-tree-typing.directive';
 import { DatasetInfoComponent } from './dataset-info/dataset-info.component';
+import { PolarizationSelectorComponent } from './polarization-selector/polarization-selector.component';
+import { DatasetToggleComponent } from './dataset-toggle/dataset-toggle.component';
 
 @Component({
   selector: 'app-dataset-selector',
   imports: [
     MatButtonToggleModule,
     MatTreeModule,
-    MatPseudoCheckbox,
-    PolarizationGraphicComponent,
-    CovarianceGraphicComponent,
     MatTooltipModule,
     TranslatePipe,
-    KeyValuePipe,
     MatIcon,
     TypeSafeMatTreeNodeDefDirective,
     FormField,
     MatIconButton,
     DatasetInfoComponent,
+    PolarizationSelectorComponent,
+    DatasetToggleComponent,
   ],
   templateUrl: './dataset-selector.component.html',
   styleUrl: './dataset-selector.component.scss',
@@ -61,40 +57,5 @@ export class DatasetSelectorComponent {
       .removeFrivolousNodes()
       .removeTopLevelCategories()
       .getNodes();
-  }
-
-  categoryTypeToGrid(type: CategoryType): string[][] {
-    if (type === 'covariance_grid') {
-      return [
-        ['HHHH', 'HHHV', 'HHVH', 'HHVV'],
-        ['', 'HVHV', 'HVVH', 'HVVV'],
-        ['', '', 'VHVH', 'VHVV'],
-        ['', '', '', 'VVVV'],
-      ];
-    }
-
-    if (type === 'polarization_grid') {
-      return [
-        ['HH', 'HV'],
-        ['VH', 'VV'],
-      ];
-    }
-  }
-
-  hoverPolarizations = signal<string[]>([]);
-
-  registerHoverPolarization(polarization: string) {
-    this.hoverPolarizations.update((currentHoverPolarizations) => [
-      ...currentHoverPolarizations,
-      polarization,
-    ]);
-  }
-
-  deregisterHoverPolarization(polarization: string) {
-    this.hoverPolarizations.update((currentHoverPolarizations) =>
-      currentHoverPolarizations.filter(
-        (hoverPolarization) => hoverPolarization != polarization,
-      ),
-    );
   }
 }

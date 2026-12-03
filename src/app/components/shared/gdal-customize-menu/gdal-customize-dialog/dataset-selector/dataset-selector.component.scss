@@ -1,11 +1,6 @@
 @use '@angular/material' as mat;
 @use 'asf-theme-variables' as *;
 
-.polarization-graphic-container {
-  display: flex;
-  flex-flow: row wrap;
-}
-
 .dataset-tree-node {
   @include mat.expansion-overrides(
     (
@@ -16,89 +11,11 @@
   );
 }
 
-.polarization-grid-vertical-container {
-  display: flex;
-  flex-direction: column;
-  width: fit-content;
-}
-
-.polarization-grid-horizontal-container {
-  display: flex;
-  flex-direction: row;
-}
-
-.polarization-grid {
-  display: flex;
-  flex-direction: column;
-  width: fit-content;
-  border-radius: 5px;
-}
-
-.polarization-legend {
-  @include themify($themes) {
-    color: themed('dark-secondary-text');
-  }
-
-  margin: 0;
-}
-
-.polarization-legend.y {
-  padding: 0 0.75em 0 0.5em;
-}
-
-.polarization-legend.x {
-  flex: 1;
-  width: 100px;
-  padding: 0.5em 0 0.4em;
-  text-align: center;
-}
-
-.polarization-row {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-}
-
 .dataset-category-node {
   display: flex;
   align-items: center;
   width: 100%;
   border-radius: 15px;
-}
-
-.polarization-element {
-  display: flex;
-  flex: 1;
-  justify-content: start;
-  width: 100px;
-
-  @include themify($themes) {
-    @include mat.button-toggle-overrides(
-      (
-        height: 26px,
-        label-text-size: 16px,
-        divider-color: transparent,
-        selected-state-background-color: themed('dark-focused'),
-      )
-    );
-  }
-}
-
-.polarization-button-text {
-  display: flex;
-  gap: 0;
-}
-
-.highlight {
-  font-weight: bold;
-}
-
-.highlight .h {
-  color: #236192;
-}
-
-.highlight .v {
-  color: #e27300;
 }
 
 .subtitle {
@@ -115,7 +32,6 @@
   gap: 15px;
   align-items: center;
   width: 100%;
-  padding: 0.3em 1em;
   border-radius: 15px;
 }
 
@@ -126,72 +42,6 @@
   }
 
   font-weight: bold;
-}
-
-.polarization-button {
-  display: flex;
-  flex-direction: row;
-  gap: 0.25em;
-  align-items: center;
-  justify-content: center;
-  padding: 0.25em;
-  border-radius: 5px;
-}
-
-.polarization-grid-label {
-  text-align: center;
-
-  @include themify($themes) {
-    color: themed('dark-secondary-text');
-  }
-}
-
-.polarization-grid-label.y {
-  white-space: pre-line;
-  writing-mode: vertical-rl; /* Reads top-to-bottom */
-  text-orientation: sideways;
-  transform: rotate(180deg);
-}
-
-.polarization-grid-label.x {
-  width: 100%;
-  padding: 0;
-}
-
-.dataset-button {
-  @include mat.button-toggle-overrides(
-    (
-      height: 26px,
-      label-text-size: 16px,
-      divider-color: transparent,
-      selected-state-background-color: transparent,
-    )
-  );
-}
-
-.dataset-polarization-selector-container {
-  padding: 0.25em 1em;
-}
-
-.dataset-toggle-container {
-  display: flex;
-  flex-direction: column;
-  width: 100%;
-}
-
-.gdal-dataset-check {
-  @include themify($themes) {
-    // unchecked: the box outline
-    --mat-pseudo-checkbox-full-unselected-icon-color: #{themed(
-        'dark-secondary-text'
-      )};
-
-    // checked: box fill and tick
-    --mat-pseudo-checkbox-full-selected-icon-color: #{themed('primary')};
-    --mat-pseudo-checkbox-full-selected-checkmark-color: #{themed(
-        'light-primary-text'
-      )};
-  }
 }
 
 .flex-grow {
@@ -227,13 +77,8 @@
   );
 }
 
-.polarization-container {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  justify-content: start;
-}
-
-.polarization-graphic {
-  height: 8em;
+.disabled {
+  @include themify($themes) {
+    color: themed('dark-disabled-text');
+  }
 }

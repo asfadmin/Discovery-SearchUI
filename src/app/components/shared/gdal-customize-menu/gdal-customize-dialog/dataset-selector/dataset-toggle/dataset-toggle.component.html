@@ -1,0 +1,17 @@
+<div class="dataset-toggle-container" [class.hover]="!isDisabled()">
+  <button
+    matButton
+    [disabled]="isDisabled()"
+    (click)="toggle()"
+    class="dataset-button"
+  >
+    <div class="dataset-toggle" [class.disabled]="isDisabled()">
+      <mat-pseudo-checkbox
+        class="gdal-dataset-check"
+        [state]="isChecked() ? 'checked' : 'unchecked'"
+        [disabled]="isDisabled()"
+      />
+      <ng-content></ng-content>
+    </div>
+  </button>
+</div>

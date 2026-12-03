@@ -1,0 +1,60 @@
+@use '@angular/material' as mat;
+@use 'asf-theme-variables' as *;
+
+:host {
+  width: 100%;
+}
+
+.dataset-toggle-container {
+  width: 100%;
+  border-radius: 15px;
+}
+
+.dataset-toggle {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 0.75em;
+}
+
+.dataset-toggle.disabled {
+  @include themify($themes) {
+    color: themed('dark-disabled-text');
+  }
+}
+
+.hover:hover,
+.hovered {
+  @include themify($themes) {
+    background-color: themed('dark-focused');
+  }
+
+  font-weight: bold;
+}
+
+.dataset-button {
+  @include mat.button-overrides(
+    (
+      text-label-text-size: 16px,
+      text-hover-state-layer-opacity: 0,
+      filled-hover-state-layer-opacity: 0,
+      outlined-hover-state-layer-opacity: 0,
+      protected-hover-state-layer-opacity: 0,
+    )
+  );
+}
+
+.gdal-dataset-check {
+  @include themify($themes) {
+    // unchecked: the box outline
+    --mat-pseudo-checkbox-full-unselected-icon-color: #{themed(
+        'dark-secondary-text'
+      )};
+
+    // checked: box fill and tick
+    --mat-pseudo-checkbox-full-selected-icon-color: #{themed('primary')};
+    --mat-pseudo-checkbox-full-selected-checkmark-color: #{themed(
+        'light-primary-text'
+      )};
+  }
+}

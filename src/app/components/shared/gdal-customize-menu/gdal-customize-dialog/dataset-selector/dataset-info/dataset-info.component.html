@@ -1,11 +1,14 @@
 <div class="gdal-dataset-info">
-  <span class="gdal-dataset-name">{{ dataset().name }}</span>
-  @if (dataset().type) {
-    <span class="gdal-dataset-chip">{{ dataset().type }}</span>
-  }
-  @if (dataset().unit) {
-    <span class="gdal-dataset-chip">{{ dataset().unit }}</span>
-  }
-  <span class="flex-break"></span>
-  <span class="gdal-dataset-path">{{ dataset().path }}</span>
+  <div class="gdal-dataset-row">
+    <span class="gdal-dataset-name">{{ dataset().name }}</span>
+    @if (dataset().type) {
+      <span class="gdal-dataset-chip">{{ dataset().type }}</span>
+    }
+    @if (dataset().unit) {
+      <span class="gdal-dataset-chip">{{ dataset().unit }}</span>
+    }
+  </div>
+  <div class="gdal-dataset-row">
+    <span class="gdal-dataset-path">{{ dataset().path }}</span>
+  </div>
 </div>
