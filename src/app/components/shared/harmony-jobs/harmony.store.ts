@@ -33,6 +33,7 @@ interface HarmonyState {
   curr: string | null;
   isLoading: boolean;
   loadedJobs: Set<string>;
+  labels: string[];
 }
 
 const initialState: HarmonyState = {
@@ -41,7 +42,18 @@ const initialState: HarmonyState = {
   curr: null,
   loadedJobs: new Set<string>(),
   isLoading: false,
+  labels: [],
 };
+
+interface JobsQuery {
+  token: string | null;
+  labels: string[];
+}
+
+const sameQuery = (a: JobsQuery, b: JobsQuery) =>
+  a.token === b.token &&
+  a.labels.length === b.labels.length &&
+  a.labels.every((l, i) => l === b.labels[i]);
 
 export const HarmonyStore = signalStore(
   { providedIn: 'root' },
@@ -73,21 +85,25 @@ export const HarmonyStore = signalStore(
     }),
   })),
   withMethods((store, harmony = inject(HarmonyService)) => ({
-    loadJobs: rxMethod<string | null>(
+    setLabels: (labels: string[]) => patchState(store, { labels }),
+
+    loadJobs: rxMethod<JobsQuery>(
       pipe(
         debounceTime(300),
-        distinctUntilChanged(),
-        filter((token): token is string => token !== null),
+        distinctUntilChanged(sameQuery),
+        filter((q): q is JobsQuery & { token: string } => q.token !== null),
         tap(() => patchState(store, { isLoading: true })),
-        switchMap((token) =>
-          harmony.getJobs$(token).pipe(
+        switchMap(({ token, labels }) =>
+          harmony.getJobs$(token, labels).pipe(
             tapResponse({
-              next: (resp) => {
-                const { jobs, links } = resp;
-                patchState(store, { jobs, pageLinks: links, isLoading: false });
-              },
+              next: ({ jobs, links }) =>
+                patchState(store, { jobs, pageLinks: links, isLoading: false }),
               error: (err) => {
-                patchState(store, { jobs: [], isLoading: false });
+                patchState(store, {
+                  jobs: [],
+                  pageLinks: [],
+                  isLoading: false,
+                });
                 console.error(err);
               },
             }),
@@ -136,7 +152,8 @@ export const HarmonyStore = signalStore(
     },
   })),
   withHooks({
-    onInit: ({ loadJobs, token }) => loadJobs(token),
+    onInit: ({ loadJobs, token, labels }) =>
+      loadJobs(computed(() => ({ token: token(), labels: labels() }))),
   }),
 );
 

@@ -23,7 +23,9 @@ import { HarmonyStore } from '../harmony.store';
               <span matListItemTitle>
                 <b>{{ job.createdAt | date }}</b>
               </span>
-              <span matListItemLine>{{ job.serviceName }}</span>
+              <span matListItemLine>
+                {{ job.serviceName }} ({{ job.labels }})
+              </span>
             </span>
 
             <span class="job-actions">
