@@ -15,7 +15,7 @@ import { DatasetToggleComponent } from './dataset-toggle/dataset-toggle.componen
 import { PolarizationSelectorComponent } from './polarization-selector/polarization-selector.component';
 
 @Component({
-  selector: 'app-dataset-selector',
+  selector: 'app-gdal-dataset-selector',
   imports: [
     MatButtonToggleModule,
     MatTreeModule,
@@ -32,7 +32,7 @@ import { PolarizationSelectorComponent } from './polarization-selector/polarizat
   templateUrl: './dataset-selector.component.html',
   styleUrl: './dataset-selector.component.scss',
 })
-export class DatasetSelectorComponent {
+export class GDALDatasetSelectorComponent {
   datasetField = input.required<FieldTree<string[]>>();
   datasets = input.required<GDALCategory>();
 

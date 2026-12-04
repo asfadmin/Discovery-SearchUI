@@ -28,7 +28,7 @@ import {
 } from '@services/gdal/gdal.service';
 
 import { GdalCustomizeDialogData } from '../gdal-customize-menu.component';
-import { DatasetSelectorComponent } from './dataset-selector/dataset-selector.component';
+import { GDALDatasetSelectorComponent } from './dataset-selector/dataset-selector.component';
 import {
   EnvironmentOptions,
   EnvironmentOptionsComponent,
@@ -63,13 +63,13 @@ interface GdalConfigModel {
     DocsModalComponent,
     CodeBlockComponent,
     CopyToClipboardComponent,
-    DatasetSelectorComponent,
     StepByStepComponent,
     StepByStepHeaderComponent,
     StepComponent,
     SpatialOptionsComponent,
     OutputFileOptionsComponent,
     EnvironmentOptionsComponent,
+    GDALDatasetSelectorComponent,
   ],
   templateUrl: './gdal-customize-dialog.component.html',
   styleUrl: './gdal-customize-dialog.component.scss',

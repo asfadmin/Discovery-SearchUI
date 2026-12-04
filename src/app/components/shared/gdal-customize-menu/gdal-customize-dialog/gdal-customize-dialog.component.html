@@ -16,10 +16,10 @@
     errorType="info"
   >
     <span class="step-header">1. {{ 'SELECT_DATASETS' | translate }}</span>
-    <app-dataset-selector
+    <app-gdal-dataset-selector
       [datasetField]="gdalConfigForm.selectedDatasets"
       [datasets]="data.datasets"
-    ></app-dataset-selector>
+    ></app-gdal-dataset-selector>
   </app-step>
 
   <app-step
