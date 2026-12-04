@@ -24,11 +24,10 @@ const strictCodec: HttpParameterCodec = {
 export class HarmonyService {
   private http = inject(HttpClient);
 
-  getJobs$(token: string, labels: string[] = []): Observable<HarmonyJobsResp> {
-    const params = labels.reduce(
-      (p, label) => p.append('label', label),
-      new HttpParams({ encoder: strictCodec }),
-    );
+  getJobs$(token: string, label?: string): Observable<HarmonyJobsResp> {
+    const params = label
+      ? new HttpParams({ encoder: strictCodec }).set('label', label)
+      : new HttpParams({ encoder: strictCodec });
 
     return this.get<HarmonyJobsResp>(HARMONY_JOBS_URL, token, params);
   }

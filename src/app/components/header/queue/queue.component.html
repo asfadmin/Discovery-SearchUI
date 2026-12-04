@@ -203,10 +203,14 @@
     }
   } @else if (tab() === 'harmony') {
     <div class="harmony-filters">
-      <app-harmony-label-filter
-        [labels]="harmonyStore.labels()"
-        (labelsChange)="harmonyStore.setLabels($event)"
-      />
+      @if (!harmonyStore.token()) {
+        Sign in to view harmony jobs.
+      } @else {
+        <app-harmony-label-filter
+          [label]="harmonyStore.label()"
+          (labelChange)="harmonyStore.setLabel($event)"
+        />
+      }
     </div>
 
     <app-harmony-jobs-list />

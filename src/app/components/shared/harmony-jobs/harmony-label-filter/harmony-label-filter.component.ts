@@ -1,4 +1,10 @@
-import { Component, effect, model, signal } from '@angular/core';
+import {
+  Component,
+  effect,
+  linkedSignal,
+  model,
+  untracked,
+} from '@angular/core';
 import { form, FormField } from '@angular/forms/signals';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
@@ -8,41 +14,25 @@ import { MatInputModule } from '@angular/material/input';
   imports: [MatFormFieldModule, MatInputModule, FormField],
   template: `
     <mat-form-field appearance="outline">
-      <mat-label>Labels</mat-label>
-      <input
-        matInput
-        [formField]="labelForm.text"
-        placeholder="my-label, other-label"
-      />
+      <mat-label>Label</mat-label>
+      <input matInput [formField]="labelForm.text" placeholder="My Label" />
       <mat-hint>Comma-separated list</mat-hint>
     </mat-form-field>
   `,
 })
 export class HarmonyLabelFilterComponent {
-  labels = model<string[]>([]);
+  label = model.required<string>();
 
-  private state = signal({ text: this.labels().join(', ') });
+  private state = linkedSignal(() => ({ text: this.label() }));
   protected labelForm = form(this.state);
 
   constructor() {
     effect(() => {
-      const next = this.state()
-        .text.split(',')
-        .map((l) => l.trim())
-        .filter(Boolean);
+      const next = this.state().text.trim();
 
-      const curr = this.labels();
-      const unchanged = this.sameLabels(curr, next);
-
-      if (!unchanged) {
-        this.labels.set(next);
+      if (next !== untracked(this.label)) {
+        this.label.set(next);
       }
     });
   }
-
-  sameLabels = (a: string[], b: string[]) => {
-    const sa = new Set(a);
-    const sb = new Set(b);
-    return sa.size === sb.size && [...sa].every((l) => sb.has(l));
-  };
 }
