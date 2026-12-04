@@ -34,174 +34,20 @@
     <div class="header-container subheader-container">
       <h3>{{ 'CONFIGURE_GEOSPATIAL_OPTIONS' | translate }}</h3>
     </div>
-    <div class="options-list">
-      <span class="option reproject">
-        <mat-form-field>
-          <mat-label> {{ 'REPROJECT' | translate }}</mat-label>
-          <input
-            class="reproject"
-            matInput
-            [matTooltip]="'REPROJECT_TOOLTIP' | translate"
-            [formField]="
-              gdalConfigForm.configureOptions.geospatial.selectedProjection
-            "
-          />
-          @for (
-            error of gdalConfigForm.configureOptions.geospatial
-              .selectedProjection()
-              .errors();
-            track error
-          ) {
-            <mat-error class="error-overflow">
-              {{ error.message | translate }}
-            </mat-error>
-          }
-        </mat-form-field>
-      </span>
-      <span class="option checkbox">
-        <mat-checkbox
-          [formField]="gdalConfigForm.configureOptions.geospatial.cropToAOI"
-          [matTooltip]="
-            !gdalService.isCropToAOIAvailable()
-              ? ('CROP_TO_AOI_DISABLED' | translate)
-              : ('CROP_TO_AOI_TOOLTIP' | translate)
-          "
-          >{{
-            (gdalService.isCropToAOIAvailable()
-              ? 'CROP_TO_AOI'
-              : 'CROP_TO_WKT_POLYGON_STRING'
-            ) | translate
-          }}</mat-checkbox
-        >
-      </span>
-      @if (
-        gdalService.isCropToAOIAvailable() ||
-        gdalConfigForm.configureOptions.geospatial.cropToAOI().value()
-      ) {
-        <span class="option cutline">
-          <mat-form-field>
-            <mat-label>{{ 'AREA_OF_INTEREST_WKT' | translate }}</mat-label>
-            <input
-              matInput
-              disabledInteractive
-              [matTooltip]="enableCutlineWKTString() | translate"
-              [formField]="
-                gdalConfigForm.configureOptions.geospatial.cutlineWKT
-              "
-            />
-            @for (
-              error of gdalConfigForm.configureOptions.geospatial
-                .cutlineWKT()
-                .errors();
-              track error
-            ) {
-              <mat-error> {{ error.message | translate }}</mat-error>
-            }
-          </mat-form-field>
-        </span>
-      }
-    </div>
+    <app-spatial-options
+      [geospatial]="gdalConfigForm.configureOptions.geospatial"
+    ></app-spatial-options>
     <div class="header-container subheader-container">
       <h3>{{ 'CONFIGURE_GDAL_OUTPUTFILE' | translate }}</h3>
     </div>
-    <div class="options-list">
-      <span class="option short">
-        <mat-form-field>
-          <mat-label> {{ 'OUTPUT_FORMAT' | translate }}</mat-label>
-          <mat-select
-            [formField]="gdalConfigForm.configureOptions.output.format"
-            [matTooltip]="'OUTPUT_FORMAT_TOOLTIP' | translate"
-          >
-            @for (format of outputFormats; track format) {
-              <mat-option [value]="format">
-                {{ format.toUpperCase() | translate }}
-              </mat-option>
-            }
-          </mat-select>
-        </mat-form-field>
-      </span>
-      <span class="option filename">
-        <mat-form-field>
-          <mat-label class="filename">
-            {{ 'OUTPUT_FILENAME' | translate }}</mat-label
-          >
-          <input
-            matInput
-            [formField]="gdalConfigForm.configureOptions.output.filename"
-            [matTooltip]="
-              (gdalConfigForm.configureOptions.output.filename().disabled()
-                ? 'OUTPUT_FILENAME_TOOLTIP_DISABLED'
-                : 'OUTPUT_FILENAME_TOOLTIP'
-              ) | translate
-            "
-          />
-        </mat-form-field>
-      </span>
-    </div>
+    <app-output-file-options [output]="gdalConfigForm.configureOptions.output">
+    </app-output-file-options>
     <div class="header-container subheader-container">
       <h3>{{ 'CONFIGURE_GDAL_ENVIRONMENT' | translate }}</h3>
     </div>
-    <span class="flex-grow"></span>
-    <div class="options-list">
-      <span class="option short">
-        <mat-form-field>
-          <mat-label> {{ 'GDAL_VERSION' | translate }}</mat-label>
-          <mat-select
-            [formField]="
-              gdalConfigForm.configureOptions.environment.gdalVersion
-            "
-            [matTooltip]="'GDAL_313_ADMONITION' | translate"
-          >
-            @for (version of gdalVersions; track version) {
-              <mat-option [value]="version"> {{ version }} </mat-option>
-            }
-          </mat-select>
-        </mat-form-field>
-      </span>
-      <span class="option">
-        <mat-form-field>
-          <mat-label> {{ 'OUTPUT_OS' | translate }}</mat-label>
-          <mat-select
-            [formField]="gdalConfigForm.configureOptions.environment.os"
-            [matTooltip]="'OUTPUT_OS_TOOLTIP' | translate"
-          >
-            @for (os of outputOSList; track os) {
-              <mat-option [value]="os"> {{ os }} </mat-option>
-            }
-          </mat-select>
-        </mat-form-field>
-      </span>
-      <span class="option checkbox">
-        <mat-checkbox
-          [formField]="
-            gdalConfigForm.configureOptions.environment.minimalCommand
-          "
-          disabledInteractive
-          [matTooltip]="
-            gdalConfigForm.configureOptions.environment
-              .minimalCommand()
-              .disabled()
-              ? ('MINIMAL_COMMAND_IS_DISABLED' | translate)
-              : ('MINIMAL_COMMAND_TOOLTIP' | translate)
-          "
-        >
-          {{ 'MINIMAL_COMMAND' | translate }}
-        </mat-checkbox>
-      </span>
-      <span class="option checkbox">
-        <mat-checkbox
-          [formField]="gdalConfigForm.configureOptions.environment.nisarDriver"
-          disabledInteractive
-          [matTooltip]="
-            gdalConfigForm.configureOptions.environment.nisarDriver().disabled()
-              ? ('JPL_NISAR_DRIVER_IS_DISABLED' | translate)
-              : ('JPL_NISAR_DRIVER_TOOLTIP' | translate)
-          "
-        >
-          {{ 'JPL_NISAR_DRIVER' | translate }}
-        </mat-checkbox>
-      </span>
-    </div>
+    <app-environment-options
+      [environment]="gdalConfigForm.configureOptions.environment"
+    ></app-environment-options>
   </app-step>
 
   <app-step #configureEnvironment [predecessor]="outputOptions">

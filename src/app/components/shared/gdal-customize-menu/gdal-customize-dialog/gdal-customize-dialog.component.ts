@@ -7,24 +7,9 @@ import {
   effect,
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import {
-  disabled,
-  form,
-  FormField,
-  minLength,
-  pattern,
-} from '@angular/forms/signals';
-import { MatCheckbox } from '@angular/material/checkbox';
+import { disabled, form, minLength, pattern } from '@angular/forms/signals';
 import { MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { MatExpansionModule } from '@angular/material/expansion';
-import {
-  MatFormField,
-  MatLabel,
-  MatInput,
-  MatError,
-} from '@angular/material/input';
-import { MatSelect, MatOption } from '@angular/material/select';
-import { MatTooltip } from '@angular/material/tooltip';
 import { MatTreeModule } from '@angular/material/tree';
 import { TranslateModule } from '@ngx-translate/core';
 
@@ -35,40 +20,35 @@ import { StepComponent } from '@components/shared/step-by-step/step/step.compone
 import { StepByStepHeaderComponent } from '@components/shared/step-by-step/step-by-step-header/step-by-step-header.component';
 import { StepByStepComponent } from '@components/shared/step-by-step/step-by-step.component';
 import {
-  GdalFormats,
   GdalOptions,
   GdalOs,
   GdalService,
-  GdalVersion,
-  GDAL_FORMATS,
-  GDAL_OS,
   GDAL_VERSIONS,
   GDAL_COMMAND_PLACEHOLDER,
 } from '@services/gdal/gdal.service';
 
 import { GdalCustomizeDialogData } from '../gdal-customize-menu.component';
 import { DatasetSelectorComponent } from './dataset-selector/dataset-selector.component';
+import {
+  EnvironmentOptions,
+  EnvironmentOptionsComponent,
+} from './environment-options/environment-options.component';
+import {
+  OutputFileOptions,
+  OutputFileOptionsComponent,
+} from './output-file-options/output-file-options.component';
+import {
+  GeospatialOptions,
+  SpatialOptionsComponent,
+} from './spatial-options/spatial-options.component';
 
 interface GdalConfigModel {
   selectedDatasets: string[];
 
   configureOptions: {
-    geospatial: {
-      selectedProjection: string;
-      cropToAOI: boolean;
-      cutlineWKT: string;
-    };
-    output: {
-      format: GdalFormats;
-      filename: string;
-      type: string;
-    };
-    environment: {
-      nisarDriver: boolean;
-      minimalCommand: boolean;
-      os: GdalOs;
-      gdalVersion: GdalVersion;
-    };
+    geospatial: GeospatialOptions;
+    output: OutputFileOptions;
+    environment: EnvironmentOptions;
   };
 }
 
@@ -77,17 +57,8 @@ interface GdalConfigModel {
   imports: [
     TranslateModule,
     MatExpansionModule,
-    MatTooltip,
-    MatCheckbox,
-    MatFormField,
-    MatLabel,
-    MatSelect,
-    MatOption,
-    MatInput,
-    MatError,
     MatExpansionModule,
     MatTreeModule,
-    FormField,
     FormsModule,
     DocsModalComponent,
     CodeBlockComponent,
@@ -96,6 +67,9 @@ interface GdalConfigModel {
     StepByStepComponent,
     StepByStepHeaderComponent,
     StepComponent,
+    SpatialOptionsComponent,
+    OutputFileOptionsComponent,
+    EnvironmentOptionsComponent,
   ],
   templateUrl: './gdal-customize-dialog.component.html',
   styleUrl: './gdal-customize-dialog.component.scss',
@@ -103,8 +77,6 @@ interface GdalConfigModel {
 export class GdalCustomizeDialogComponent {
   readonly data = inject<GdalCustomizeDialogData>(MAT_DIALOG_DATA);
   gdalService = inject(GdalService);
-  outputFormats = GDAL_FORMATS;
-  outputOSList = GDAL_OS;
   gdalVersions = GDAL_VERSIONS;
 
   gdalConfigModel = signal<GdalConfigModel>({
@@ -247,28 +219,7 @@ export class GdalCustomizeDialogComponent {
 
     return 'SELECT_A_DATASET_TO_CONTINUE';
   });
-  cropToAOITooltip = computed(() => {
-    if (!this.enableCutlineWKTString()) {
-      return 'CROP_TO_AOI_DISABLED';
-    }
-    if (this.gdalService.isCropToAOIAvailable()) {
-      return 'CROP_TO_AOI_TOOLTIP_ADMONITION';
-    }
-    return 'CROP_TO_AOI_TOOLTIP';
-  });
-  enableCutlineWKTString = computed(() => {
-    if (
-      this.gdalConfigForm.configureOptions.geospatial.cutlineWKT().disabled()
-    ) {
-      return 'CROP_TO_AOI_IS_DISABLED';
-    }
 
-    if (this.gdalService.isCropToAOIAvailable()) {
-      return 'CROP_TO_AOI_TOOLTIP';
-    }
-
-    return 'CROP_TO_WKT_POLYGON_STRING';
-  });
   configureErrorMessages = computed(() =>
     [...this.gdalConfigForm.configureOptions().errors()]
       .map((error) => error.message)
