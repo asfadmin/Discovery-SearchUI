@@ -1,0 +1,54 @@
+<div class="options-list">
+  <span class="option short">
+    <mat-form-field>
+      <mat-label> {{ 'GDAL_VERSION' | translate }}</mat-label>
+      <mat-select
+        [formField]="environment().gdalVersion"
+        [matTooltip]="'GDAL_313_ADMONITION' | translate"
+      >
+        @for (version of gdalVersions; track version) {
+          <mat-option [value]="version"> {{ version }} </mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+  </span>
+  <span class="option">
+    <mat-form-field>
+      <mat-label> {{ 'OUTPUT_OS' | translate }}</mat-label>
+      <mat-select
+        [formField]="environment().os"
+        [matTooltip]="'OUTPUT_OS_TOOLTIP' | translate"
+      >
+        @for (os of outputOSList; track os) {
+          <mat-option [value]="os"> {{ os }} </mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+  </span>
+  <span class="option checkbox">
+    <mat-checkbox
+      [formField]="environment().minimalCommand"
+      disabledInteractive
+      [matTooltip]="
+        environment().minimalCommand().disabled()
+          ? ('MINIMAL_COMMAND_IS_DISABLED' | translate)
+          : ('MINIMAL_COMMAND_TOOLTIP' | translate)
+      "
+    >
+      {{ 'MINIMAL_COMMAND' | translate }}
+    </mat-checkbox>
+  </span>
+  <span class="option checkbox">
+    <mat-checkbox
+      [formField]="environment().nisarDriver"
+      disabledInteractive
+      [matTooltip]="
+        environment().nisarDriver().disabled()
+          ? ('JPL_NISAR_DRIVER_IS_DISABLED' | translate)
+          : ('JPL_NISAR_DRIVER_TOOLTIP' | translate)
+      "
+    >
+      {{ 'JPL_NISAR_DRIVER' | translate }}
+    </mat-checkbox>
+  </span>
+</div>

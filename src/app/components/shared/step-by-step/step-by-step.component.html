@@ -1,0 +1,24 @@
+<span class="exit-button">
+  <button
+    matIconButton
+    (click)="dialogRef.close()"
+    [aria-label]="'CLOSE' | translate"
+  >
+    <mat-icon fontIcon="close"></mat-icon>
+  </button>
+</span>
+
+<ng-content select="app-step-by-step-header"></ng-content>
+
+<div class="step-list">
+  <ng-content select="app-step"></ng-content>
+</div>
+
+<div class="flex-grow"></div>
+
+<div class="footer">
+  <ng-content select=".footer-extras"> <div></div> </ng-content>
+  <button matButton (click)="dialogRef.close()">
+    <h2>{{ 'CLOSE' | translate }}</h2>
+  </button>
+</div>
