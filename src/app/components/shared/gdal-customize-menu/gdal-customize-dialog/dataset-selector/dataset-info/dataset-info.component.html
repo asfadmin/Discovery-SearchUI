@@ -2,10 +2,10 @@
   <div class="gdal-dataset-row">
     <span class="gdal-dataset-name">{{ dataset().name }}</span>
     @if (dataset().type) {
-      <span class="gdal-dataset-chip">{{ dataset().type }}</span>
+      <app-dataset-chip>{{ dataset().type }}</app-dataset-chip>
     }
     @if (dataset().unit) {
-      <span class="gdal-dataset-chip">{{ dataset().unit }}</span>
+      <app-dataset-chip>{{ dataset().unit }}</app-dataset-chip>
     }
   </div>
   <div class="gdal-dataset-row">
