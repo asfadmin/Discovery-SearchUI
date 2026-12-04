@@ -23,8 +23,7 @@
   }
 }
 
-.hover:hover,
-.hovered {
+.hover:hover {
   @include themify($themes) {
     background-color: themed('dark-focused');
   }
