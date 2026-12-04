@@ -57,9 +57,9 @@ export const HarmonyStore = signalStore(
       userStore.getUserEDLToken,
     ),
   })),
-  withComputed((store) => ({
-    areJobsLoading: computed(() => store.token() && store.isLoading()),
-    paginator: computed<HarmonyPagination>(() => {
+  withComputed((store) => {
+    const areJobsLoading = computed(() => store.token() && store.isLoading());
+    const paginator = computed<HarmonyPagination>(() => {
       const links = store.pageLinks();
 
       if (links.length === 0) {
@@ -76,8 +76,30 @@ export const HarmonyStore = signalStore(
         next: findLinkType('next'),
         last: findLinkType('last'),
       };
-    }),
-  })),
+    });
+
+    const showPaginator = computed(() => {
+      const pages = paginator();
+      if (!pages) {
+        return;
+      }
+
+      const arePages = [pages.next, pages.first, pages.prev, pages.last].some(
+        Boolean,
+      );
+
+      return !areJobsLoading() && arePages;
+    });
+
+    return {
+      paginator,
+      showPaginator,
+      areJobsLoading,
+      areNoResults: computed(
+        () => !areJobsLoading() && store.jobs().length === 0,
+      ),
+    };
+  }),
   withMethods((store, harmony = inject(HarmonyService)) => ({
     setLabel: (label: string) => patchState(store, { label }),
 

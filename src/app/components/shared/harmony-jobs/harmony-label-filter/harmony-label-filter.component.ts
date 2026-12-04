@@ -28,8 +28,12 @@ export class HarmonyLabelFilterComponent {
 
   constructor() {
     effect(() => {
-      const next = this.state().text.trim();
+      const text = this.state().text;
+      if (!text) {
+        return;
+      }
 
+      const next = text.trim();
       if (next !== untracked(this.label)) {
         this.label.set(next);
       }

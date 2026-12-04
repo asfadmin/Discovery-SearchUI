@@ -17,17 +17,7 @@ export class HarmonyJobsPaginatorComponent {
 
   loadingJobs = computed(() => this.store.areJobsLoading());
   paginator = computed(() => this.store.paginator());
-  title = computed(() => {
-    const title = this.paginator().self.title;
-
-    const parts = title.split('(');
-    if (parts) {
-      console.log(parts);
-      return `(${parts.at(-1)}`;
-    } else {
-      return title;
-    }
-  });
+  title = computed(() => this.paginator()?.self?.title);
 
   async loadPage(page: HarmonyLink) {
     await this.store.loadPage(page);
