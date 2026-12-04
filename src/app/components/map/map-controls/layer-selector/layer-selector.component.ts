@@ -81,10 +81,11 @@ export class LayerSelectorComponent implements OnInit, OnDestroy {
   }
 
   public onNewLayerType(newLayerType: models.MapLayerTypes): void {
-    const action =
-      newLayerType === models.MapLayerTypes.STREET
-        ? new mapStore.SetStreetView()
-        : new mapStore.SetSatelliteView();
+    const action = {
+      [models.MapLayerTypes.SATELLITE]: new mapStore.SetSatelliteView(),
+      [models.MapLayerTypes.STREET]: new mapStore.SetStreetView(),
+      [models.MapLayerTypes.SHADED_RELIEF]: new mapStore.SetShadedReliefView(),
+    }[newLayerType];
 
     window.dataLayer = window.dataLayer || [];
     window.dataLayer.push({

@@ -7,6 +7,8 @@
   <div class="layer-btn layer-select-icon arctic">
     @if (layerType() === layerTypes.SATELLITE) {
       <mat-icon class="control-icon">terrain</mat-icon>
+    } @else if (layerType() === layerTypes.SHADED_RELIEF) {
+      <mat-icon class="control-icon">texture</mat-icon>
     } @else {
       <mat-icon class="control-icon">directions_car</mat-icon>
     }
@@ -34,6 +36,16 @@
   >
     <mat-icon class="control-icon" iconPositionEnd>directions_car</mat-icon>
     {{ 'STREET_LAYER' | translate }}
+  </button>
+
+  <button
+    mat-menu-item
+    class="control-mat-button-toggle"
+    (click)="onNewLayerType(layerTypes.SHADED_RELIEF)"
+    [value]="layerTypes.SHADED_RELIEF"
+  >
+    <mat-icon class="control-icon" iconPositionEnd>texture</mat-icon>
+    {{ 'SHADED_RELIEF_LAYER' | translate }}
   </button>
 
   <mat-divider></mat-divider>
