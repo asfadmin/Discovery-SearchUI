@@ -18,7 +18,6 @@ import {
   firstValueFrom,
   pipe,
   switchMap,
-  tap,
 } from 'rxjs';
 
 import { HarmonyJob, HarmonyLink, HarmonyPagination } from '@models';
@@ -87,23 +86,31 @@ export const HarmonyStore = signalStore(
         debounceTime(500),
         distinctUntilChanged(sameQuery),
         filter((q): q is JobsQuery & { token: string } => q.token !== null),
-        tap(() => patchState(store, { isLoading: true })),
-        switchMap(({ token, label }) =>
-          harmony.getJobs$(token, label).pipe(
+        switchMap((jobsQuery) => {
+          patchState(store, { isLoading: true });
+
+          const { token, label } = jobsQuery;
+          const jobsRequest$ = harmony.getJobs$(token, label);
+
+          const onSuccess = ({ jobs, links }) =>
+            patchState(store, { jobs, pageLinks: links, isLoading: false });
+
+          const onError = (err: unknown) => {
+            patchState(store, {
+              jobs: [],
+              pageLinks: [],
+              isLoading: false,
+            });
+            console.error(err);
+          };
+
+          return jobsRequest$.pipe(
             tapResponse({
-              next: ({ jobs, links }) =>
-                patchState(store, { jobs, pageLinks: links, isLoading: false }),
-              error: (err) => {
-                patchState(store, {
-                  jobs: [],
-                  pageLinks: [],
-                  isLoading: false,
-                });
-                console.error(err);
-              },
+              next: onSuccess,
+              error: onError,
             }),
-          ),
-        ),
+          );
+        }),
       ),
     ),
     loadPage: async (pageLink: HarmonyLink) => {
