@@ -4,7 +4,7 @@ import { TranslatePipe } from '@ngx-translate/core';
 
 import { CovarianceGraphicComponent } from '@components/shared/covariance-graphic/covariance-graphic.component';
 import { PolarizationGraphicComponent } from '@components/shared/polarization-graphic/polarization-graphic.component';
-import { DatasetNode } from '@models';
+import { PolarizationNode } from '@models';
 
 import { DatasetInfoComponent } from '../dataset-info/dataset-info.component';
 import { DatasetToggleComponent } from '../dataset-toggle/dataset-toggle.component';
@@ -23,11 +23,12 @@ import { DatasetToggleComponent } from '../dataset-toggle/dataset-toggle.compone
   styleUrl: './polarization-selector.component.scss',
 })
 export class PolarizationSelectorComponent {
-  node =
-    input.required<
-      Extract<DatasetNode, { kind: 'covariance_grid' | 'polarization_grid' }>
-    >();
+  node = input.required<PolarizationNode>();
+  dataset = computed(() => this.node().value.dataset);
   datasetField = input.required<FieldTree<string[]>>();
+
+  polarizations = computed(() => this.node().value.polarizations);
+  isCovarianceGrid = computed(() => this.node().kind === 'covariance_grid');
 
   grid = computed(() => {
     if (this.node().kind === 'covariance_grid') {

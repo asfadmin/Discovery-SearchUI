@@ -893,6 +893,11 @@ export type DatasetNode =
       value: GDALDataset;
     };
 
+export type PolarizationNode = Extract<
+  DatasetNode,
+  { kind: 'covariance_grid' | 'polarization_grid' }
+>;
+
 export class DatasetDisplayTree {
   nodes: DatasetNode[];
 

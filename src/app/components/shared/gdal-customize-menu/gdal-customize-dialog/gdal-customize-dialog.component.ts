@@ -25,7 +25,7 @@ import {
   GDAL_VERSIONS,
 } from '@services/gdal/gdal.service';
 
-import { GDALDatasetSelectorComponent } from './dataset-selector/dataset-selector.component';
+import { GDALDatasetSelectorComponent } from './dataset-selector/gdal-dataset-selector.component';
 import {
   EnvironmentOptions,
   EnvironmentOptionsComponent,
@@ -42,7 +42,7 @@ import {
 interface GdalConfigModel {
   selectedDatasets: string[];
 
-  configureOptions: {
+  options: {
     geospatial: GeospatialOptions;
     output: OutputFileOptions;
     environment: EnvironmentOptions;
@@ -78,7 +78,7 @@ export class GdalCustomizeDialogComponent {
 
   gdalConfigModel = signal<GdalConfigModel>({
     selectedDatasets: [],
-    configureOptions: {
+    options: {
       geospatial: {
         selectedProjection: '',
         cropToAOI: false,
@@ -99,46 +99,43 @@ export class GdalCustomizeDialogComponent {
 
   gdalConfigForm = form(this.gdalConfigModel, (schemaPath) => {
     disabled(
-      schemaPath.configureOptions.geospatial.cutlineWKT,
-      ({ valueOf }) =>
-        !valueOf(schemaPath.configureOptions.geospatial.cropToAOI),
+      schemaPath.options.geospatial.cutlineWKT,
+      ({ valueOf }) => !valueOf(schemaPath.options.geospatial.cropToAOI),
     );
-    disabled(schemaPath.configureOptions.output.filename, () =>
+    disabled(schemaPath.options.output.filename, () =>
       this.multiVariableExport(),
     );
     disabled(
-      schemaPath.configureOptions.environment.minimalCommand,
-      ({ valueOf }) =>
-        valueOf(schemaPath.configureOptions.environment.os) === 'Windows',
+      schemaPath.options.environment.minimalCommand,
+      ({ valueOf }) => valueOf(schemaPath.options.environment.os) === 'Windows',
     );
     disabled(
-      schemaPath.configureOptions.environment.nisarDriver,
-      ({ valueOf }) =>
-        valueOf(schemaPath.configureOptions.environment.os) === 'Windows',
+      schemaPath.options.environment.nisarDriver,
+      ({ valueOf }) => valueOf(schemaPath.options.environment.os) === 'Windows',
     );
     minLength(schemaPath.selectedDatasets, 1, {
       message: 'SELECT_A_DATASET_TO_CONTINUE',
     });
     pattern(
-      schemaPath.configureOptions.geospatial.selectedProjection,
+      schemaPath.options.geospatial.selectedProjection,
       /\b(?:EPSG:\d{5}|WGS84)\b/,
       { message: 'REPROJECT_ERROR' },
     );
     pattern(
-      schemaPath.configureOptions.geospatial.cutlineWKT,
+      schemaPath.options.geospatial.cutlineWKT,
       /^POLYGON\s*\(\s*\(\s*([-+]?\d+(?:\.\d+)?\s+[-+]?\d+(?:\.\d+)?)(?:\s*,\s*[-+]?\d+(?:\.\d+)?\s+[-+]?\d+(?:\.\d+)?){2,}\s*,\s*\1\s*\)\s*\)$/,
       { message: 'CROP_TO_WKT_POLYGON_STRING_ERROR' },
     );
   });
 
   outputExtension = computed(() => {
-    switch (this.gdalConfigForm.configureOptions.output.format().value()) {
+    switch (this.gdalConfigForm.options.output.format().value()) {
       case 'GTiff':
       case 'COG': {
         return '.tif';
       }
       default: {
-        return `.${this.gdalConfigForm.configureOptions.output.format().value().toLowerCase()}`;
+        return `.${this.gdalConfigForm.options.output.format().value().toLowerCase()}`;
       }
     }
   });
@@ -152,26 +149,26 @@ export class GdalCustomizeDialogComponent {
       return {
         product: this.data.product,
         datasetPath: selectedDataset,
-        projection: config.configureOptions.geospatial.selectedProjection,
+        projection: config.options.geospatial.selectedProjection,
         outputType: {
-          outputFormat: config.configureOptions.output.format,
+          outputFormat: config.options.output.format,
           outputExtension: this.outputExtension(),
         },
         cutlineWKT:
-          config.configureOptions.geospatial.cropToAOI &&
-          config.configureOptions.geospatial.cutlineWKT
-            ? config.configureOptions.geospatial.cutlineWKT
+          config.options.geospatial.cropToAOI &&
+          config.options.geospatial.cutlineWKT
+            ? config.options.geospatial.cutlineWKT
             : '',
-        minimalCommand: config.configureOptions.environment.minimalCommand,
-        os: config.configureOptions.environment.os,
+        minimalCommand: config.options.environment.minimalCommand,
+        os: config.options.environment.os,
         outputFilename: !this.multiVariableExport()
-          ? config.configureOptions.output.filename
+          ? config.options.output.filename
           : this.gdalService.resolveOutputFilename({
               product: this.data.product,
               datasetPath: selectedDataset,
             }),
-        gdalVersion: config.configureOptions.environment.gdalVersion,
-        nisarDriver: config.configureOptions.environment.nisarDriver,
+        gdalVersion: config.options.environment.gdalVersion,
+        nisarDriver: config.options.environment.nisarDriver,
       };
     });
   });
@@ -188,9 +185,7 @@ export class GdalCustomizeDialogComponent {
   );
   homeDirectory = computed(() => (this.isWindows() ? '%USERPROFILE%' : '~'));
   isWindows = computed(
-    () =>
-      this.gdalConfigForm.configureOptions.environment.os().value() ===
-      'Windows',
+    () => this.gdalConfigForm.options.environment.os().value() === 'Windows',
   );
   datasetSelected = computed(
     () => this.gdalConfigForm.selectedDatasets().value()?.length > 0,
@@ -215,26 +210,15 @@ machine urs.earthdata.nasa.gov
   constructor() {
     effect(() => {
       if (
-        !this.gdalConfigForm.configureOptions.output.filename().dirty() &&
+        !this.gdalConfigForm.options.output.filename().dirty() &&
         this.datasetSelected()
       ) {
-        this.gdalConfigForm.configureOptions.output.filename().value.set(
+        this.gdalConfigForm.options.output.filename().value.set(
           this.gdalService.resolveOutputFilename({
             product: this.data.product,
             datasetPath: this.gdalConfigForm.selectedDatasets().value()[0],
           }),
         );
-      }
-    });
-
-    effect(() => {
-      if (this.isWindows()) {
-        this.gdalConfigForm.configureOptions.environment
-          .minimalCommand()
-          .value.set(false);
-        this.gdalConfigForm.configureOptions.environment
-          .nisarDriver()
-          .value.set(false);
       }
     });
   }

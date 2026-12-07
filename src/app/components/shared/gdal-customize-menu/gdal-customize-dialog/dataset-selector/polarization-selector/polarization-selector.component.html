@@ -1,13 +1,10 @@
 <div class="polarization-container">
   <div>
-    <app-dataset-info [dataset]="node().value.dataset"></app-dataset-info>
+    <app-dataset-info [dataset]="dataset()"></app-dataset-info>
     <div class="polarization-grid-container">
       <div class="polarization-grid-label y">
         {{
-          (node().kind !== 'covariance_grid'
-            ? 'TRANSMIT_POLARIZATION'
-            : 'SLC_X'
-          ) | translate
+          (!isCovarianceGrid() ? 'TRANSMIT_POLARIZATION' : 'SLC_X') | translate
         }}
       </div>
 
@@ -25,17 +22,17 @@
                 <span
                   class="polarization-element"
                   (mouseenter)="
-                    node().kind === 'covariance_grid' &&
+                    isCovarianceGrid() &&
                       registerHoverPolarization(polarization)
                   "
                   (mouseleave)="
-                    node().kind === 'covariance_grid' &&
+                    isCovarianceGrid() &&
                       deregisterHoverPolarization(polarization)
                   "
                 >
                   <app-dataset-toggle
                     [formField]="datasetField()"
-                    [dataset]="node().value.polarizations?.[polarization]"
+                    [dataset]="polarizations()?.[polarization]"
                   >
                     <span
                       class="polarization-button-text"
@@ -70,10 +67,7 @@
         </div>
         <div class="polarization-grid-label x">
           {{
-            (node().kind !== 'covariance_grid'
-              ? 'RECEIVE_POLARIZATION'
-              : 'SLC_Y'
-            ) | translate
+            (!isCovarianceGrid() ? 'RECEIVE_POLARIZATION' : 'SLC_Y') | translate
           }}
         </div>
       </div>
@@ -93,7 +87,7 @@
     }
   }
 
-  @if (node().kind === 'covariance_grid') {
+  @if (isCovarianceGrid()) {
     @for (polarization of hoverPolarizations(); track polarization) {
       <app-covariance-graphic
         [covariance]="polarization"

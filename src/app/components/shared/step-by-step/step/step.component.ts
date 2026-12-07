@@ -62,14 +62,7 @@ export class StepComponent<T = any> {
 
   public tooltip = computed<string>(
     () =>
-      this.predecessor()
-        ?.fieldTree()?.()
-        .errorSummary()
-        .filter(
-          (error) =>
-            error.message !== null ||
-            error.message !== undefined ||
-            error.message !== '',
-        )[0]?.message ?? this.predecessor()?.tooltip(),
+      this.predecessor()?.fieldTree()?.().errorSummary().filter(Boolean)[0]
+        ?.message ?? this.predecessor()?.tooltip(),
   );
 }

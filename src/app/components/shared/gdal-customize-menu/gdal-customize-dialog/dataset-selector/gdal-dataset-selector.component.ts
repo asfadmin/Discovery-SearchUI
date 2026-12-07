@@ -27,8 +27,8 @@ import { PolarizationSelectorComponent } from './polarization-selector/polarizat
     PolarizationSelectorComponent,
     DatasetToggleComponent,
   ],
-  templateUrl: './dataset-selector.component.html',
-  styleUrl: './dataset-selector.component.scss',
+  templateUrl: './gdal-dataset-selector.component.html',
+  styleUrl: './gdal-dataset-selector.component.scss',
 })
 export class GDALDatasetSelectorComponent {
   datasetField = input.required<FieldTree<string[]>>();

@@ -22,7 +22,7 @@
 
   <app-step
     #outputOptions
-    [fieldTree]="gdalConfigForm.configureOptions"
+    [fieldTree]="gdalConfigForm.options"
     [predecessor]="datasetSelector"
     class="no-bottom-padding"
   >
@@ -31,14 +31,14 @@
     >
     <h3>{{ 'CONFIGURE_GEOSPATIAL_OPTIONS' | translate }}</h3>
     <app-spatial-options
-      [geospatial]="gdalConfigForm.configureOptions.geospatial"
+      [geospatial]="gdalConfigForm.options.geospatial"
     ></app-spatial-options>
     <h3>{{ 'CONFIGURE_GDAL_OUTPUTFILE' | translate }}</h3>
-    <app-output-file-options [output]="gdalConfigForm.configureOptions.output">
+    <app-output-file-options [output]="gdalConfigForm.options.output">
     </app-output-file-options>
     <h3>{{ 'CONFIGURE_GDAL_ENVIRONMENT' | translate }}</h3>
     <app-environment-options
-      [environment]="gdalConfigForm.configureOptions.environment"
+      [environment]="gdalConfigForm.options.environment"
     ></app-environment-options>
   </app-step>
 
@@ -46,7 +46,7 @@
     <span class="step-header"
       >3. {{ 'CONFIGURE_ENVIRONMENT' | translate }}</span
     >
-    @if (gdalConfigForm.configureOptions.environment.nisarDriver().value()) {
+    @if (gdalConfigForm.options.environment.nisarDriver().value()) {
       <p>
         {{ 'JPL_NISAR_DRIVER_HELP_BODY' | translate }}
         <app-docs-modal
@@ -134,7 +134,7 @@
     >
     </app-code-block>
 
-    @if (gdalConfigForm.configureOptions.environment.minimalCommand().value()) {
+    @if (gdalConfigForm.options.environment.minimalCommand().value()) {
       <p>{{ 'SETUP_GDALRC' | translate }}</p>
       <app-code-block
         [codeDescription]="`${homeDirectory()}/.gdal/gdalrc`"

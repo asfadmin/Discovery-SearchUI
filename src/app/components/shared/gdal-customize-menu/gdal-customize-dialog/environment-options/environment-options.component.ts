@@ -1,4 +1,4 @@
-import { Component, input } from '@angular/core';
+import { Component, computed, effect, input } from '@angular/core';
 import { FieldTree, FormField } from '@angular/forms/signals';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatOptionModule } from '@angular/material/core';
@@ -40,4 +40,14 @@ export class EnvironmentOptionsComponent {
   readonly outputOSList = GDAL_OS;
   readonly gdalVersions = GDAL_VERSIONS;
   environment = input.required<FieldTree<EnvironmentOptions>>();
+  isWindows = computed(() => this.environment().os().value() === 'Windows');
+
+  constructor() {
+    effect(() => {
+      if (this.isWindows()) {
+        this.environment().minimalCommand().value.set(false);
+        this.environment().nisarDriver().value.set(false);
+      }
+    });
+  }
 }
