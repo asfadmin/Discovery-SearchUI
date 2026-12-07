@@ -17,10 +17,11 @@
   <span class="fa fa-caret-down bottom-right"></span>
 </button>
 
-<mat-menu #layerMenu="matMenu">
+<mat-menu #layerMenu="matMenu" class="layer-selector">
   <button
     mat-menu-item
     class="control-mat-button-toggle"
+    [class.selected-layer]="layerType() === layerTypes.SATELLITE"
     (click)="onNewLayerType(layerTypes.SATELLITE)"
     [value]="layerTypes.SATELLITE | translate"
   >
@@ -31,6 +32,7 @@
   <button
     mat-menu-item
     class="control-mat-button-toggle"
+    [class.selected-layer]="layerType() === layerTypes.STREET"
     (click)="onNewLayerType(layerTypes.STREET)"
     [value]="layerTypes.STREET"
   >
@@ -41,6 +43,7 @@
   <button
     mat-menu-item
     class="control-mat-button-toggle"
+    [class.selected-layer]="layerType() === layerTypes.SHADED_RELIEF"
     (click)="onNewLayerType(layerTypes.SHADED_RELIEF)"
     [value]="layerTypes.SHADED_RELIEF"
   >
