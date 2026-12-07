@@ -57,7 +57,6 @@ interface GdalConfigModel {
   imports: [
     TranslateModule,
     MatExpansionModule,
-    MatExpansionModule,
     MatTreeModule,
     FormsModule,
     DocsModalComponent,
@@ -218,26 +217,6 @@ export class GdalCustomizeDialogComponent {
     }
 
     return 'SELECT_A_DATASET_TO_CONTINUE';
-  });
-
-  configureErrorMessages = computed(() =>
-    [...this.gdalConfigForm.configureOptions().errors()]
-      .map((error) => error.message)
-      .filter(
-        (message) =>
-          message !== null || message !== undefined || message !== '',
-      ),
-  );
-  cardErrorTooltip = computed(() => {
-    if (!this.datasetSelected()) {
-      return 'SELECT_A_DATASET_TO_CONTINUE';
-    }
-
-    if (this.gdalConfigForm.configureOptions().invalid()) {
-      return this.configureErrorMessages()[0];
-    }
-
-    return null;
   });
 
   netrcContent = `\

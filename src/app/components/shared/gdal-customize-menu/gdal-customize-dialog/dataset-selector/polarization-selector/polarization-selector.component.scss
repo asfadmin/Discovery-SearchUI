@@ -5,20 +5,8 @@
   width: 100%;
 }
 
-.polarization-graphic-container {
+.polarization-grid-container {
   display: flex;
-  flex-flow: row wrap;
-}
-
-.polarization-grid-vertical-container {
-  display: flex;
-  flex-direction: column;
-  width: fit-content;
-}
-
-.polarization-grid-horizontal-container {
-  display: flex;
-  flex-direction: row;
 }
 
 .polarization-grid {
@@ -132,4 +120,8 @@
 
 .highlight .v {
   color: #e27300;
+}
+
+.flex-grow {
+  flex-grow: 1;
 }

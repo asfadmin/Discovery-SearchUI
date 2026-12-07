@@ -46,10 +46,6 @@ export class GDALDatasetSelectorComponent {
   hasChild = (_: number, node: DatasetNode) =>
     node.kind === 'category' && node.children.length > 0;
 
-  enforceDatasetNode(node: any): DatasetNode {
-    return node as DatasetNode;
-  }
-
   toAngularMaterialTree(datasets: GDALCategory): DatasetNode[] {
     return datasets
       .pruneEmptyCategories()

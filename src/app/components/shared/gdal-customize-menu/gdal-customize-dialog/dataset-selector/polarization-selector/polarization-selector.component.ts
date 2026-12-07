@@ -49,6 +49,10 @@ export class PolarizationSelectorComponent {
         ['VH', 'VV'],
       ];
     }
+
+    throw new TypeError(
+      "categoryTypeToGrid received a type string which is not 'polarization_grid' or 'covariance_grid'.",
+    );
   }
 
   hoverPolarizations = signal<string[]>([]);

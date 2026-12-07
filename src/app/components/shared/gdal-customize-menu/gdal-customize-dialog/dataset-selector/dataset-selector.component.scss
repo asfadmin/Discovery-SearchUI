@@ -1,15 +1,4 @@
-@use '@angular/material' as mat;
 @use 'asf-theme-variables' as *;
-
-.dataset-tree-node {
-  @include mat.expansion-overrides(
-    (
-      header-focus-state-layer-color: transparent,
-      header-hover-state-layer-color: transparent,
-      container-elevation-shadow: none,
-    )
-  );
-}
 
 .dataset-category-node {
   display: flex;
@@ -18,67 +7,10 @@
   border-radius: 15px;
 }
 
-.subtitle {
-  display: flex;
-  justify-content: center;
-  width: 100%;
-  font-style: italic;
-}
-
-.gdal-dataset {
-  box-sizing: border-box;
-  display: flex;
-  flex-direction: row;
-  gap: 15px;
-  align-items: center;
-  width: 100%;
-  border-radius: 15px;
-}
-
-.hover:hover,
-.hovered {
+.hover:hover {
   @include themify($themes) {
     background-color: themed('dark-focused');
   }
 
   font-weight: bold;
-}
-
-.flex-grow {
-  flex-grow: 1;
-  max-width: 100%;
-  height: 0;
-}
-
-.flex-break {
-  flex-basis: 100%;
-  height: 0;
-}
-
-.icon-row {
-  display: flex;
-  flex-direction: row;
-  gap: 10px;
-  align-items: center;
-}
-
-.dataset-list-card {
-  flex-grow: 1;
-}
-
-.dataset-list {
-  display: flex;
-  flex-direction: column;
-
-  @include mat.button-toggle-overrides(
-    (
-      divider-color: transparent,
-    )
-  );
-}
-
-.disabled {
-  @include themify($themes) {
-    color: themed('dark-disabled-text');
-  }
 }

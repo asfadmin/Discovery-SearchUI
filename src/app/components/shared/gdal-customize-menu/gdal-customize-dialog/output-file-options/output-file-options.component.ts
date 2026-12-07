@@ -26,7 +26,6 @@ export interface OutputFileOptions {
     MatFormFieldModule,
     MatLabel,
     MatTooltipModule,
-    MatTooltipModule,
     MatInputModule,
     TranslatePipe,
     FormField,
