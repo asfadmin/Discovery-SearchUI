@@ -18,29 +18,3 @@
 .job-actions {
   flex: none;
 }
-
-.job-links {
-  display: flex;
-  flex-direction: column;
-  gap: 0.35em;
-  padding: 0 0 0 1em;
-  margin: 0 0 0.75em 1em;
-  list-style: none;
-}
-
-.job-links a {
-  display: flex;
-  gap: 1em;
-  justify-content: space-between;
-  overflow-wrap: anywhere;
-  text-decoration: none;
-}
-
-.job-links a:hover {
-  text-decoration: underline;
-}
-
-.link-type {
-  flex: none;
-  font-size: 0.85em;
-}

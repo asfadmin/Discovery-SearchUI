@@ -116,7 +116,7 @@ export class QueueComponent implements OnInit, OnDestroy {
   private downloadService = inject(DownloadService);
   protected harmonyStore = inject(HarmonyStore);
 
-  tab = signal<Tab>('downloads');
+  tab = signal<Tab>('harmony');
 
   readonly appQueueComponentModel = input<string>();
 

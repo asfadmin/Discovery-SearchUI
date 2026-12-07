@@ -3,7 +3,7 @@
 } @else {
   <mat-nav-list>
     @for (job of jobs(); track job.jobID) {
-      <mat-list-item (click)="getJob(job)">
+      <mat-list-item (click)="toggleJob(job)">
         <span class="job">
           <span class="job-info">
             <span matListItemTitle>
@@ -24,17 +24,8 @@
         </span>
       </mat-list-item>
 
-      @if (job.links.length > 1) {
-        <ul class="job-links">
-          @for (link of job.links; track link.href) {
-            <li>
-              <a [href]="link.href" target="_blank" rel="noopener">
-                <span class="link-title">{{ link.title }}</span>
-                <span class="link-type">{{ link.type }}</span>
-              </a>
-            </li>
-          }
-        </ul>
+      @if (selectedJobId() === job.jobID) {
+        <app-harmony-job-detail [job]="job" />
       }
     }
   </mat-nav-list>
