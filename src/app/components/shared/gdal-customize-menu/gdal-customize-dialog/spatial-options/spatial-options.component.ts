@@ -3,7 +3,7 @@ import { FieldTree, FormField } from '@angular/forms/signals';
 import { MatCheckbox } from '@angular/material/checkbox';
 import { MatFormField, MatLabel, MatError } from '@angular/material/form-field';
 import { MatInput } from '@angular/material/input';
-import { MatTooltip, MatTooltipModule } from '@angular/material/tooltip';
+import { MatTooltipModule } from '@angular/material/tooltip';
 import { TranslatePipe } from '@ngx-translate/core';
 
 import { GdalService } from '@services/gdal/gdal.service';
@@ -22,7 +22,6 @@ export interface GeospatialOptions {
     MatError,
     MatCheckbox,
     MatTooltipModule,
-    MatTooltip,
     MatInput,
     TranslatePipe,
     FormField,
@@ -35,7 +34,7 @@ export class SpatialOptionsComponent {
 
   geospatial = input.required<FieldTree<GeospatialOptions>>();
 
-  enableCutlineWKTString = computed(() => {
+  cutlineWKTStringTooltip = computed(() => {
     if (this.geospatial().cutlineWKT().disabled()) {
       return 'CROP_TO_AOI_IS_DISABLED';
     }

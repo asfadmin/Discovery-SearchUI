@@ -1,7 +1,5 @@
-import { KeyValuePipe } from '@angular/common';
 import { Component, computed, input, signal } from '@angular/core';
 import { FieldTree, FormField } from '@angular/forms/signals';
-import { MatFormFieldModule } from '@angular/material/form-field';
 import { TranslatePipe } from '@ngx-translate/core';
 
 import { CovarianceGraphicComponent } from '@components/shared/covariance-graphic/covariance-graphic.component';
@@ -16,11 +14,9 @@ import { DatasetToggleComponent } from '../dataset-toggle/dataset-toggle.compone
   imports: [
     DatasetInfoComponent,
     TranslatePipe,
-    KeyValuePipe,
     PolarizationGraphicComponent,
     CovarianceGraphicComponent,
     DatasetToggleComponent,
-    MatFormFieldModule,
     FormField,
   ],
   templateUrl: './polarization-selector.component.html',
@@ -59,6 +55,12 @@ export class PolarizationSelectorComponent {
 
   hoverPolarizations = signal<string[]>([]);
 
+  activePolarizations = computed(() =>
+    Object.values(this.node().value.polarizations).filter((polarization) =>
+      this.datasetField()().value().includes(polarization.path),
+    ),
+  );
+
   registerHoverPolarization(polarization: string) {
     if (!(polarization in this.node().value.polarizations)) {
       return;
@@ -73,7 +75,7 @@ export class PolarizationSelectorComponent {
   deregisterHoverPolarization(polarization: string) {
     this.hoverPolarizations.update((currentHoverPolarizations) =>
       currentHoverPolarizations.filter(
-        (hoverPolarization) => hoverPolarization != polarization,
+        (hoverPolarization) => hoverPolarization !== polarization,
       ),
     );
   }

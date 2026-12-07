@@ -1,8 +1,6 @@
 <div class="polarization-container">
-  <div class="polarization-card">
-    <div class="gdal-dataset">
-      <app-dataset-info [dataset]="node().value.dataset"></app-dataset-info>
-    </div>
+  <div>
+    <app-dataset-info [dataset]="node().value.dataset"></app-dataset-info>
     <div class="polarization-grid-container">
       <div class="polarization-grid-label y">
         {{
@@ -22,11 +20,10 @@
 
             @for (polarization of row; track $index) {
               @if (polarization === '') {
-                <span class="polarization-element spacer"> </span>
+                <span class="polarization-element"> </span>
               } @else {
                 <span
                   class="polarization-element"
-                  [class.enabled]="polarization in node().value.polarizations"
                   (mouseenter)="
                     node().kind === 'covariance_grid' &&
                       registerHoverPolarization(polarization)
@@ -37,14 +34,11 @@
                   "
                 >
                   <app-dataset-toggle
-                    class="dataset-button"
                     [formField]="datasetField()"
-                    [datasetPath]="
-                      node().value.polarizations[polarization]?.path
-                    "
+                    [dataset]="node().value.polarizations?.[polarization]"
                   >
                     <span
-                      class="hover polarization-button-text"
+                      class="polarization-button-text"
                       [class.highlight]="
                         hoverPolarizations().includes(polarization)
                       "
@@ -88,19 +82,14 @@
   <div class="flex-grow"></div>
 
   @if (node().kind === 'polarization_grid') {
-    @for (
-      polarization of node().value.polarizations | keyvalue;
-      track polarization
-    ) {
-      @if (datasetField()().value().includes(polarization.value.path)) {
-        <app-polarization-graphic
-          [polarization]="polarization.key"
-          class="polarization-graphic"
-          (mouseenter)="registerHoverPolarization(polarization.key)"
-          (mouseleave)="deregisterHoverPolarization(polarization.key)"
-        >
-        </app-polarization-graphic>
-      }
+    @for (polarization of activePolarizations(); track polarization.path) {
+      <app-polarization-graphic
+        [polarization]="polarization.polarization"
+        class="polarization-graphic"
+        (mouseenter)="registerHoverPolarization(polarization.polarization)"
+        (mouseleave)="deregisterHoverPolarization(polarization.polarization)"
+      >
+      </app-polarization-graphic>
     }
   }
 

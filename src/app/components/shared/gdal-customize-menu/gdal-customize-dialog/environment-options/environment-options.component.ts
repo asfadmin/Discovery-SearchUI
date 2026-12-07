@@ -37,7 +37,7 @@ export interface EnvironmentOptions {
   styleUrl: './environment-options.component.scss',
 })
 export class EnvironmentOptionsComponent {
-  outputOSList = GDAL_OS;
-  gdalVersions = GDAL_VERSIONS;
+  readonly outputOSList = GDAL_OS;
+  readonly gdalVersions = GDAL_VERSIONS;
   environment = input.required<FieldTree<EnvironmentOptions>>();
 }

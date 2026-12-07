@@ -1,4 +1,3 @@
-@use '@angular/material' as mat;
 @use 'asf-theme-variables' as *;
 
 .gdal-dataset-name {
@@ -23,7 +22,6 @@
   overflow: hidden;
   text-overflow: ellipsis;
   font-size: 0.75rem;
-  text-align: right;
   white-space: nowrap;
 }
 

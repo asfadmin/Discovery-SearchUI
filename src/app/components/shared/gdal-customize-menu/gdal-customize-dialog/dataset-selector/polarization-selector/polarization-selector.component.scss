@@ -46,33 +46,12 @@
   flex: 1;
   justify-content: start;
   width: 100px;
-
-  @include themify($themes) {
-    @include mat.button-toggle-overrides(
-      (
-        height: 26px,
-        label-text-size: 16px,
-        divider-color: transparent,
-        selected-state-background-color: themed('dark-focused'),
-      )
-    );
-  }
 }
 
 .polarization-button-text {
   display: flex;
   gap: 0;
   font-weight: normal;
-}
-
-.polarization-button {
-  display: flex;
-  flex-direction: row;
-  gap: 0.25em;
-  align-items: center;
-  justify-content: center;
-  padding: 0.25em;
-  border-radius: 5px;
 }
 
 .polarization-grid-label {
@@ -95,10 +74,6 @@
   padding: 0;
 }
 
-.dataset-polarization-selector-container {
-  padding: 0.25em 1em;
-}
-
 .polarization-container {
   display: flex;
   flex-direction: row;
@@ -108,10 +83,6 @@
 
 .polarization-graphic {
   height: 8em;
-}
-
-.highlight {
-  font-weight: bold;
 }
 
 .highlight .h {

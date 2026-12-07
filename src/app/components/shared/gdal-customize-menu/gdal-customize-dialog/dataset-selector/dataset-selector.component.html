@@ -11,10 +11,8 @@
       ></app-polarization-selector>
     } @else if (node.kind === 'dataset') {
       <app-dataset-toggle
-        class="dataset-button"
-        [datasetPath]="node.value.path"
+        [dataset]="node.value"
         [formField]="datasetField()"
-        [aria-label]="`${('SELECT' | translate)} ${node.value.name}`"
         [matTooltip]="`${('SELECT' | translate)} ${node.value.name}`"
       >
         <app-dataset-info [dataset]="node.value"> </app-dataset-info>
@@ -28,11 +26,7 @@
   >
     @if (node.kind === 'category') {
       <div class="hover dataset-category-node">
-        <button
-          matIconButton
-          matTreeNodeToggle
-          [attr.aria-label]="'Toggle ' + node.value"
-        >
+        <button matIconButton [attr.aria-label]="'Toggle ' + node.value">
           <mat-icon class="mat-icon-rtl-mirror">
             {{ tree.isExpanded(node) ? 'expand_more' : 'chevron_right' }}
           </mat-icon>

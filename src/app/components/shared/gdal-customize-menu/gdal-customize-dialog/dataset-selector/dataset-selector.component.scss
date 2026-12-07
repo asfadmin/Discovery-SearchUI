@@ -11,6 +11,4 @@
   @include themify($themes) {
     background-color: themed('dark-focused');
   }
-
-  font-weight: bold;
 }

@@ -1,13 +1,11 @@
 <app-step-by-step>
   <app-step-by-step-header>
     {{ 'EXPORT_GDAL' | translate }}
-    <span class="subtitle">
-      <app-docs-modal
-        class="subtitle"
-        text="DOCUMENTATION"
-        url="https://nisar-docs.asf.alaska.edu/vertex#vertex-gdal-snippet-exporter"
-      ></app-docs-modal>
-    </span>
+    <app-docs-modal
+      class="subtitle"
+      text="DOCUMENTATION"
+      url="https://nisar-docs.asf.alaska.edu/vertex#vertex-gdal-snippet-exporter"
+    ></app-docs-modal>
   </app-step-by-step-header>
 
   <app-step
@@ -31,20 +29,14 @@
     <span class="step-header"
       >2. {{ 'CONFIGURE_GDAL_OPTIONS' | translate }}</span
     >
-    <div class="header-container subheader-container">
-      <h3>{{ 'CONFIGURE_GEOSPATIAL_OPTIONS' | translate }}</h3>
-    </div>
+    <h3>{{ 'CONFIGURE_GEOSPATIAL_OPTIONS' | translate }}</h3>
     <app-spatial-options
       [geospatial]="gdalConfigForm.configureOptions.geospatial"
     ></app-spatial-options>
-    <div class="header-container subheader-container">
-      <h3>{{ 'CONFIGURE_GDAL_OUTPUTFILE' | translate }}</h3>
-    </div>
+    <h3>{{ 'CONFIGURE_GDAL_OUTPUTFILE' | translate }}</h3>
     <app-output-file-options [output]="gdalConfigForm.configureOptions.output">
     </app-output-file-options>
-    <div class="header-container subheader-container">
-      <h3>{{ 'CONFIGURE_GDAL_ENVIRONMENT' | translate }}</h3>
-    </div>
+    <h3>{{ 'CONFIGURE_GDAL_ENVIRONMENT' | translate }}</h3>
     <app-environment-options
       [environment]="gdalConfigForm.configureOptions.environment"
     ></app-environment-options>
@@ -92,9 +84,7 @@
         language="bash"
       >
       </app-code-block>
-    } @else if (
-      gdalConfigForm.configureOptions.environment.os().value() === 'Unix'
-    ) {
+    } @else if (!isWindows()) {
       <p>{{ 'INSTALL_GDAL' | translate }}</p>
       <app-code-block
         [isCommand]="true"
@@ -167,20 +157,18 @@
 
   <app-step [predecessor]="configureEnvironment">
     <span class="step-header">4. {{ 'RUN_GDAL_SNIPPET' | translate }}</span>
-    <div class="gdal-output-list">
-      <app-code-block
-        [codeDescription]="'GDAL_COMMAND_DESCRIPTION' | translate"
-        [codeContent]="gdalCommand()"
-        copyPrompt="EXPORT_GDAL_CLIPBOARD"
-        copyMessage="EXPORTED_GDAL_CLIPBOARD"
-        [isCommand]="true"
-        language="bash"
-      >
-      </app-code-block>
-    </div>
+    <app-code-block
+      [codeDescription]="'GDAL_COMMAND_DESCRIPTION' | translate"
+      [codeContent]="gdalCommand()"
+      copyPrompt="EXPORT_GDAL_CLIPBOARD"
+      copyMessage="EXPORTED_GDAL_CLIPBOARD"
+      [isCommand]="true"
+      language="bash"
+    >
+    </app-code-block>
   </app-step>
 
-  @if (gdalConfigForm.selectedDatasets().value()) {
+  @if (this.datasetSelected()) {
     <app-copy-to-clipboard
       [prompt]="'EXPORT_GDAL_CLIPBOARD' | translate"
       [message]="'EXPORTED_GDAL_CLIPBOARD' | translate"

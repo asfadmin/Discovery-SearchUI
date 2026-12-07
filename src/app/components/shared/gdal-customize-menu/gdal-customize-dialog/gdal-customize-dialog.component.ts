@@ -6,11 +6,8 @@ import {
   computed,
   effect,
 } from '@angular/core';
-import { FormsModule } from '@angular/forms';
 import { disabled, form, minLength, pattern } from '@angular/forms/signals';
 import { MAT_DIALOG_DATA } from '@angular/material/dialog';
-import { MatExpansionModule } from '@angular/material/expansion';
-import { MatTreeModule } from '@angular/material/tree';
 import { TranslateModule } from '@ngx-translate/core';
 
 import { CodeBlockComponent } from '@components/shared/code-block/code-block.component';
@@ -19,15 +16,15 @@ import { DocsModalComponent } from '@components/shared/docs-modal/docs-modal.com
 import { StepComponent } from '@components/shared/step-by-step/step/step.component';
 import { StepByStepHeaderComponent } from '@components/shared/step-by-step/step-by-step-header/step-by-step-header.component';
 import { StepByStepComponent } from '@components/shared/step-by-step/step-by-step.component';
+import { GDALCategory } from '@models';
 import {
   GdalOptions,
   GdalOs,
   GdalService,
+  GdalProductInfo,
   GDAL_VERSIONS,
-  GDAL_COMMAND_PLACEHOLDER,
 } from '@services/gdal/gdal.service';
 
-import { GdalCustomizeDialogData } from '../gdal-customize-menu.component';
 import { GDALDatasetSelectorComponent } from './dataset-selector/dataset-selector.component';
 import {
   EnvironmentOptions,
@@ -52,13 +49,15 @@ interface GdalConfigModel {
   };
 }
 
+export interface GdalCustomizeDialogData {
+  product: GdalProductInfo;
+  datasets: GDALCategory;
+}
+
 @Component({
   selector: 'app-gdal-customize-dialog',
   imports: [
     TranslateModule,
-    MatExpansionModule,
-    MatTreeModule,
-    FormsModule,
     DocsModalComponent,
     CodeBlockComponent,
     CopyToClipboardComponent,
@@ -76,7 +75,6 @@ interface GdalConfigModel {
 export class GdalCustomizeDialogComponent {
   readonly data = inject<GdalCustomizeDialogData>(MAT_DIALOG_DATA);
   gdalService = inject(GdalService);
-  gdalVersions = GDAL_VERSIONS;
 
   gdalConfigModel = signal<GdalConfigModel>({
     selectedDatasets: [],
@@ -89,13 +87,12 @@ export class GdalCustomizeDialogComponent {
       output: {
         format: 'GTiff',
         filename: '',
-        type: 'gdal',
       },
       environment: {
         minimalCommand: false,
         nisarDriver: false,
         os: this.getOS(),
-        gdalVersion: this.gdalVersions[0],
+        gdalVersion: GDAL_VERSIONS[0],
       },
     },
   });
@@ -112,19 +109,19 @@ export class GdalCustomizeDialogComponent {
     disabled(
       schemaPath.configureOptions.environment.minimalCommand,
       ({ valueOf }) =>
-        valueOf(schemaPath.configureOptions.environment.os) == 'Windows',
+        valueOf(schemaPath.configureOptions.environment.os) === 'Windows',
     );
     disabled(
       schemaPath.configureOptions.environment.nisarDriver,
       ({ valueOf }) =>
-        valueOf(schemaPath.configureOptions.environment.os) == 'Windows',
+        valueOf(schemaPath.configureOptions.environment.os) === 'Windows',
     );
     minLength(schemaPath.selectedDatasets, 1, {
       message: 'SELECT_A_DATASET_TO_CONTINUE',
     });
     pattern(
       schemaPath.configureOptions.geospatial.selectedProjection,
-      /\b(?:EPSG:\d{4}|WGS84)\b/,
+      /\b(?:EPSG:\d{5}|WGS84)\b/,
       { message: 'REPROJECT_ERROR' },
     );
     pattern(
@@ -179,23 +176,14 @@ export class GdalCustomizeDialogComponent {
     });
   });
   gdalCommands = computed(() =>
-    this.gdalConfigForm.selectedDatasets().value()
-      ? this.gdalOptions().map((gdalOptions) =>
-          this.gdalService.generateGDALCommand(gdalOptions),
-        )
-      : [GDAL_COMMAND_PLACEHOLDER],
+    this.gdalOptions().map((gdalOptions) =>
+      this.gdalService.generateGDALCommand(gdalOptions),
+    ),
   );
   gdalCommand = computed(() => this.gdalCommands().join('\n'));
   gdalRC = computed(() =>
     this.gdalConfigForm.selectedDatasets().value()
       ? this.gdalService.generateGdalrc(this.gdalOptions()[0])
-      : '',
-  );
-  qgisCommands = computed(() =>
-    this.gdalConfigForm.selectedDatasets().value()
-      ? this.gdalOptions().map((gdalOptions) =>
-          this.gdalService.generateQGISScript(gdalOptions),
-        )
       : '',
   );
   homeDirectory = computed(() => (this.isWindows() ? '%USERPROFILE%' : '~'));
@@ -207,17 +195,6 @@ export class GdalCustomizeDialogComponent {
   datasetSelected = computed(
     () => this.gdalConfigForm.selectedDatasets().value()?.length > 0,
   );
-  datasetSelectedTooltip = computed(() => {
-    if (this.datasetSelected()) {
-      if (this.multiVariableExport()) {
-        return 'DATASETS_SELECTED';
-      }
-
-      return 'DATASET_SELECTED';
-    }
-
-    return 'SELECT_A_DATASET_TO_CONTINUE';
-  });
 
   netrcContent = `\
 machine urs.earthdata.nasa.gov

@@ -1,7 +1,6 @@
 import { Component, computed, input } from '@angular/core';
 import { FieldTree, FormField } from '@angular/forms/signals';
 import { MatIconButton } from '@angular/material/button';
-import { MatButtonToggleModule } from '@angular/material/button-toggle';
 import { MatIcon } from '@angular/material/icon';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { MatTreeModule } from '@angular/material/tree';
@@ -17,7 +16,6 @@ import { PolarizationSelectorComponent } from './polarization-selector/polarizat
 @Component({
   selector: 'app-gdal-dataset-selector',
   imports: [
-    MatButtonToggleModule,
     MatTreeModule,
     MatTooltipModule,
     TranslatePipe,
@@ -40,13 +38,15 @@ export class GDALDatasetSelectorComponent {
     this.toAngularMaterialTree(this.datasets()),
   );
 
-  childrenAccessor = (node: DatasetNode) =>
-    node.kind === 'category' ? node.children : [];
+  childrenAccessor(node: DatasetNode) {
+    return node.kind === 'category' ? node.children : [];
+  }
 
-  hasChild = (_: number, node: DatasetNode) =>
-    node.kind === 'category' && node.children.length > 0;
+  hasChild(_: number, node: DatasetNode) {
+    return node.kind === 'category' && node.children.length > 0;
+  }
 
-  toAngularMaterialTree(datasets: GDALCategory): DatasetNode[] {
+  private toAngularMaterialTree(datasets: GDALCategory): DatasetNode[] {
     return datasets
       .pruneEmptyCategories()
       .toDisplayTree()

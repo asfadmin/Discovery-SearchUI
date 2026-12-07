@@ -8,7 +8,7 @@
       >
         @for (format of outputFormats; track format) {
           <mat-option [value]="format">
-            {{ format.toUpperCase() | translate }}
+            {{ format | uppercase | translate }}
           </mat-option>
         }
       </mat-select>
@@ -16,9 +16,7 @@
   </span>
   <span class="option filename">
     <mat-form-field>
-      <mat-label class="filename">
-        {{ 'OUTPUT_FILENAME' | translate }}</mat-label
-      >
+      <mat-label> {{ 'OUTPUT_FILENAME' | translate }}</mat-label>
       <input
         matInput
         [formField]="output().filename"
