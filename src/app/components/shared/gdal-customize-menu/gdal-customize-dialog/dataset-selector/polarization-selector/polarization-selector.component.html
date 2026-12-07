@@ -14,10 +14,10 @@
       </div>
 
       <div class="polarization-grid">
-        @for (row of categoryTypeToGrid(node().kind); track $index) {
+        @for (row of grid(); track $index) {
           <div class="polarization-row">
             <p class="polarization-legend y">
-              {{ row.at(-1).slice(0, row.at(-1).length / 2) }}
+              {{ gridLegend()[$index] }}
             </p>
 
             @for (polarization of row; track $index) {
@@ -68,12 +68,9 @@
         }
         <div class="polarization-row">
           <p class="polarization-legend y"></p>
-          @for (
-            polarization of categoryTypeToGrid(node().kind)[0];
-            track polarization
-          ) {
+          @for (polarization of gridLegend(); track polarization) {
             <p class="polarization-legend x">
-              {{ polarization.slice(polarization.length / 2) }}
+              {{ polarization }}
             </p>
           }
         </div>

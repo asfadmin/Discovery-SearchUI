@@ -1,12 +1,12 @@
 import { KeyValuePipe } from '@angular/common';
-import { Component, input, signal } from '@angular/core';
+import { Component, computed, input, signal } from '@angular/core';
 import { FieldTree, FormField } from '@angular/forms/signals';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { TranslatePipe } from '@ngx-translate/core';
 
 import { CovarianceGraphicComponent } from '@components/shared/covariance-graphic/covariance-graphic.component';
 import { PolarizationGraphicComponent } from '@components/shared/polarization-graphic/polarization-graphic.component';
-import { CategoryType, DatasetNode } from '@models';
+import { DatasetNode } from '@models';
 
 import { DatasetInfoComponent } from '../dataset-info/dataset-info.component';
 import { DatasetToggleComponent } from '../dataset-toggle/dataset-toggle.component';
@@ -33,8 +33,8 @@ export class PolarizationSelectorComponent {
     >();
   datasetField = input.required<FieldTree<string[]>>();
 
-  categoryTypeToGrid(type: CategoryType): string[][] {
-    if (type === 'covariance_grid') {
+  grid = computed(() => {
+    if (this.node().kind === 'covariance_grid') {
       return [
         ['HHHH', 'HHHV', 'HHVH', 'HHVV'],
         ['', 'HVHV', 'HVVH', 'HVVV'],
@@ -43,17 +43,19 @@ export class PolarizationSelectorComponent {
       ];
     }
 
-    if (type === 'polarization_grid') {
-      return [
-        ['HH', 'HV'],
-        ['VH', 'VV'],
-      ];
+    return [
+      ['HH', 'HV'],
+      ['VH', 'VV'],
+    ];
+  });
+
+  gridLegend = computed(() => {
+    if (this.node().kind === 'covariance_grid') {
+      return ['HH', 'HV', 'VH', 'VV'];
     }
 
-    throw new TypeError(
-      "categoryTypeToGrid received a type string which is not 'polarization_grid' or 'covariance_grid'.",
-    );
-  }
+    return ['H', 'V'];
+  });
 
   hoverPolarizations = signal<string[]>([]);
 
