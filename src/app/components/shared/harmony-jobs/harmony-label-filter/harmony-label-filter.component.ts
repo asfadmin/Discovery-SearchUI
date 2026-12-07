@@ -14,26 +14,21 @@ import { MatInputModule } from '@angular/material/input';
   imports: [MatFormFieldModule, MatInputModule, FormField],
   template: `
     <mat-form-field appearance="outline">
-      <mat-label>Label</mat-label>
+      <mat-label>Job Label</mat-label>
       <input matInput [formField]="labelForm.text" placeholder="My Label" />
       <mat-hint>Comma-separated list</mat-hint>
     </mat-form-field>
   `,
 })
 export class HarmonyLabelFilterComponent {
-  label = model.required<string>();
+  label = model<string | null>(null);
 
-  private state = linkedSignal(() => ({ text: this.label() }));
+  private state = linkedSignal(() => ({ text: this.label() ?? '' }));
   protected labelForm = form(this.state);
 
   constructor() {
     effect(() => {
-      const text = this.state().text;
-      if (!text) {
-        return;
-      }
-
-      const next = text.trim();
+      const next = this.state().text.trim() || null;
       if (next !== untracked(this.label)) {
         this.label.set(next);
       }

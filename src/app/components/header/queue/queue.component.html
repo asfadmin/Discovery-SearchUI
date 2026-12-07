@@ -205,8 +205,6 @@
     <div class="harmony-filters">
       @if (!harmonyStore.token()) {
         Sign in to view harmony jobs.
-      } @else if (harmonyStore.areNoResults()) {
-        No Results Found
       } @else {
         <app-harmony-label-filter
           [label]="harmonyStore.label()"
@@ -215,7 +213,11 @@
       }
     </div>
 
-    <app-harmony-jobs-list />
+    @if (harmonyStore.areNoResults()) {
+      No Results Found
+    } @else {
+      <app-harmony-jobs-list />
+    }
 
     @if (harmonyStore.showPaginator()) {
       <app-harmony-jobs-paginator />
