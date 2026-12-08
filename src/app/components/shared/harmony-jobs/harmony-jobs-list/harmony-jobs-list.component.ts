@@ -11,6 +11,7 @@ import {
   DataLinksPipe,
   HarmonyJobDetailComponent,
 } from './harmony-job-detail/harmony-job-detail.component';
+import { HarmonyJobStatusComponent } from './harmony-job-detail/harmony-job-status/harmony-job-status.component';
 
 @Component({
   selector: 'app-harmony-jobs-list',
@@ -19,6 +20,7 @@ import {
     MatListModule,
     MatChipsModule,
     HarmonyJobDetailComponent,
+    HarmonyJobStatusComponent,
     DataLinksPipe,
   ],
   templateUrl: 'harmony-jobs-list.component.html',

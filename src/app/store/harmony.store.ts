@@ -132,7 +132,6 @@ export const HarmonyStore = signalStore(
           distinctUntilChanged(sameQuery),
           filter((q): q is JobsQuery & { token: string } => q.token !== null),
           switchMap((jobsQuery) => {
-            console.log(jobsQuery);
             patchState(store, { isLoading: true });
 
             const { token, label } = jobsQuery;

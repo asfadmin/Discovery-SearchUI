@@ -11,6 +11,15 @@ export interface HarmonyLink {
   type: string;
 }
 
+export type HarmonyJobStatus =
+  | 'ready'
+  | 'queued'
+  | 'running'
+  | 'successful'
+  | 'failed'
+  | 'canceled'
+  | 'warning';
+
 export interface HarmonyJob {
   createdAt: string;
   dataExpiration: string;
@@ -22,7 +31,7 @@ export interface HarmonyJob {
   progress: number;
   request: string;
   serviceName: string;
-  status: string;
+  status: HarmonyJobStatus;
   steps: string;
   updatedAt: string;
   username: string;

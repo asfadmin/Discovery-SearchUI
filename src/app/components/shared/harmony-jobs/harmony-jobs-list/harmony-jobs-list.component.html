@@ -18,12 +18,10 @@
               {{ numLinks }} Data File{{ numLinks === 1 ? '' : 's' }}
             </span>
           }
-
-          @if (job.state === 'loading') {
-            <mat-chip>Loading...</mat-chip>
-          } @else {
-            <mat-chip>{{ job.status }}</mat-chip>
-          }
+          <app-harmony-job-status
+            [status]="job.status"
+            [isLoading]="job.state === 'loading'"
+          />
         </span>
       </mat-list-item>
 
