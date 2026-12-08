@@ -23,8 +23,20 @@
 
   <div class="doc-feedback-div">
     <div class="docs-div header-link">
-      <button (click)="tab.set('downloads')">Downloads</button>
-      <button (click)="tab.set('harmony')">Harmony</button>
+      <button
+        mat-flat-button
+        [color]="tab() === 'downloads' ? 'primary' : 'secondary'"
+        (click)="tab.set('downloads')"
+      >
+        Downloads
+      </button>
+      <button
+        mat-flat-button
+        [color]="tab() === 'harmony' ? 'primary' : 'secondary'"
+        (click)="tab.set('harmony')"
+      >
+        Harmony
+      </button>
     </div>
     <div
       class="docs-div header-link"
