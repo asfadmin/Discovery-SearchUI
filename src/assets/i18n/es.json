@@ -893,6 +893,7 @@
   "SETUP_GDALRC": "Para configurar GDAL de modo que acceda a los datos NISAR a través de EDC, cree un archivo con el siguiente contenido en '~/.gdal/gdalrc'.",
   "SETUP_NETRC": "Para descargar datos NISAR se requiere autenticación con NASA Earthdata Cloud (EDC). Coloque un archivo llamado 'netrc' en su directorio de inicio o de usuario para que GDAL pueda autenticarse con EDC.",
   "SHADED_RELIEF": "Relieve Sombreado",
+  "SHADED_RELIEF_INFO": "Relieve sombreado en escala de grises del ASTER Global DEM. Abrir para más información.",
   "SHADED_RELIEF_LAYER": "Capa de Relieve Sombreado",
   "SHARE_SAVE": "Compartir/Guardar",
   "SHARE_SAVE_INFORMATION": "Comparta esta búsqueda con otras personas y administre sus búsquedas",

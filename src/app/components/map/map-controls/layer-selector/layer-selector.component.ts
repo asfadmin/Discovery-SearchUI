@@ -11,6 +11,7 @@ import { Store } from '@ngrx/store';
 import { TranslateModule } from '@ngx-translate/core';
 import { SubSink } from 'subsink';
 
+import { DocsModalComponent } from '@components/shared/docs-modal/docs-modal.component';
 import * as models from '@models';
 import { MapService, ScreenSizeService } from '@services';
 import { AppState } from '@store';
@@ -35,6 +36,7 @@ import * as searchStore from '@store/search';
     MatRadioButton,
     AsyncPipe,
     TranslateModule,
+    DocsModalComponent,
   ],
 })
 export class LayerSelectorComponent implements OnInit, OnDestroy {

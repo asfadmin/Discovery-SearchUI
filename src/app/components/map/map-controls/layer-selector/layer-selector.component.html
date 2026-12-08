@@ -48,7 +48,16 @@
     [value]="layerTypes.SHADED_RELIEF"
   >
     <mat-icon class="control-icon" iconPositionEnd>texture</mat-icon>
-    {{ 'SHADED_RELIEF_LAYER' | translate }}
+    <span class="layer-label">
+      {{ 'SHADED_RELIEF_LAYER' | translate }}
+      <app-docs-modal
+        class="layer-info"
+        url="https://www.earthdata.nasa.gov/news/blog/global-digital-elevation-models-now-available-aster-gdem-srtm"
+        tooltip="SHADED_RELIEF_INFO"
+        (click)="$event.stopPropagation()"
+      >
+      </app-docs-modal>
+    </span>
   </button>
 
   <mat-divider></mat-divider>
