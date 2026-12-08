@@ -4,7 +4,7 @@
       <ng-content select=".step-header"></ng-content>
     </h2>
     <span class="flex-grow"></span>
-    @for (error of fieldTree()?.().errorSummary(); track error) {
+    @for (error of fieldTree()?.().errorSummary(); track error.message) {
       <p
         class="step-error"
         [class.error]="errorType() === 'error'"
@@ -14,14 +14,14 @@
       </p>
     }
     <mat-icon
-      [fontIcon]="this.configureIcon()"
-      [class.error]="this.fieldTree()?.().invalid() && errorType() === 'error'"
-      [class.info]="this.fieldTree()?.().invalid() && errorType() === 'info'"
+      [fontIcon]="configureIcon()"
+      [class.error]="fieldTree()?.().invalid() && errorType() === 'error'"
+      [class.info]="fieldTree()?.().invalid() && errorType() === 'info'"
       class="step-icon"
     ></mat-icon>
   </div>
 
-  @if (this.expanded()) {
+  @if (expanded()) {
     <div class="step-card-content">
       <ng-content></ng-content>
     </div>

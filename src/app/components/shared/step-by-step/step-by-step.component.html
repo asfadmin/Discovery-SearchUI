@@ -2,7 +2,7 @@
   <button
     matIconButton
     (click)="dialogRef.close()"
-    [aria-label]="'CLOSE' | translate"
+    [attr.aria-label]="'CLOSE' | translate"
   >
     <mat-icon fontIcon="close"></mat-icon>
   </button>
@@ -17,8 +17,9 @@
 <div class="flex-grow"></div>
 
 <div class="footer">
-  <ng-content select=".footer-extras"> <div></div> </ng-content>
+  <ng-content select=".footer-extras"> </ng-content>
+  <div class="flex-grow"></div>
   <button matButton (click)="dialogRef.close()">
-    <h2>{{ 'CLOSE' | translate }}</h2>
+    {{ 'CLOSE' | translate }}
   </button>
 </div>

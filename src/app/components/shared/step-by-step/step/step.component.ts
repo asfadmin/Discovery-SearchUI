@@ -46,18 +46,18 @@ export class StepComponent<T = any> {
 
   configureIcon = computed(() => {
     if (this.fieldTree()?.().invalid()) {
-      return 'error';
+      return this.errorIcon();
     }
 
     if (this.expanded()) {
       if (this.fieldTree()?.().dirty()) {
-        return 'check';
+        return this.successIcon();
       }
 
-      return 'keyboard_arrow_down';
+      return this.expandIcon();
     }
 
-    return 'keyboard_arrow_up';
+    return this.collapseIcon();
   });
 
   public tooltip = computed<string>(

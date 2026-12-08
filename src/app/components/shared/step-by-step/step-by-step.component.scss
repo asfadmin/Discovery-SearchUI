@@ -1,11 +1,4 @@
-@use '@angular/material' as mat;
 @use 'asf-theme-variables' as *;
-
-.gdal-export-wrapper {
-  height: 100%;
-  padding: 1em;
-  overflow-x: hidden;
-}
 
 .exit-button {
   position: absolute;
