@@ -15,8 +15,8 @@ import { MatInputModule } from '@angular/material/input';
   template: `
     <mat-form-field appearance="outline">
       <mat-label>Job Label</mat-label>
-      <input matInput [formField]="labelForm.text" placeholder="My Label" />
-      <mat-hint>Comma-separated list</mat-hint>
+      <input matInput [formField]="labelForm.text" />
+      <mat-hint>Filter jobs by label</mat-hint>
     </mat-form-field>
   `,
 })
