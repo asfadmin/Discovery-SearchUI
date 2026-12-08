@@ -1,0 +1,17 @@
+<app-dataset-chip class="status-chip" [class]="`status-${status()}`">
+  @if (isLoading()) {
+    <span> Loading... </span>
+    <span>
+      <mat-icon class="status-running">autorenew</mat-icon>
+    </span>
+  } @else {
+    <span>
+      {{ status() }}
+    </span>
+    <span>
+      @if (status_icon[status()]; as icon) {
+        <mat-icon [class]="`status-${status()}`">{{ icon }}</mat-icon>
+      }
+    </span>
+  }
+</app-dataset-chip>

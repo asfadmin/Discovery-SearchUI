@@ -3,6 +3,7 @@ import { Component, computed, inject } from '@angular/core';
 import { MatChipsModule } from '@angular/material/chips';
 import { MatListModule } from '@angular/material/list';
 
+import { DatasetChipComponent } from '@components/shared/gdal-customize-menu/gdal-customize-dialog/gdal-dataset-selector/dataset-info/dataset-chip/dataset-chip.component';
 import { HarmonyJob } from '@models';
 import { HarmonyService } from '@services';
 import { HarmonyStore } from '@store';
@@ -11,7 +12,7 @@ import {
   DataLinksPipe,
   HarmonyJobDetailComponent,
 } from './harmony-job-detail/harmony-job-detail.component';
-import { HarmonyJobStatusComponent } from './harmony-job-detail/harmony-job-status/harmony-job-status.component';
+import { HarmonyJobStatusComponent } from './harmony-job-status/harmony-job-status.component';
 
 @Component({
   selector: 'app-harmony-jobs-list',
@@ -22,6 +23,7 @@ import { HarmonyJobStatusComponent } from './harmony-job-detail/harmony-job-stat
     HarmonyJobDetailComponent,
     HarmonyJobStatusComponent,
     DataLinksPipe,
+    DatasetChipComponent,
   ],
   templateUrl: 'harmony-jobs-list.component.html',
   styleUrl: 'harmony-jobs-list.component.scss',

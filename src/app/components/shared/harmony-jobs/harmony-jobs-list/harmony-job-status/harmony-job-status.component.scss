@@ -1,0 +1,40 @@
+@use 'asf-theme-variables' as *;
+
+.status-chip {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.status-chip > span {
+  padding: 0.25em;
+}
+
+.status-running mat-icon {
+  animation: spin 1.5s linear infinite;
+}
+
+.status-warning {
+  @include themify($themes) {
+    color: themed('dark-primary-text');
+    background-color: themed('warn');
+  }
+}
+
+.status-failed {
+  @include themify($themes) {
+    color: themed('light-primary-text');
+    background-color: themed('err');
+  }
+}
+
+.status-successful {
+  @include themify($themes) {
+    color: themed('light-primary-text');
+    background-color: themed('primary');
+  }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
