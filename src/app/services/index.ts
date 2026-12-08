@@ -43,3 +43,4 @@ export { PointHistoryService } from './point-history.service';
 export { FrameMapService } from './frame-map.service';
 export { DisplacementDisclaimerService } from './displacement-disclaimer.service';
 export { PairSelectionService } from './map/pair-selection.service';
+export { HarmonyService } from './harmony.service';

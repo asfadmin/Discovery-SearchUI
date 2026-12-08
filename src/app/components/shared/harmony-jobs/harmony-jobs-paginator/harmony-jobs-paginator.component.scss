@@ -1,0 +1,15 @@
+.paginator {
+  display: flex;
+  flex: none;
+  flex-direction: row;
+  gap: 1em;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5em 1em;
+}
+
+.paginator > div {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}

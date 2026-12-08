@@ -1,0 +1,33 @@
+@if (store.areNoResults()) {
+  <div class="status-message">No Results Found</div>
+} @else if (loadingJobs()) {
+  <div class="status-message">Loading Jobs...</div>
+} @else {
+  <mat-nav-list>
+    @for (job of jobs(); track job.jobID) {
+      <mat-list-item (click)="toggleJob(job)">
+        <span matListItemTitle>
+          <b>{{ job.createdAt | date }}</b>
+        </span>
+        <span matListItemLine> {{ job.serviceName }} ({{ job.labels }}) </span>
+
+        <span matListItemMeta class="job-actions">
+          @if (job.state === 'loaded') {
+            @let numLinks = (job | dataLinks).length;
+            <span class="num-links">
+              {{ numLinks }} Data File{{ numLinks === 1 ? '' : 's' }}
+            </span>
+          }
+          <app-harmony-job-status
+            [status]="job.status"
+            [isLoading]="job.state === 'loading'"
+          />
+        </span>
+      </mat-list-item>
+
+      @if (selectedJobId() === job.jobID) {
+        <app-harmony-job-detail [job]="job" />
+      }
+    }
+  </mat-nav-list>
+}

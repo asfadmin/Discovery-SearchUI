@@ -22,6 +22,28 @@
   </div>
 
   <div class="doc-feedback-div">
+    <div class="docs-div header-link">
+      <button
+        mat-flat-button
+        [color]="tab() === 'downloads' ? 'primary' : 'secondary'"
+        (click)="tab.set('downloads')"
+      >
+        @if (tab() === 'downloads') {
+          <mat-icon>check</mat-icon>
+        }
+        Downloads
+      </button>
+      <button
+        mat-flat-button
+        [color]="tab() === 'harmony' ? 'primary' : 'secondary'"
+        (click)="tab.set('harmony')"
+      >
+        @if (tab() === 'harmony') {
+          <mat-icon>check</mat-icon>
+        }
+        Harmony
+      </button>
+    </div>
     <div
       class="docs-div header-link"
       [class.header-link-mobile]="breakpoint === breakpoints.MOBILE"
@@ -85,113 +107,137 @@
     showDemWarning && breakpoint === breakpoints.MOBILE
   "
 >
-  @if ((products$ | async).length > 0) {
-    <cdk-virtual-scroll-viewport itemSize="50" class="queue-scroll-viewport">
-      <mat-list
-        *cdkVirtualFor="let product of products$"
-        id="matListProducts"
-        role="list"
-        class="dl-list"
-      >
-        <mat-list-item role="listitem">
-          <div
-            matListItemTitle
-            class="item-content"
-            [ngClass]="{
-              'dl-list-item-mobile': breakpoint === breakpoints.MOBILE,
-            }"
-          >
-            @if (
-              product.metadata.fileName || product.file | filterExtension;
-              as fileName
-            ) {
-              <b>
-                @if (breakpoint !== breakpoints.MOBILE) {
-                  <span>{{ fileName | truncate: 50 }}</span>
-                }
-                @if (breakpoint === breakpoints.MOBILE) {
-                  <span>{{ fileName | truncate: 10 }}</span>
-                }
-                @if (
-                  fileName.length >
-                  (breakpoint !== breakpoints.MOBILE ? 50 : 10)
-                ) {
+  @if (tab() === 'downloads') {
+    @if ((products$ | async).length > 0) {
+      <cdk-virtual-scroll-viewport itemSize="50" class="queue-scroll-viewport">
+        <mat-list
+          *cdkVirtualFor="let product of products$"
+          id="matListProducts"
+          role="list"
+          class="dl-list"
+        >
+          <mat-list-item role="listitem">
+            <div
+              matListItemTitle
+              class="item-content"
+              [ngClass]="{
+                'dl-list-item-mobile': breakpoint === breakpoints.MOBILE,
+              }"
+            >
+              @if (
+                product.metadata.fileName || product.file | filterExtension;
+                as fileName
+              ) {
+                <b>
+                  @if (breakpoint !== breakpoints.MOBILE) {
+                    <span>{{ fileName | truncate: 50 }}</span>
+                  }
+                  @if (breakpoint === breakpoints.MOBILE) {
+                    <span>{{ fileName | truncate: 10 }}</span>
+                  }
                   @if (
-                    product.dataset === 'Sentinel-1D' ||
-                    product.dataset === 'Sentinel-1C' ||
-                    product.dataset === 'Sentinel-1B' ||
-                    product.dataset === 'Sentinel-1A'
+                    fileName.length >
+                    (breakpoint !== breakpoints.MOBILE ? 50 : 10)
                   ) {
-                    <span>{{ fileName.substr(fileName.length - 4) }}</span>
+                    @if (
+                      product.dataset === 'Sentinel-1D' ||
+                      product.dataset === 'Sentinel-1C' ||
+                      product.dataset === 'Sentinel-1B' ||
+                      product.dataset === 'Sentinel-1A'
+                    ) {
+                      <span>{{ fileName.substr(fileName.length - 4) }}</span>
+                    }
+                    @if (
+                      product.dataset === 'Sentinel-1 Interferogram (BETA)'
+                    ) {
+                      <span>{{ fileName.substr(fileName.length - 11) }}</span>
+                    }
                   }
-                  @if (product.dataset === 'Sentinel-1 Interferogram (BETA)') {
-                    <span>{{ fileName.substr(fileName.length - 11) }}</span>
-                  }
+                </b>
+              }
+              •
+              <span>
+                @if (product.bytes === 0 && !product.id.startsWith('OPERA')) {
+                  <span>{{ 'VIRTUAL' | translate }}</span>
                 }
-              </b>
+                @if (product.bytes !== 0) {
+                  <span>{{ product.bytes | readableSizeFromBytes }}</span>
+                }
+              </span>
+            </div>
+            <div
+              matListItemLine
+              [ngClass]="{
+                'dl-list-item-mobile': breakpoint === breakpoints.MOBILE,
+                'product-display-mobile': breakpoint === breakpoints.MOBILE,
+                'product-display': breakpoint !== breakpoints.MOBILE,
+              }"
+            >
+              {{ product.productTypeDisplay }}
+            </div>
+            @if (!product.metadata.job) {
+              <app-copy-to-clipboard
+                [prompt]="'COPY_FILE_ID' | translate"
+                [message]="'COPIED_FILE_ID' | translate"
+                [value]="
+                  product.metadata.productType === 'BURST_XML'
+                    ? product.id?.split('-XML')[0]
+                    : product.metadata.parentID || product.id
+                "
+                class="clipboard-button"
+                matListItemMeta
+              >
+              </app-copy-to-clipboard>
             }
-            •
-            <span>
-              @if (product.bytes === 0 && !product.id.startsWith('OPERA')) {
-                <span>{{ 'VIRTUAL' | translate }}</span>
-              }
-              @if (product.bytes !== 0) {
-                <span>{{ product.bytes | readableSizeFromBytes }}</span>
-              }
-            </span>
-          </div>
-          <div
-            matListItemLine
-            [ngClass]="{
-              'dl-list-item-mobile': breakpoint === breakpoints.MOBILE,
-              'product-display-mobile': breakpoint === breakpoints.MOBILE,
-              'product-display': breakpoint !== breakpoints.MOBILE,
-            }"
-          >
-            {{ product.productTypeDisplay }}
-          </div>
-          @if (!product.metadata.job) {
-            <app-copy-to-clipboard
-              [prompt]="'COPY_FILE_ID' | translate"
-              [message]="'COPIED_FILE_ID' | translate"
-              [value]="
-                product.metadata.productType === 'BURST_XML'
-                  ? product.id?.split('-XML')[0]
-                  : product.metadata.parentID || product.id
-              "
-              class="clipboard-button"
+            <app-download-file-button
+              class="download-button"
+              [attr.id]="'dlq_' + product.id"
+              [product]="product"
+              (productDownloaded)="downloadContinue($event)"
+              (downloadCancelled)="downloadContinue($event)"
+              [useNewDownload]="true"
               matListItemMeta
             >
-            </app-copy-to-clipboard>
-          }
-          <app-download-file-button
-            class="download-button"
-            [attr.id]="'dlq_' + product.id"
-            [product]="product"
-            (productDownloaded)="downloadContinue($event)"
-            (downloadCancelled)="downloadContinue($event)"
-            [useNewDownload]="true"
-            matListItemMeta
-          >
-          </app-download-file-button>
-          <button
-            class="close-button"
-            (click)="onRemoveProduct(product)"
-            [matTooltip]="'REMOVE_FILE' | translate"
-            mat-icon-button
-            matListItemMeta
-          >
-            <mat-icon>close</mat-icon>
-          </button>
-        </mat-list-item>
-      </mat-list>
-    </cdk-virtual-scroll-viewport>
-  }
-  @if ((products$ | async).length < 1) {
-    <div class="dl-empty-message">
-      <br /><br />
-      {{ 'YOUR_DOWNLOAD_QUEUE_IS_EMPTY' | translate }}
+            </app-download-file-button>
+            <button
+              class="close-button"
+              (click)="onRemoveProduct(product)"
+              [matTooltip]="'REMOVE_FILE' | translate"
+              mat-icon-button
+              matListItemMeta
+            >
+              <mat-icon>close</mat-icon>
+            </button>
+          </mat-list-item>
+        </mat-list>
+      </cdk-virtual-scroll-viewport>
+    }
+
+    @if ((products$ | async).length < 1) {
+      <div class="dl-empty-message">
+        <br /><br />
+        {{ 'YOUR_DOWNLOAD_QUEUE_IS_EMPTY' | translate }}
+      </div>
+    }
+  } @else if (tab() === 'harmony') {
+    <div class="harmony-filters">
+      @if (!harmonyStore.token()) {
+        Sign in to view harmony jobs.
+      } @else {
+        <app-harmony-label-filter
+          [label]="harmonyStore.label()"
+          (labelChange)="harmonyStore.setLabel($event)"
+        />
+
+        <app-harmony-jobs-list />
+
+        @if (harmonyStore.showPaginator()) {
+          <app-harmony-jobs-paginator />
+        }
+      }
     </div>
+
+    <div class="footer-margin"></div>
   }
 </mat-dialog-content>
 
@@ -215,6 +261,7 @@
             </button>
           }
         </div>
+
         <ng-container>
           @if (areAnyProducts) {
             <div class="dl-download-buttons">
