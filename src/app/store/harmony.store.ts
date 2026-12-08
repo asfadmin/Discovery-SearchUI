@@ -28,7 +28,7 @@ import * as userStore from '@store/user';
 interface HarmonyState {
   jobs: HarmonyJob[];
   pageLinks: HarmonyLink[];
-  curr: string | null;
+  selectedJobId: string | null;
   isLoading: boolean;
   label: string | null;
 }
@@ -36,7 +36,7 @@ interface HarmonyState {
 const initialState: HarmonyState = {
   jobs: [],
   pageLinks: [],
-  curr: null,
+  selectedJobId: null,
   isLoading: false,
   label: null,
 };
@@ -100,62 +100,8 @@ export const HarmonyStore = signalStore(
       ),
     };
   }),
-  withMethods((store, harmony = inject(HarmonyService)) => ({
-    setLabel: (label: string) => patchState(store, { label }),
-
-    loadJobs: rxMethod<JobsQuery>(
-      pipe(
-        debounceTime(500),
-        distinctUntilChanged(sameQuery),
-        filter((q): q is JobsQuery & { token: string } => q.token !== null),
-        switchMap((jobsQuery) => {
-          console.log(jobsQuery);
-          patchState(store, { isLoading: true });
-
-          const { token, label } = jobsQuery;
-          const jobsRequest$ = harmony.getJobs$(token, label);
-
-          const onSuccess = ({ jobs, links }) =>
-            patchState(store, { jobs, pageLinks: links, isLoading: false });
-
-          const onError = (err: unknown) => {
-            patchState(store, {
-              jobs: [],
-              pageLinks: [],
-              isLoading: false,
-            });
-            console.error(err);
-          };
-
-          return jobsRequest$.pipe(
-            tapResponse({
-              next: onSuccess,
-              error: onError,
-            }),
-          );
-        }),
-      ),
-    ),
-    loadPage: async (pageLink: HarmonyLink) => {
-      const token = store.token();
-      if (!token) {
-        return;
-      }
-
-      try {
-        patchState(store, { isLoading: true, jobs: [], pageLinks: [] });
-        const resp = await firstValueFrom(
-          harmony.getPage$(pageLink.href, token),
-        );
-
-        const { jobs, links } = resp;
-        patchState(store, { jobs, pageLinks: links, isLoading: false });
-      } catch (error) {
-        console.log(error);
-        patchState(store, { isLoading: false });
-      }
-    },
-    getJob: async (jobID: string) => {
+  withMethods((store, harmony = inject(HarmonyService)) => {
+    const getJob = async (jobID: string) => {
       const token = store.token();
       if (!token) {
         return;
@@ -174,8 +120,92 @@ export const HarmonyStore = signalStore(
         console.error('Error loading job.', err);
         patchState(store, updateJob(jobID, { state: 'error' }));
       }
-    },
-  })),
+    };
+
+    return {
+      getJob,
+      setLabel: (label: string) => patchState(store, { label }),
+
+      loadJobs: rxMethod<JobsQuery>(
+        pipe(
+          debounceTime(500),
+          distinctUntilChanged(sameQuery),
+          filter((q): q is JobsQuery & { token: string } => q.token !== null),
+          switchMap((jobsQuery) => {
+            console.log(jobsQuery);
+            patchState(store, { isLoading: true });
+
+            const { token, label } = jobsQuery;
+            const jobsRequest$ = harmony.getJobs$(token, label);
+
+            const onSuccess = ({ jobs, links }) =>
+              patchState(store, {
+                jobs,
+                pageLinks: links,
+                isLoading: false,
+                selectedJobId: null,
+              });
+
+            const onError = (err: unknown) => {
+              patchState(store, {
+                jobs: [],
+                pageLinks: [],
+                isLoading: false,
+                selectedJobId: null,
+              });
+              console.error(err);
+            };
+
+            return jobsRequest$.pipe(
+              tapResponse({
+                next: onSuccess,
+                error: onError,
+              }),
+            );
+          }),
+        ),
+      ),
+      loadPage: async (pageLink: HarmonyLink) => {
+        const token = store.token();
+        if (!token) {
+          return;
+        }
+
+        try {
+          patchState(store, {
+            isLoading: true,
+            jobs: [],
+            pageLinks: [],
+            selectedJobId: null,
+          });
+          const resp = await firstValueFrom(
+            harmony.getPage$(pageLink.href, token),
+          );
+
+          const { jobs, links } = resp;
+          patchState(store, {
+            jobs,
+            pageLinks: links,
+            isLoading: false,
+            selectedJobId: null,
+          });
+        } catch (error) {
+          console.log(error);
+          patchState(store, { isLoading: false });
+        }
+      },
+      toggleSelected: async (jobId: string) => {
+        const selected = store.selectedJobId();
+
+        if (selected === jobId) {
+          patchState(store, { selectedJobId: null });
+        } else {
+          patchState(store, { selectedJobId: jobId });
+          await getJob(jobId);
+        }
+      },
+    };
+  }),
   withHooks({
     onInit: ({ loadJobs, token, label }) =>
       loadJobs(computed(() => ({ token: token(), label: label() }))),

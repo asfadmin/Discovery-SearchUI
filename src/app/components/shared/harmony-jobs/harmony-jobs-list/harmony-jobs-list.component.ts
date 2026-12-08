@@ -1,5 +1,5 @@
 import { DatePipe } from '@angular/common';
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, computed, inject } from '@angular/core';
 import { MatChipsModule } from '@angular/material/chips';
 import { MatListModule } from '@angular/material/list';
 
@@ -31,17 +31,9 @@ export class HarmonyJobsListComponent {
   jobs = computed(() => this.store.jobs());
   loadingJobs = computed(() => this.store.areJobsLoading());
 
-  selectedJobId = signal<string>(null);
+  selectedJobId = computed(() => this.store.selectedJobId());
 
   async toggleJob(job: HarmonyJob) {
-    const jobId = job.jobID;
-    const selected = this.selectedJobId();
-
-    if (selected === jobId) {
-      this.selectedJobId.set(null);
-    } else {
-      this.selectedJobId.set(jobId);
-      await this.store.getJob(jobId);
-    }
+    await this.store.toggleSelected(job.jobID);
   }
 }

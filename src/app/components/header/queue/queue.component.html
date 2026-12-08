@@ -28,6 +28,9 @@
         [color]="tab() === 'downloads' ? 'primary' : 'secondary'"
         (click)="tab.set('downloads')"
       >
+        @if (tab() === 'downloads') {
+          <mat-icon>check</mat-icon>
+        }
         Downloads
       </button>
       <button
@@ -35,6 +38,9 @@
         [color]="tab() === 'harmony' ? 'primary' : 'secondary'"
         (click)="tab.set('harmony')"
       >
+        @if (tab() === 'harmony') {
+          <mat-icon>check</mat-icon>
+        }
         Harmony
       </button>
     </div>
