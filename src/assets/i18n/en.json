@@ -1,4 +1,10 @@
 {
+  "SUBMIT_HARMONY_JOB": "Customize Product With Harmony",
+  "CUSTOMIZE_WITH_GDAL": "Customize Product with GDAL Snippet",
+  "CUSTOMIZE_WITH_HARMONY": "Customize Product with Harmony Job",
+  "SELECT_DATASETS_HARMONY": "Select Datasets to Transform",
+  "CONFIGURE_HARMONY_OPTIONS_AND_SUBMIT": "Configure Harmony Job Options and Submit Job",
+  "DOWNLOAD_HARMONY_OUTPUTS": "Download Harmony Job Outputs",
   "ABSOLUTE_ORBIT": "Absolute Orbit",
   "ACCESS_CODE_OPTIONAL": "Access Code (optional)",
   "ACCESSING_THIS_DATA_REQUIRES_YOU_TO_LOG_IN": "Accessing this data requires you to log in.",
