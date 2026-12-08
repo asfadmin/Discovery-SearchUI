@@ -7,11 +7,20 @@ import { HarmonyJob } from '@models';
 import { HarmonyService } from '@services';
 import { HarmonyStore } from '@store';
 
-import { HarmonyJobDetailComponent } from './harmony-job-detail/harmony-job-detail.component';
+import {
+  DataLinksPipe,
+  HarmonyJobDetailComponent,
+} from './harmony-job-detail/harmony-job-detail.component';
 
 @Component({
   selector: 'app-harmony-jobs-list',
-  imports: [DatePipe, MatListModule, MatChipsModule, HarmonyJobDetailComponent],
+  imports: [
+    DatePipe,
+    MatListModule,
+    MatChipsModule,
+    HarmonyJobDetailComponent,
+    DataLinksPipe,
+  ],
   templateUrl: 'harmony-jobs-list.component.html',
   styleUrl: 'harmony-jobs-list.component.scss',
 })

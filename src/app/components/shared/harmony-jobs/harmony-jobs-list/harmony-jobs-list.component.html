@@ -1,5 +1,7 @@
-@if (loadingJobs()) {
-  <div class="loading-message">Loading Jobs...</div>
+@if (store.areNoResults()) {
+  <div class="status-message">No Results Found</div>
+} @else if (loadingJobs()) {
+  <div class="status-message">Loading Jobs...</div>
 } @else {
   <mat-nav-list>
     @for (job of jobs(); track job.jobID) {
@@ -15,7 +17,14 @@
           </span>
 
           <span class="job-actions">
-            @if (job?.state === 'loading') {
+            @if (job.state === 'loaded') {
+              @let numLinks = (job | dataLinks).length;
+              <span class="num-links">
+                {{ numLinks }} Data File{{ numLinks === 1 ? '' : 's' }}
+              </span>
+            }
+
+            @if (job.state === 'loading') {
               <mat-chip>Loading...</mat-chip>
             } @else {
               <mat-chip>{{ job.status }}</mat-chip>

@@ -1,16 +1,1 @@
-@if (job().state === 'loaded') {
-  <ul class="job-links">
-    @for (link of dataLinks(); track link.href) {
-      <li>
-        <a [href]="link.href" target="_blank" rel="noopener">
-          <span class="link-title">{{ link.title }}</span>
-          <span class="link-type">{{ link.type }}</span>
-        </a>
-      </li>
-    }
-  </ul>
-} @else if (job().state === 'loading') {
-  Loading Job Details...
-} @else if (job().state === 'error') {
-  Error loading job details.
-}
+

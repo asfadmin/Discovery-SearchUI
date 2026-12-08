@@ -1,25 +1,91 @@
+@use 'asf-theme-variables' as *;
+
+:host {
+  display: block;
+}
+
+.detail {
+  margin: 0 1rem 0.75rem;
+  padding: 0.75rem 1rem;
+  background: var(--mat-sys-surface-container-low);
+  border-left: 3px solid var(--mat-sys-primary);
+  border-radius: 0 var(--mat-sys-corner-small) var(--mat-sys-corner-small) 0;
+}
+
+// Shared inset + shape for every row-like thing inside the panel
+.row {
+  padding: 0.4rem 0.5rem;
+  border-radius: var(--mat-sys-corner-extra-small);
+}
+
+.status {
+  font: var(--mat-sys-body-medium);
+  color: var(--mat-sys-on-surface-variant);
+
+  &.error {
+    color: var(--mat-sys-error);
+  }
+}
+
 .job-links {
   display: flex;
   flex-direction: column;
-  gap: 0.35em;
-  padding: 0 0 0 1em;
-  margin: 0 0 0.75em 1em;
+  gap: 0.125rem;
+  margin: 0;
+  padding: 0;
   list-style: none;
 }
 
-.job-links a {
+.link-row {
   display: flex;
-  gap: 1em;
-  justify-content: space-between;
-  overflow-wrap: anywhere;
-  text-decoration: none;
+  align-items: center;
+  gap: 1rem;
+
+  &:hover {
+    background: var(--mat-sys-surface-container-high);
+  }
 }
 
-.job-links a:hover {
-  text-decoration: underline;
+.link-info {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.25rem;
+  min-width: 0;
+}
+
+.link-title {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font: var(--mat-sys-body-medium);
+
+  @include themify($themes) {
+    color: themed('dark-primary-text');
+  }
 }
 
 .link-type {
+  padding: 0.1rem 0.5rem;
+  border-radius: var(--mat-sys-corner-full);
+  background: var(--mat-sys-secondary-container);
+  color: var(--mat-sys-on-secondary-container);
+  font: var(--mat-sys-label-small);
+}
+
+.link-actions {
+  display: flex;
   flex: none;
-  font-size: 0.85em;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.clipboard-button {
+  font-size: 16px;
+
+  @include themify($themes) {
+    color: themed('dark-primary-text');
+  }
 }

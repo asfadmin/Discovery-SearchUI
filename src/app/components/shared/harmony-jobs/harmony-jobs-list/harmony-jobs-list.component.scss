@@ -1,4 +1,4 @@
-.loading-message {
+.status-message {
   padding: 0.5em 0;
 }
 
@@ -16,5 +16,14 @@
 }
 
 .job-actions {
-  flex: none;
+  display: flex;
+  flex: none;            // don't let the row squeeze this group
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.num-links {
+  white-space: nowrap;
+  font: var(--mat-sys-label-medium);
+  color: var(--mat-sys-on-surface-variant);
 }

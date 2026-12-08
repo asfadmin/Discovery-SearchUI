@@ -210,18 +210,14 @@
           [label]="harmonyStore.label()"
           (labelChange)="harmonyStore.setLabel($event)"
         />
+
+        <app-harmony-jobs-list />
+      }
+
+      @if (harmonyStore.showPaginator()) {
+        <app-harmony-jobs-paginator />
       }
     </div>
-
-    @if (harmonyStore.areNoResults()) {
-      No Results Found
-    } @else {
-      <app-harmony-jobs-list />
-    }
-
-    @if (harmonyStore.showPaginator()) {
-      <app-harmony-jobs-paginator />
-    }
 
     <div class="footer-margin"></div>
   }
