@@ -6,30 +6,24 @@
   <mat-nav-list>
     @for (job of jobs(); track job.jobID) {
       <mat-list-item (click)="toggleJob(job)">
-        <span class="job">
-          <span class="job-info">
-            <span matListItemTitle>
-              <b>{{ job.createdAt | date }}</b>
-            </span>
-            <span matListItemLine>
-              {{ job.serviceName }} ({{ job.labels }})
-            </span>
-          </span>
+        <span matListItemTitle>
+          <b>{{ job.createdAt | date }}</b>
+        </span>
+        <span matListItemLine> {{ job.serviceName }} ({{ job.labels }}) </span>
 
-          <span class="job-actions">
-            @if (job.state === 'loaded') {
-              @let numLinks = (job | dataLinks).length;
-              <span class="num-links">
-                {{ numLinks }} Data File{{ numLinks === 1 ? '' : 's' }}
-              </span>
-            }
+        <span matListItemMeta class="job-actions">
+          @if (job.state === 'loaded') {
+            @let numLinks = (job | dataLinks).length;
+            <span class="num-links">
+              {{ numLinks }} Data File{{ numLinks === 1 ? '' : 's' }}
+            </span>
+          }
 
-            @if (job.state === 'loading') {
-              <mat-chip>Loading...</mat-chip>
-            } @else {
-              <mat-chip>{{ job.status }}</mat-chip>
-            }
-          </span>
+          @if (job.state === 'loading') {
+            <mat-chip>Loading...</mat-chip>
+          } @else {
+            <mat-chip>{{ job.status }}</mat-chip>
+          }
         </span>
       </mat-list-item>
 

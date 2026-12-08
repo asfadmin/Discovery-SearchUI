@@ -2,24 +2,21 @@
   padding: 0.5em 0;
 }
 
-.job {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  justify-content: space-between;
-  width: 100%;
-}
-
-.job-info {
-  min-width: 0;
-  overflow-wrap: anywhere;
-}
-
 .job-actions {
   display: flex;
-  flex: none;            // don't let the row squeeze this group
   align-items: center;
   gap: 0.75rem;
+}
+
+mat-list-item .job-actions {
+  align-self: center;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+mat-list-item {
+  --mat-list-list-item-container-shape: 12px;
 }
 
 .num-links {
