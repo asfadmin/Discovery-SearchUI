@@ -1,0 +1,14 @@
+<div class="gdal-dataset-info">
+  <div class="gdal-dataset-row">
+    <span class="gdal-dataset-name">{{ dataset().name }}</span>
+    @if (dataset().type) {
+      <app-dataset-chip>{{ dataset().type }}</app-dataset-chip>
+    }
+    @if (dataset().unit) {
+      <app-dataset-chip>{{ dataset().unit }}</app-dataset-chip>
+    }
+  </div>
+  <div class="gdal-dataset-row">
+    <span class="gdal-dataset-path">{{ dataset().path }}</span>
+  </div>
+</div>

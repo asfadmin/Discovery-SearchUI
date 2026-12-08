@@ -1,4 +1,3 @@
-import { KeyValuePipe } from '@angular/common';
 import {
   Component,
   inject,
@@ -7,180 +6,136 @@ import {
   computed,
   effect,
 } from '@angular/core';
-import { FormsModule } from '@angular/forms';
-import {
-  disabled,
-  form,
-  FormField,
-  minLength,
-  pattern,
-} from '@angular/forms/signals';
-import { MatButton, MatIconButton } from '@angular/material/button';
-import {
-  MatButtonToggle,
-  MatButtonToggleGroup,
-} from '@angular/material/button-toggle';
-import { MatCheckbox } from '@angular/material/checkbox';
-import { MatPseudoCheckbox } from '@angular/material/core';
-import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
-import { MatExpansionModule } from '@angular/material/expansion';
-import { MatIcon } from '@angular/material/icon';
-import {
-  MatFormField,
-  MatLabel,
-  MatInput,
-  MatError,
-} from '@angular/material/input';
-import { MatSelect, MatOption } from '@angular/material/select';
-import { MatTooltip } from '@angular/material/tooltip';
-import { MatTreeModule } from '@angular/material/tree';
+import { disabled, form, minLength, pattern } from '@angular/forms/signals';
+import { MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { TranslateModule } from '@ngx-translate/core';
 
 import { CodeBlockComponent } from '@components/shared/code-block/code-block.component';
 import { CopyToClipboardComponent } from '@components/shared/copy-to-clipboard';
-import { CovarianceGraphicComponent } from '@components/shared/covariance-graphic/covariance-graphic.component';
 import { DocsModalComponent } from '@components/shared/docs-modal/docs-modal.component';
-import { PolarizationGraphicComponent } from '@components/shared/polarization-graphic/polarization-graphic.component';
-import { CategoryType, DatasetNode, GDALCategory } from '@models';
+import { StepComponent } from '@components/shared/step-by-step/step/step.component';
+import { StepByStepHeaderComponent } from '@components/shared/step-by-step/step-by-step-header/step-by-step-header.component';
+import { StepByStepComponent } from '@components/shared/step-by-step/step-by-step.component';
+import { GDALCategory } from '@models';
 import {
-  GdalFormats,
   GdalOptions,
   GdalOs,
   GdalService,
-  GdalVersion,
-  GDAL_FORMATS,
-  GDAL_OS,
+  GdalProductInfo,
   GDAL_VERSIONS,
-  GDAL_COMMAND_PLACEHOLDER,
 } from '@services/gdal/gdal.service';
 
 import {
-  GdalCustomizeMenuComponent,
-  GdalCustomizeDialogData,
-} from '../gdal-customize-menu.component';
-import { TypeSafeMatTreeNodeDefDirective } from './gdal-customize-dialog-typing.directive';
+  EnvironmentOptions,
+  EnvironmentOptionsComponent,
+} from './environment-options/environment-options.component';
+import { GDALDatasetSelectorComponent } from './gdal-dataset-selector/gdal-dataset-selector.component';
+import {
+  OutputFileOptions,
+  OutputFileOptionsComponent,
+} from './output-file-options/output-file-options.component';
+import {
+  GeospatialOptions,
+  SpatialOptionsComponent,
+} from './spatial-options/spatial-options.component';
 
 interface GdalConfigModel {
   selectedDatasets: string[];
 
-  geospatial: {
-    selectedProjection: string;
-    cropToAOI: boolean;
-    cutlineWKT: string;
+  options: {
+    geospatial: GeospatialOptions;
+    output: OutputFileOptions;
+    environment: EnvironmentOptions;
   };
-  output: {
-    format: GdalFormats;
-    filename: string;
-    type: string;
-  };
-  environment: {
-    nisarDriver: boolean;
-    minimalCommand: boolean;
-    os: GdalOs;
-    gdalVersion: GdalVersion;
-  };
+}
+
+export interface GdalCustomizeDialogData {
+  product: GdalProductInfo;
+  datasets: GDALCategory;
 }
 
 @Component({
   selector: 'app-gdal-customize-dialog',
   imports: [
-    MatPseudoCheckbox,
     TranslateModule,
-    MatExpansionModule,
-    MatButtonToggleGroup,
-    MatButtonToggle,
-    MatTooltip,
-    MatCheckbox,
-    MatFormField,
-    MatLabel,
-    MatSelect,
-    MatOption,
-    MatIconButton,
-    MatButton,
-    MatInput,
-    MatIcon,
-    MatError,
-    MatExpansionModule,
-    MatTreeModule,
-    FormField,
-    FormsModule,
     DocsModalComponent,
     CodeBlockComponent,
     CopyToClipboardComponent,
-    PolarizationGraphicComponent,
-    CovarianceGraphicComponent,
-    KeyValuePipe,
-    TypeSafeMatTreeNodeDefDirective,
+    StepByStepComponent,
+    StepByStepHeaderComponent,
+    StepComponent,
+    SpatialOptionsComponent,
+    OutputFileOptionsComponent,
+    EnvironmentOptionsComponent,
+    GDALDatasetSelectorComponent,
   ],
   templateUrl: './gdal-customize-dialog.component.html',
   styleUrl: './gdal-customize-dialog.component.scss',
 })
 export class GdalCustomizeDialogComponent {
-  readonly dialogRef = inject(MatDialogRef<GdalCustomizeMenuComponent>);
   readonly data = inject<GdalCustomizeDialogData>(MAT_DIALOG_DATA);
-  datasets = this.toAngularMaterialTree(this.data.datasets);
   gdalService = inject(GdalService);
-  outputFormats = GDAL_FORMATS;
-  outputOSList = GDAL_OS;
-  gdalVersions = GDAL_VERSIONS;
 
   gdalConfigModel = signal<GdalConfigModel>({
     selectedDatasets: [],
-    geospatial: {
-      selectedProjection: '',
-      cropToAOI: false,
-      cutlineWKT: this.gdalService.searchPolygon(),
-    },
-    output: {
-      format: 'GTiff',
-      filename: '',
-      type: 'gdal',
-    },
-    environment: {
-      minimalCommand: false,
-      nisarDriver: false,
-      os: this.getOS(),
-      gdalVersion: this.gdalVersions[0],
+    options: {
+      geospatial: {
+        selectedProjection: '',
+        cropToAOI: false,
+        cutlineWKT: this.gdalService.searchPolygon(),
+      },
+      output: {
+        format: 'GTiff',
+        filename: '',
+      },
+      environment: {
+        minimalCommand: false,
+        nisarDriver: false,
+        os: this.getOS(),
+        gdalVersion: GDAL_VERSIONS[0],
+      },
     },
   });
 
   gdalConfigForm = form(this.gdalConfigModel, (schemaPath) => {
     disabled(
-      schemaPath.geospatial.cutlineWKT,
-      ({ valueOf }) => !valueOf(schemaPath.geospatial.cropToAOI),
+      schemaPath.options.geospatial.cutlineWKT,
+      ({ valueOf }) => !valueOf(schemaPath.options.geospatial.cropToAOI),
     );
-    disabled(schemaPath.output.filename, () => this.multiVariableExport());
-    disabled(
-      schemaPath.environment.minimalCommand,
-      ({ valueOf }) => valueOf(schemaPath.environment.os) == 'Windows',
+    disabled(schemaPath.options.output.filename, () =>
+      this.multiVariableExport(),
     );
     disabled(
-      schemaPath.environment.nisarDriver,
-      ({ valueOf }) => valueOf(schemaPath.environment.os) == 'Windows',
+      schemaPath.options.environment.minimalCommand,
+      ({ valueOf }) => valueOf(schemaPath.options.environment.os) === 'Windows',
+    );
+    disabled(
+      schemaPath.options.environment.nisarDriver,
+      ({ valueOf }) => valueOf(schemaPath.options.environment.os) === 'Windows',
     );
     minLength(schemaPath.selectedDatasets, 1, {
       message: 'SELECT_A_DATASET_TO_CONTINUE',
     });
     pattern(
-      schemaPath.geospatial.selectedProjection,
-      /\b(?:EPSG:\d{4}|WGS84)\b/,
+      schemaPath.options.geospatial.selectedProjection,
+      /\b(?:EPSG:\d{5}|WGS84)\b/,
       { message: 'REPROJECT_ERROR' },
     );
     pattern(
-      schemaPath.geospatial.cutlineWKT,
+      schemaPath.options.geospatial.cutlineWKT,
       /^POLYGON\s*\(\s*\(\s*([-+]?\d+(?:\.\d+)?\s+[-+]?\d+(?:\.\d+)?)(?:\s*,\s*[-+]?\d+(?:\.\d+)?\s+[-+]?\d+(?:\.\d+)?){2,}\s*,\s*\1\s*\)\s*\)$/,
       { message: 'CROP_TO_WKT_POLYGON_STRING_ERROR' },
     );
   });
 
   outputExtension = computed(() => {
-    switch (this.gdalConfigForm.output.format().value()) {
+    switch (this.gdalConfigForm.options.output.format().value()) {
       case 'GTiff':
       case 'COG': {
         return '.tif';
       }
       default: {
-        return `.${this.gdalConfigForm.output.format().value().toLowerCase()}`;
+        return `.${this.gdalConfigForm.options.output.format().value().toLowerCase()}`;
       }
     }
   });
@@ -194,34 +149,33 @@ export class GdalCustomizeDialogComponent {
       return {
         product: this.data.product,
         datasetPath: selectedDataset,
-        projection: config.geospatial.selectedProjection,
+        projection: config.options.geospatial.selectedProjection,
         outputType: {
-          outputFormat: config.output.format,
+          outputFormat: config.options.output.format,
           outputExtension: this.outputExtension(),
         },
         cutlineWKT:
-          config.geospatial.cropToAOI && config.geospatial.cutlineWKT
-            ? config.geospatial.cutlineWKT
+          config.options.geospatial.cropToAOI &&
+          config.options.geospatial.cutlineWKT
+            ? config.options.geospatial.cutlineWKT
             : '',
-        minimalCommand: config.environment.minimalCommand,
-        os: config.environment.os,
+        minimalCommand: config.options.environment.minimalCommand,
+        os: config.options.environment.os,
         outputFilename: !this.multiVariableExport()
-          ? config.output.filename
+          ? config.options.output.filename
           : this.gdalService.resolveOutputFilename({
               product: this.data.product,
               datasetPath: selectedDataset,
             }),
-        gdalVersion: config.environment.gdalVersion,
-        nisarDriver: config.environment.nisarDriver,
+        gdalVersion: config.options.environment.gdalVersion,
+        nisarDriver: config.options.environment.nisarDriver,
       };
     });
   });
   gdalCommands = computed(() =>
-    this.gdalConfigForm.selectedDatasets().value()
-      ? this.gdalOptions().map((gdalOptions) =>
-          this.gdalService.generateGDALCommand(gdalOptions),
-        )
-      : [GDAL_COMMAND_PLACEHOLDER],
+    this.gdalOptions().map((gdalOptions) =>
+      this.gdalService.generateGDALCommand(gdalOptions),
+    ),
   );
   gdalCommand = computed(() => this.gdalCommands().join('\n'));
   gdalRC = computed(() =>
@@ -229,99 +183,13 @@ export class GdalCustomizeDialogComponent {
       ? this.gdalService.generateGdalrc(this.gdalOptions()[0])
       : '',
   );
-  qgisCommands = computed(() =>
-    this.gdalConfigForm.selectedDatasets().value()
-      ? this.gdalOptions().map((gdalOptions) =>
-          this.gdalService.generateQGISScript(gdalOptions),
-        )
-      : '',
-  );
   homeDirectory = computed(() => (this.isWindows() ? '%USERPROFILE%' : '~'));
   isWindows = computed(
-    () => this.gdalConfigForm.environment.os().value() === 'Windows',
+    () => this.gdalConfigForm.options.environment.os().value() === 'Windows',
   );
   datasetSelected = computed(
     () => this.gdalConfigForm.selectedDatasets().value()?.length > 0,
   );
-  datasetSelectedTooltip = computed(() => {
-    if (this.datasetSelected()) {
-      if (this.multiVariableExport()) {
-        return 'DATASETS_SELECTED';
-      }
-
-      return 'DATASET_SELECTED';
-    }
-
-    return 'SELECT_A_DATASET_TO_CONTINUE';
-  });
-  cropToAOITooltip = computed(() => {
-    if (!this.enableCutlineWKTString()) {
-      return 'CROP_TO_AOI_DISABLED';
-    }
-    if (this.gdalService.isCropToAOIAvailable()) {
-      return 'CROP_TO_AOI_TOOLTIP_ADMONITION';
-    }
-    return 'CROP_TO_AOI_TOOLTIP';
-  });
-  enableCutlineWKTString = computed(() => {
-    if (this.gdalConfigForm.geospatial.cutlineWKT().disabled()) {
-      return 'CROP_TO_AOI_IS_DISABLED';
-    }
-
-    if (this.gdalService.isCropToAOIAvailable()) {
-      return 'CROP_TO_AOI_TOOLTIP';
-    }
-
-    return 'CROP_TO_WKT_POLYGON_STRING';
-  });
-  configureError = computed(
-    () =>
-      this.gdalConfigForm.geospatial().invalid() ||
-      this.gdalConfigForm.environment().invalid() ||
-      this.gdalConfigForm.output().invalid(),
-  );
-  configureErrorMessages = computed(() =>
-    [
-      ...this.gdalConfigForm.geospatial().errors(),
-      ...this.gdalConfigForm.environment().errors(),
-      ...this.gdalConfigForm.output().errors(),
-    ]
-      .map((error) => error.message)
-      .filter(
-        (message) =>
-          message !== null || message !== undefined || message !== '',
-      ),
-  );
-  configureIcon = computed(() => {
-    if (this.configureError()) {
-      return 'error';
-    }
-
-    if (this.datasetSelected()) {
-      if (
-        this.gdalConfigForm.geospatial().dirty() ||
-        this.gdalConfigForm.environment().dirty() ||
-        this.gdalConfigForm.output().dirty()
-      ) {
-        return 'check';
-      }
-
-      return 'keyboard_arrow_down';
-    }
-
-    return 'keyboard_arrow_up';
-  });
-  cardErrorTooltip = computed(() => {
-    if (!this.datasetSelected()) {
-      return 'SELECT_A_DATASET_TO_CONTINUE';
-    }
-
-    if (this.configureError()) {
-      return this.configureErrorMessages()[0];
-    }
-
-    return null;
-  });
 
   netrcContent = `\
 machine urs.earthdata.nasa.gov
@@ -339,79 +207,18 @@ machine urs.earthdata.nasa.gov
     return 'Unix';
   }
 
-  childrenAccessor = (node: DatasetNode) =>
-    node.kind === 'category' ? node.children : [];
-
-  hasChild = (_: number, node: DatasetNode) =>
-    node.kind === 'category' && node.children.length > 0;
-
-  enforceDatasetNode(node: any): DatasetNode {
-    return node as DatasetNode;
-  }
-
-  toAngularMaterialTree(datasets: GDALCategory): DatasetNode[] {
-    return datasets
-      .pruneEmptyCategories()
-      .toDisplayTree()
-      .removeFrivolousNodes()
-      .removeTopLevelCategories()
-      .getNodes();
-  }
-
-  categoryTypeToGrid(type: CategoryType): string[][] {
-    if (type === 'covariance_grid') {
-      return [
-        ['HHHH', 'HHHV', 'HHVH', 'HHVV'],
-        ['', 'HVHV', 'HVVH', 'HVVV'],
-        ['', '', 'VHVH', 'VHVV'],
-        ['', '', '', 'VVVV'],
-      ];
-    }
-
-    if (type === 'polarization_grid') {
-      return [
-        ['HH', 'HV'],
-        ['VH', 'VV'],
-      ];
-    }
-  }
-
-  hoverPolarizations = signal<string[]>([]);
-
-  registerHoverPolarization(polarization: string) {
-    this.hoverPolarizations.update((currentHoverPolarizations) => [
-      ...currentHoverPolarizations,
-      polarization,
-    ]);
-  }
-
-  deregisterHoverPolarization(polarization: string) {
-    this.hoverPolarizations.update((currentHoverPolarizations) =>
-      currentHoverPolarizations.filter(
-        (hoverPolarization) => hoverPolarization != polarization,
-      ),
-    );
-  }
-
   constructor() {
     effect(() => {
       if (
-        !this.gdalConfigForm.output.filename().dirty() &&
+        !this.gdalConfigForm.options.output.filename().dirty() &&
         this.datasetSelected()
       ) {
-        this.gdalConfigForm.output.filename().value.set(
+        this.gdalConfigForm.options.output.filename().value.set(
           this.gdalService.resolveOutputFilename({
             product: this.data.product,
             datasetPath: this.gdalConfigForm.selectedDatasets().value()[0],
           }),
         );
-      }
-    });
-
-    effect(() => {
-      if (this.isWindows()) {
-        this.gdalConfigForm.environment.minimalCommand().value.set(false);
-        this.gdalConfigForm.environment.nisarDriver().value.set(false);
       }
     });
   }
