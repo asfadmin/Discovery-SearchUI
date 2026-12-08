@@ -31,7 +31,7 @@ export class PolarizationSelectorComponent {
   isCovarianceGrid = computed(() => this.node().kind === 'covariance_grid');
 
   grid = computed(() => {
-    if (this.node().kind === 'covariance_grid') {
+    if (this.isCovarianceGrid()) {
       return [
         ['HHHH', 'HHHV', 'HHVH', 'HHVV'],
         ['', 'HVHV', 'HVVH', 'HVVV'],
@@ -47,7 +47,7 @@ export class PolarizationSelectorComponent {
   });
 
   gridLegend = computed(() => {
-    if (this.node().kind === 'covariance_grid') {
+    if (this.isCovarianceGrid()) {
       return ['HH', 'HV', 'VH', 'VV'];
     }
 

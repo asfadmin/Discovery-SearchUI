@@ -11,5 +11,5 @@ import { TranslatePipe } from '@ngx-translate/core';
   styleUrl: './step-by-step.component.scss',
 })
 export class StepByStepComponent {
-  readonly dialogRef = inject(MatDialogRef<unknown>);
+  readonly dialogRef = inject(MatDialogRef);
 }

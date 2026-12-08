@@ -25,11 +25,11 @@ import {
   GDAL_VERSIONS,
 } from '@services/gdal/gdal.service';
 
-import { GDALDatasetSelectorComponent } from './dataset-selector/gdal-dataset-selector.component';
 import {
   EnvironmentOptions,
   EnvironmentOptionsComponent,
 } from './environment-options/environment-options.component';
+import { GDALDatasetSelectorComponent } from './gdal-dataset-selector/gdal-dataset-selector.component';
 import {
   OutputFileOptions,
   OutputFileOptionsComponent,

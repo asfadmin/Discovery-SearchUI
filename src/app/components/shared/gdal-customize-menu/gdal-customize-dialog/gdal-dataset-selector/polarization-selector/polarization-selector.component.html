@@ -75,7 +75,7 @@
   </div>
   <div class="flex-grow"></div>
 
-  @if (node().kind === 'polarization_grid') {
+  @if (!this.isCovarianceGrid()) {
     @for (polarization of activePolarizations(); track polarization.path) {
       <app-polarization-graphic
         [polarization]="polarization.polarization"
