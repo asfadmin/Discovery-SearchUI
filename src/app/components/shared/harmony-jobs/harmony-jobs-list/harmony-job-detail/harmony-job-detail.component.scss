@@ -5,8 +5,8 @@
 }
 
 .detail {
-  margin: 0 1rem 0.75rem;
   padding: 0.75rem 1rem;
+  margin: 0 1rem 0.75rem;
   background: var(--mat-sys-surface-container-low);
   border-left: 3px solid var(--mat-sys-primary);
   border-radius: 0 var(--mat-sys-corner-small) var(--mat-sys-corner-small) 0;
@@ -31,15 +31,15 @@
   display: flex;
   flex-direction: column;
   gap: 0.125rem;
-  margin: 0;
   padding: 0;
+  margin: 0;
   list-style: none;
 }
 
 .link-row {
   display: flex;
-  align-items: center;
   gap: 1rem;
+  align-items: center;
 
   &:hover {
     background: var(--mat-sys-surface-container-high);
@@ -50,8 +50,8 @@
   display: flex;
   flex: 1 1 auto;
   flex-direction: column;
-  align-items: flex-start;
   gap: 0.25rem;
+  align-items: flex-start;
   min-width: 0;
 }
 
@@ -59,8 +59,8 @@
   max-width: 100%;
   overflow: hidden;
   text-overflow: ellipsis;
-  white-space: nowrap;
   font: var(--mat-sys-body-medium);
+  white-space: nowrap;
 
   @include themify($themes) {
     color: themed('dark-primary-text');
@@ -69,17 +69,17 @@
 
 .link-type {
   padding: 0.1rem 0.5rem;
-  border-radius: var(--mat-sys-corner-full);
-  background: var(--mat-sys-secondary-container);
-  color: var(--mat-sys-on-secondary-container);
   font: var(--mat-sys-label-small);
+  color: var(--mat-sys-on-secondary-container);
+  background: var(--mat-sys-secondary-container);
+  border-radius: var(--mat-sys-corner-full);
 }
 
 .link-actions {
   display: flex;
   flex: none;
-  align-items: center;
   gap: 0.5rem;
+  align-items: center;
 }
 
 .clipboard-button {
