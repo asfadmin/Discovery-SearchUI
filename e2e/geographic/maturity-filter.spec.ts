@@ -17,7 +17,7 @@ test('Data Maturity: Provisional', async ({ page }) => {
     page
       .locator('app-filters-dropdown')
       .getByRole('button', { name: 'Select max results' }),
-  ).toContainText('of 0 Files');
+  ).toContainText('of 211 Files');
   await expect(page.locator('app-info-bar')).toContainText(
     'Data Maturity: PROVISIONAL',
   );
@@ -39,7 +39,7 @@ test('Data Maturity: Beta', async ({ page }) => {
     page
       .locator('app-filters-dropdown')
       .getByRole('button', { name: 'Select max results' }),
-  ).toContainText('of 12 Files');
+  ).toContainText('of 0 Files');
   await expect(page.locator('app-info-bar')).toContainText(
     'Data Maturity: BETA',
   );

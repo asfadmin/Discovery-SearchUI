@@ -35,6 +35,12 @@ test('Area of interest should parse polygon coordinate strings', async ({
 test('Manual Entry Cases, (Self-Intersecting, clear, valid)', async ({
   page,
 }) => {
+  await page.route(
+    (url) =>
+      url.pathname.endsWith('/services/search/param') &&
+      url.searchParams.has('intersectsWith'),
+    (route) => route.abort(),
+  );
   await sentinel1Page(page);
 
   await page.getByRole('button', { name: 'Filters', exact: true }).click();
