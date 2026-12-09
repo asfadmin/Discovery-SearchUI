@@ -61,7 +61,7 @@ export async function login(page: Page) {
     // remove the fake cmr_token
     url.searchParams.delete('cmr_token');
 
-    route.continue({ url: url.toString() });
+    route.fallback({ url: url.toString() });
   });
   await page.route('**hyp3**/user', (route) => {
     route.fulfill({

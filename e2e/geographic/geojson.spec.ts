@@ -5,14 +5,14 @@ test('Import a geojson file', async ({ page }) => {
   await sentinel1Page(page);
   await page.locator('app-aoi-filter').getByText('arrow_drop_down').click();
 
+  const wktResponse = page.waitForResponse((r) =>
+    r.url().includes('files_to_wkt'),
+  );
   await page
     .locator('app-aoi-filter')
     .locator('input[type="file"]')
     .setInputFiles('./e2e/geographic/assets/basic.geojson');
-
-  await page.waitForResponse((response) =>
-    response.url().includes('files_to_wkt'),
-  );
+  await wktResponse;
   const value = await page
     .getByLabel('Area of Interest Options')
     .getByLabel('Area of Interest • WKT')
