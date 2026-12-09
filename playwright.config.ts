@@ -1,5 +1,7 @@
 import { defineConfig, devices } from '@playwright/test';
 
+const distDir = process.env['E2E_DIST_DIR'];
+
 /**
  * See https://playwright.dev/docs/test-configuration.
  */
@@ -24,6 +26,13 @@ export default defineConfig({
     /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
     trace: process.env['CI'] ? 'on-first-retry' : 'on',
   },
+  webServer: distDir
+    ? {
+        command: `npx serve "${distDir}" --listen 4200 --no-request-logging`,
+        url: 'http://localhost:4200',
+        reuseExistingServer: false,
+      }
+    : undefined,
   expect: {
     toHaveScreenshot: {
       maxDiffPixelRatio: 0.05,
