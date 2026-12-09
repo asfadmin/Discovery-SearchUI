@@ -935,6 +935,7 @@
   "SLC_BURST_FILTERS": "SLC BURST Filters",
   "SLC_X": "SLC X Polarization",
   "SLC_Y": "SLC Y Polarization",
+  "SLOPE": "Slope",
   "SLOPE_LAYER": "Slope Layer",
   "SLOPE_LAYER_PENDING": "Slope layer source to be confirmed.",
   "SMAP_DESC": "The SMAP mission provides global measurements of soil moisture and its freeze-thaw state. SMAP measures the amount of water in the top 5 cm of soil everywhere...",

@@ -95,6 +95,15 @@
             <mat-option [value]="mapLayerTypes.SHADED_RELIEF">
               {{ 'SHADED_RELIEF' | translate }}
             </mat-option>
+            <mat-option [value]="mapLayerTypes.SLOPE" disabled>
+              <span
+                class="pending-option"
+                [matTooltip]="'SLOPE_LAYER_PENDING' | translate"
+                matTooltipPosition="right"
+              >
+                {{ mapLayerTypes.SLOPE | uppercase | translate }}
+              </span>
+            </mat-option>
           </mat-select>
         </mat-form-field>
       </div>
