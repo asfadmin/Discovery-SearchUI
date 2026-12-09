@@ -11,6 +11,23 @@ export class DataLinksPipe implements PipeTransform {
   }
 }
 
+export const isHarmonyJobExpired = (job: HarmonyJob | null) => {
+  if (!job?.dataExpiration) {
+    return false;
+  }
+
+  const now: Date = new Date();
+
+  return new Date(job.dataExpiration).getTime() <= now.getTime();
+};
+
+@Pipe({ name: 'isHarmonyJobExpired' })
+export class IsHarmonyJobExpiredPipe implements PipeTransform {
+  transform(job: HarmonyJob | null) {
+    return isHarmonyJobExpired(job);
+  }
+}
+
 @Component({
   selector: 'app-harmony-job-detail',
   imports: [
@@ -18,44 +35,7 @@ export class DataLinksPipe implements PipeTransform {
     CopyToClipboardComponent,
     DataLinksPipe,
   ],
-  template: `
-    <div class="detail">
-      @if (job().state === 'loaded') {
-        <ul class="job-links">
-          @for (link of job() | dataLinks; track link.href) {
-            <li class="row link-row">
-              <div class="link-info">
-                <span class="link-title" [title]="link.title">{{
-                  link.title
-                }}</span>
-                <span class="link-type">{{ link.type }}</span>
-              </div>
-
-              <div class="link-actions">
-                <app-copy-to-clipboard
-                  prompt="Copy download url"
-                  message="Copy download url"
-                  [value]="link.href"
-                  class="clipboard-button"
-                />
-                <app-download-file-button
-                  class="download-button"
-                  [attr.id]="'dlq_' + link.title"
-                  [href]="link.href"
-                />
-              </div>
-            </li>
-          } @empty {
-            <li class="row status">No data files.</li>
-          }
-        </ul>
-      } @else if (job().state === 'loading') {
-        <div class="row status">Loading job details...</div>
-      } @else if (job().state === 'error') {
-        <div class="row status error">Error loading job details.</div>
-      }
-    </div>
-  `,
+  templateUrl: './harmony-job-detail.component.html',
   styleUrl: './harmony-job-detail.component.scss',
 })
 export class HarmonyJobDetailComponent {

@@ -1,5 +1,13 @@
-<app-dataset-chip class="status-chip" [class]="`status-${status()}`">
-  @if (isLoading()) {
+<app-dataset-chip
+  class="status-chip"
+  [class]="isExpired() ? '' : `status-${status()}`"
+>
+  @if (isExpired()) {
+    <span> Expired </span>
+    <span>
+      <mat-icon class="status-running">close_small</mat-icon>
+    </span>
+  } @else if (isLoading()) {
     <span> Loading... </span>
     <span>
       <mat-icon class="status-running">autorenew</mat-icon>
