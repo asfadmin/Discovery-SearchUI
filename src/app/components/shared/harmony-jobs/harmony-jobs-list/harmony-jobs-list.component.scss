@@ -32,7 +32,6 @@ app-dataset-chip {
 .expired {
   cursor: default;
 
-  // Turn off the hover/focus state layer via Material's CSS tokens
   --mat-list-list-item-hover-state-layer-opacity: 0;
   --mat-list-list-item-focus-state-layer-opacity: 0;
 }
