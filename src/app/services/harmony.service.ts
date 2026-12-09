@@ -9,10 +9,10 @@ import { Observable } from 'rxjs';
 
 import { HarmonyJob, HarmonyJobParameters, HarmonyJobsResp } from '@models';
 
-const HARMONY_JOBS_URL = 'https://harmony.earthdata.nasa.gov/jobs';
-
+const HARMONY_URL = 'https://harmony.earthdata.nasa.gov';
+const HARMONY_JOBS_URL = f`${HARMONY_URL}/jobs`;
 const HARMONY_SUBMIT_JOB_URL = (collectionId) =>
-  `https://harmony.earthdata.nasa.gov/${collectionId}/ogc-api-coverages/1.0.0/collections/parameter_vars/coverage/rangeset`;
+  `${HARMONY_URL}/${collectionId}/ogc-api-coverages/1.0.0/collections/parameter_vars/coverage/rangeset`;
 
 // Angular's default codec leaves characters like , + & = unescaped in values and get jobs escapes commas.
 // https://harmony.earthdata.nasa.gov/docs#getting-the-list-of-jobs-for-a-user
