@@ -165,6 +165,7 @@ export const HarmonyStore = signalStore(
           }),
         ),
       ),
+
       loadPage: async (pageLink: HarmonyLink) => {
         const token = store.token();
         if (!token) {
@@ -194,6 +195,7 @@ export const HarmonyStore = signalStore(
           patchState(store, { isLoading: false });
         }
       },
+
       toggleSelected: async (jobId: string) => {
         const selected = store.selectedJobId();
 

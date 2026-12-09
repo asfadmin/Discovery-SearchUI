@@ -5,11 +5,17 @@ import {
   HttpParams,
 } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
-import { Observable } from 'rxjs';
+import { Store } from '@ngrx/store';
+import { firstValueFrom, Observable } from 'rxjs';
 
-import { HarmonyJob, HarmonyJobsResp } from '@models';
+import { HarmonyJob, HarmonyJobParameters, HarmonyJobsResp } from '@models';
+import { AppState } from '@store';
+import * as userStore from '@store/user';
 
-const HARMONY_JOBS_URL = 'https://harmony.earthdata.nasa.gov/jobs';
+const HARMONY_URL = 'https://harmony.earthdata.nasa.gov';
+const HARMONY_JOBS_URL = `${HARMONY_URL}/jobs`;
+const HARMONY_SUBMIT_JOB_URL = (collectionId) =>
+  `${HARMONY_URL}/${collectionId}/ogc-api-coverages/1.0.0/collections/parameter_vars/coverage/rangeset`;
 
 // Angular's default codec leaves characters like , + & = unescaped in values and get jobs escapes commas.
 // https://harmony.earthdata.nasa.gov/docs#getting-the-list-of-jobs-for-a-user
@@ -23,6 +29,9 @@ const strictCodec: HttpParameterCodec = {
 @Injectable({ providedIn: 'root' })
 export class HarmonyService {
   private http = inject(HttpClient);
+  private token = inject<Store<AppState>>(Store).selectSignal(
+    userStore.getUserEDLToken,
+  );
 
   getJobs$(token: string, label?: string): Observable<HarmonyJobsResp> {
     const params = label
@@ -38,6 +47,28 @@ export class HarmonyService {
 
   getJob$(jobId: string, token: string): Observable<HarmonyJob> {
     return this.get<HarmonyJob>(`${HARMONY_JOBS_URL}/${jobId}`, token);
+  }
+
+  submitJob(parameters: HarmonyJobParameters): Promise<HarmonyJob> {
+    const params = new HttpParams({ encoder: strictCodec })
+      .set('outputCrs', parameters.outputCrs)
+      .set(
+        'variable',
+        Array.isArray(parameters.variables)
+          ? parameters.variables.join(',')
+          : parameters.variables,
+      )
+      .set('granuleName', parameters.granuleName)
+      .set('format', parameters.format)
+      .set('forceAsync', parameters.forceAsync);
+
+    return firstValueFrom(
+      this.get<HarmonyJob>(
+        `${HARMONY_SUBMIT_JOB_URL(parameters.collectionID)}`,
+        this.token(),
+        params,
+      ),
+    );
   }
 
   private get<T>(

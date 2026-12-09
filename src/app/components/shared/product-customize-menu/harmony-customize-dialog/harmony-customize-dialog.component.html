@@ -1,0 +1,50 @@
+<app-step-by-step>
+  <app-step-by-step-header>
+    {{ 'SUBMIT_HARMONY_JOB' | translate }}
+    <app-docs-modal
+      class="subtitle"
+      text="DOCUMENTATION"
+      url="https://nisar-docs.asf.alaska.edu/vertex#vertex-gdal-snippet-exporter"
+    ></app-docs-modal>
+  </app-step-by-step-header>
+
+  <app-step
+    #datasetSelector
+    [fieldTree]="harmonyConfigForm.selectedDatasets"
+    errorType="info"
+  >
+    <span class="step-header"
+      >1. {{ 'SELECT_DATASETS_HARMONY' | translate }}</span
+    >
+    <app-gdal-dataset-selector
+      [datasetField]="harmonyConfigForm.selectedDatasets"
+      [datasets]="data.datasets"
+    ></app-gdal-dataset-selector>
+  </app-step>
+
+  <app-step
+    #outputOptions
+    [fieldTree]="harmonyConfigForm.geospatial"
+    [predecessor]="datasetSelector"
+    class="no-bottom-padding"
+  >
+    <span class="step-header"
+      >2. {{ 'CONFIGURE_HARMONY_OPTIONS_AND_SUBMIT' | translate }}</span
+    >
+    <app-spatial-options
+      [geospatial]="harmonyConfigForm.geospatial"
+    ></app-spatial-options>
+    <div class="submit-job">
+      <button class="submit-button" (click)="submit()" matButton>
+        {{ 'SUBMIT' | translate }}
+      </button>
+    </div>
+  </app-step>
+
+  <app-step [predecessor]="outputOptions" class="no-bottom-padding">
+    <span class="step-header"
+      >4. {{ 'DOWNLOAD_HARMONY_OUTPUTS' | translate }}</span
+    >
+    <app-harmony-jobs-list></app-harmony-jobs-list>
+  </app-step>
+</app-step-by-step>

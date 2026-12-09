@@ -45,3 +45,12 @@ export interface HarmonyPagination {
   next: HarmonyLink;
   last: HarmonyLink;
 }
+
+export interface HarmonyJobParameters {
+  collectionID: string;
+  variables: string | string[];
+  outputCrs?: string;
+  granuleName: string;
+  format: string;
+  forceAsync: boolean;
+}
