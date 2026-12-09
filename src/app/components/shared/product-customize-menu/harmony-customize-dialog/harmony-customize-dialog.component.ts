@@ -2,7 +2,9 @@ import { Component, inject, signal } from '@angular/core';
 import { disabled, form, minLength, pattern } from '@angular/forms/signals';
 import { MatButtonModule } from '@angular/material/button';
 import { MAT_DIALOG_DATA } from '@angular/material/dialog';
+import { Store } from '@ngrx/store';
 import { TranslatePipe } from '@ngx-translate/core';
+import { firstValueFrom } from 'rxjs';
 
 import { DocsModalComponent } from '@components/shared/docs-modal/docs-modal.component';
 import { HarmonyJobsListComponent } from '@components/shared/harmony-jobs/harmony-jobs-list/harmony-jobs-list.component';
@@ -10,8 +12,10 @@ import { StepComponent } from '@components/shared/step-by-step/step/step.compone
 import { StepByStepHeaderComponent } from '@components/shared/step-by-step/step-by-step-header/step-by-step-header.component';
 import { StepByStepComponent } from '@components/shared/step-by-step/step-by-step.component';
 import { GDALCategory, HarmonyJob } from '@models';
+import { HarmonyService } from '@services';
 import { GdalProductInfo, GdalService } from '@services/gdal/gdal.service';
-import { HarmonyStore } from '@store';
+import { AppState } from '@store';
+import * as userStore from '@store/user';
 
 import { GDALDatasetSelectorComponent } from '../gdal-customize-dialog/gdal-dataset-selector/gdal-dataset-selector.component';
 import {
@@ -49,7 +53,11 @@ export interface HarmonyCustomizeDialogData {
 export class HarmonyCustomizeDialogComponent {
   readonly data = inject<HarmonyCustomizeDialogData>(MAT_DIALOG_DATA);
   readonly gdalService = inject(GdalService);
-  harmonyStore = inject(HarmonyStore);
+  token = inject<Store<AppState>>(Store).selectSignal(
+    userStore.getUserEDLToken,
+  );
+
+  harmonyService = inject(HarmonyService);
   submittedJob = signal<HarmonyJob>(null);
 
   harmonyConfigModel = signal<HarmonyConfigModel>({
@@ -84,14 +92,21 @@ export class HarmonyCustomizeDialogComponent {
   async submit() {
     const harmonyConfig = this.harmonyConfigForm().value();
 
-    const response = await this.harmonyStore.submitJob({
-      variables: harmonyConfig.selectedDatasets.map((path) => path.slice(1)),
-      granuleName: this.data.product.name,
-      format: 'image/tiff',
-      outputCrs: harmonyConfig.geospatial.selectedProjection,
-      collectionID: 'NISAR_L2_GCOV_V1',
-      forceAsync: true,
-    });
+    const response = await firstValueFrom(
+      this.harmonyService.submitJob$(
+        {
+          variables: harmonyConfig.selectedDatasets.map((path) =>
+            path.slice(1),
+          ),
+          granuleName: this.data.product.name,
+          format: 'image/tiff',
+          outputCrs: harmonyConfig.geospatial.selectedProjection,
+          collectionID: 'NISAR_L2_GCOV_V1',
+          forceAsync: true,
+        },
+        this.token(),
+      ),
+    );
 
     this.submittedJob.set(response);
   }

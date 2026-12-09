@@ -20,12 +20,7 @@ import {
   switchMap,
 } from 'rxjs';
 
-import {
-  HarmonyJob,
-  HarmonyJobParameters,
-  HarmonyLink,
-  HarmonyPagination,
-} from '@models';
+import { HarmonyJob, HarmonyLink, HarmonyPagination } from '@models';
 import { HarmonyService } from '@services';
 import { AppState } from '@store';
 import * as userStore from '@store/user';
@@ -209,12 +204,6 @@ export const HarmonyStore = signalStore(
           patchState(store, { selectedJobId: jobId });
           await getJob(jobId);
         }
-      },
-
-      submitJob: async (params: HarmonyJobParameters): Promise<HarmonyJob> => {
-        const token = store.token();
-
-        return firstValueFrom(harmony.submitJob$(params, token));
       },
     };
   }),
