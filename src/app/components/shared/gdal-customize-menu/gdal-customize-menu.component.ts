@@ -2,7 +2,6 @@ import { Component, input, inject, computed } from '@angular/core';
 import { MatIconButton } from '@angular/material/button';
 import { MatDialog } from '@angular/material/dialog';
 import { MatIcon } from '@angular/material/icon';
-import { MatMenuModule } from '@angular/material/menu';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { TranslateModule } from '@ngx-translate/core';
 
@@ -12,24 +11,14 @@ import {
   GdalCustomizeDialogComponent,
   GdalCustomizeDialogData,
 } from './gdal-customize-dialog/gdal-customize-dialog.component';
-import {
-  HarmonyCustomizeDialogComponent,
-  HarmonyCustomizeDialogData,
-} from './harmony-customize-dialog/harmony-customize-dialog.component';
 
 @Component({
-  selector: 'app-product-customize-menu',
-  imports: [
-    MatIcon,
-    MatIconButton,
-    MatTooltipModule,
-    TranslateModule,
-    MatMenuModule,
-  ],
-  templateUrl: './product-customize-menu.component.html',
-  styleUrl: './product-customize-menu.component.scss',
+  selector: 'app-gdal-customize-menu',
+  imports: [MatIcon, MatIconButton, MatTooltipModule, TranslateModule],
+  templateUrl: './gdal-customize-menu.component.html',
+  styleUrl: './gdal-customize-menu.component.scss',
 })
-export class ProductCustomizeMenuComponent {
+export class GdalCustomizeMenuComponent {
   gdalService = inject(GdalService);
 
   gdalProduct = input.required<GdalProductInfo>();
@@ -39,28 +28,13 @@ export class ProductCustomizeMenuComponent {
 
   readonly dialog = inject(MatDialog);
 
-  openGDAL(): void {
+  openDialog(): void {
     const dialogueData: GdalCustomizeDialogData = {
       product: this.gdalProduct(),
       datasets: this.datasets(),
     };
 
     this.dialog.open(GdalCustomizeDialogComponent, {
-      data: dialogueData,
-      maxWidth: '80em',
-      maxHeight: '95vh',
-      height: '100%',
-      width: '100%',
-    });
-  }
-
-  openHarmony(): void {
-    const dialogueData: HarmonyCustomizeDialogData = {
-      product: this.gdalProduct(),
-      datasets: this.datasets(),
-    };
-
-    this.dialog.open(HarmonyCustomizeDialogComponent, {
       data: dialogueData,
       maxWidth: '80em',
       maxHeight: '95vh',
