@@ -35,7 +35,7 @@
       [geospatial]="harmonyConfigForm.geospatial"
     ></app-spatial-options>
     <div class="submit-job">
-      <button class="submit-button" matButton>
+      <button class="submit-button" (click)="submit()" matButton>
         {{ 'SUBMIT' | translate }}
       </button>
     </div>
@@ -45,5 +45,6 @@
     <span class="step-header"
       >4. {{ 'DOWNLOAD_HARMONY_OUTPUTS' | translate }}</span
     >
+    <app-harmony-jobs-list></app-harmony-jobs-list>
   </app-step>
 </app-step-by-step>

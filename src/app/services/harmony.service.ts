@@ -7,9 +7,12 @@ import {
 import { Injectable, inject } from '@angular/core';
 import { Observable } from 'rxjs';
 
-import { HarmonyJob, HarmonyJobsResp } from '@models';
+import { HarmonyJob, HarmonyJobParameters, HarmonyJobsResp } from '@models';
 
 const HARMONY_JOBS_URL = 'https://harmony.earthdata.nasa.gov/jobs';
+
+const HARMONY_SUBMIT_JOB_URL = (collectionId) =>
+  `https://harmony.earthdata.nasa.gov/${collectionId}/ogc-api-coverages/1.0.0/collections/parameter_vars/coverage/rangeset`;
 
 // Angular's default codec leaves characters like , + & = unescaped in values and get jobs escapes commas.
 // https://harmony.earthdata.nasa.gov/docs#getting-the-list-of-jobs-for-a-user
@@ -38,6 +41,29 @@ export class HarmonyService {
 
   getJob$(jobId: string, token: string): Observable<HarmonyJob> {
     return this.get<HarmonyJob>(`${HARMONY_JOBS_URL}/${jobId}`, token);
+  }
+
+  submitJob$(
+    parameters: HarmonyJobParameters,
+    token: string,
+  ): Observable<HarmonyJob> {
+    const params = new HttpParams({ encoder: strictCodec })
+      .set('outputCrs', parameters.outputCrs)
+      .set(
+        'variable',
+        Array.isArray(parameters.variables)
+          ? parameters.variables.join(',')
+          : parameters.variables,
+      )
+      .set('granuleName', parameters.granuleName)
+      .set('format', parameters.format)
+      .set('forceAsync', parameters.forceAsync);
+
+    return this.get<HarmonyJob>(
+      `${HARMONY_SUBMIT_JOB_URL(parameters.collectionID)}`,
+      token,
+      params,
+    );
   }
 
   private get<T>(

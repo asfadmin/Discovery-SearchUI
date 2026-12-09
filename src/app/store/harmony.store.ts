@@ -20,7 +20,12 @@ import {
   switchMap,
 } from 'rxjs';
 
-import { HarmonyJob, HarmonyLink, HarmonyPagination } from '@models';
+import {
+  HarmonyJob,
+  HarmonyJobParameters,
+  HarmonyLink,
+  HarmonyPagination,
+} from '@models';
 import { HarmonyService } from '@services';
 import { AppState } from '@store';
 import * as userStore from '@store/user';
@@ -164,6 +169,7 @@ export const HarmonyStore = signalStore(
           }),
         ),
       ),
+
       loadPage: async (pageLink: HarmonyLink) => {
         const token = store.token();
         if (!token) {
@@ -193,6 +199,7 @@ export const HarmonyStore = signalStore(
           patchState(store, { isLoading: false });
         }
       },
+
       toggleSelected: async (jobId: string) => {
         const selected = store.selectedJobId();
 
@@ -202,6 +209,12 @@ export const HarmonyStore = signalStore(
           patchState(store, { selectedJobId: jobId });
           await getJob(jobId);
         }
+      },
+
+      submitJob: async (params: HarmonyJobParameters): Promise<HarmonyJob> => {
+        const token = store.token();
+
+        return firstValueFrom(harmony.submitJob$(params, token));
       },
     };
   }),

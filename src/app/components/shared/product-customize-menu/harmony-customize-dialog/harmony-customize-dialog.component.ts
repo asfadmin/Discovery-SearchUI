@@ -5,11 +5,13 @@ import { MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { TranslatePipe } from '@ngx-translate/core';
 
 import { DocsModalComponent } from '@components/shared/docs-modal/docs-modal.component';
+import { HarmonyJobsListComponent } from '@components/shared/harmony-jobs/harmony-jobs-list/harmony-jobs-list.component';
 import { StepComponent } from '@components/shared/step-by-step/step/step.component';
 import { StepByStepHeaderComponent } from '@components/shared/step-by-step/step-by-step-header/step-by-step-header.component';
 import { StepByStepComponent } from '@components/shared/step-by-step/step-by-step.component';
-import { GDALCategory } from '@models';
+import { GDALCategory, HarmonyJob } from '@models';
 import { GdalProductInfo, GdalService } from '@services/gdal/gdal.service';
+import { HarmonyStore } from '@store';
 
 import { GDALDatasetSelectorComponent } from '../gdal-customize-dialog/gdal-dataset-selector/gdal-dataset-selector.component';
 import {
@@ -24,6 +26,7 @@ interface HarmonyConfigModel {
 
 export interface HarmonyCustomizeDialogData {
   product: GdalProductInfo;
+  collectionId: string;
   datasets: GDALCategory;
 }
 
@@ -38,6 +41,7 @@ export interface HarmonyCustomizeDialogData {
     GDALDatasetSelectorComponent,
     SpatialOptionsComponent,
     MatButtonModule,
+    HarmonyJobsListComponent,
   ],
   templateUrl: './harmony-customize-dialog.component.html',
   styleUrl: './harmony-customize-dialog.component.scss',
@@ -45,6 +49,8 @@ export interface HarmonyCustomizeDialogData {
 export class HarmonyCustomizeDialogComponent {
   readonly data = inject<HarmonyCustomizeDialogData>(MAT_DIALOG_DATA);
   readonly gdalService = inject(GdalService);
+  harmonyStore = inject(HarmonyStore);
+  submittedJob = signal<HarmonyJob>(null);
 
   harmonyConfigModel = signal<HarmonyConfigModel>({
     selectedDatasets: [],
@@ -74,4 +80,19 @@ export class HarmonyCustomizeDialogComponent {
       { message: 'CROP_TO_WKT_POLYGON_STRING_ERROR' },
     );
   });
+
+  async submit() {
+    const harmonyConfig = this.harmonyConfigForm().value();
+
+    const response = await this.harmonyStore.submitJob({
+      variables: harmonyConfig.selectedDatasets.map((path) => path.slice(1)),
+      granuleName: this.data.product.name,
+      format: 'image/tiff',
+      outputCrs: harmonyConfig.geospatial.selectedProjection,
+      collectionID: 'NISAR_L2_GCOV_V1',
+      forceAsync: true,
+    });
+
+    this.submittedJob.set(response);
+  }
 }

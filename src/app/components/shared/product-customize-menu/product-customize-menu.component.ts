@@ -6,6 +6,7 @@ import { MatMenuModule } from '@angular/material/menu';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { TranslateModule } from '@ngx-translate/core';
 
+import { CMRProduct } from '@models';
 import { GdalProductInfo, GdalService } from '@services/gdal/gdal.service';
 
 import {
@@ -33,6 +34,7 @@ export class ProductCustomizeMenuComponent {
   gdalService = inject(GdalService);
 
   gdalProduct = input.required<GdalProductInfo>();
+  cmrProduct = input.required<CMRProduct>();
   datasets = computed(() =>
     this.gdalService.getProductDatasets(this.gdalProduct()),
   );
@@ -57,6 +59,7 @@ export class ProductCustomizeMenuComponent {
   openHarmony(): void {
     const dialogueData: HarmonyCustomizeDialogData = {
       product: this.gdalProduct(),
+      collectionId: this.cmrProduct().metadata.collectionName,
       datasets: this.datasets(),
     };
 
