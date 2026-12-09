@@ -49,8 +49,6 @@ jobs:
         with:
           node-version: lts/*
           cache: 'npm'
-      - name: Install dependencies
-        run: npm ci
       - name: Restore built app
         uses: actions/cache/restore@v4
         with:
@@ -77,19 +75,14 @@ jobs:
       - uses: actions/setup-node@v6
         with:
           node-version: lts/*
-      - name: Install dependencies
-        run: npm ci
-
       - name: Download blob reports from GitHub Actions Artifacts
         uses: actions/download-artifact@v8
         with:
           path: all-blob-reports
           pattern: blob-report-*
           merge-multiple: true
-
       - name: Merge into HTML Report
         run: npx playwright merge-reports --reporter html ./all-blob-reports
-
       - name: Upload HTML report
         uses: actions/upload-artifact@v7
         with:
