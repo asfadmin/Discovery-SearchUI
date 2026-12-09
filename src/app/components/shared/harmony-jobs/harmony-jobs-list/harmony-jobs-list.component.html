@@ -7,9 +7,17 @@
     @for (job of jobs(); track job.jobID) {
       <mat-list-item (click)="toggleJob(job)">
         <span matListItemTitle>
-          <b>{{ job.createdAt | date }}</b>
+          <b>
+            {{ job.createdAt | date }}
+          </b>
+          -
+          {{ job.serviceName }}
         </span>
-        <span matListItemLine> {{ job.serviceName }} ({{ job.labels }}) </span>
+        <span matListItemLine>
+          @for (label of job.labels; track label) {
+            <app-dataset-chip> {{ label }} </app-dataset-chip>
+          }
+        </span>
 
         <span matListItemMeta class="job-actions">
           @if (job.state === 'loaded') {

@@ -1,0 +1,26 @@
+import { Component, input } from '@angular/core';
+import { MatIcon } from '@angular/material/icon';
+
+import { DatasetChipComponent } from '@components/shared/gdal-customize-menu/gdal-customize-dialog/gdal-dataset-selector/dataset-info/dataset-chip/dataset-chip.component';
+import { HarmonyJobStatus } from '@models';
+
+@Component({
+  selector: 'app-harmony-job-status',
+  imports: [MatIcon, DatasetChipComponent],
+  templateUrl: './harmony-job-status.component.html',
+  styleUrl: './harmony-job-status.component.scss',
+})
+export class HarmonyJobStatusComponent {
+  status = input.required<HarmonyJobStatus>();
+  isLoading = input.required<boolean>();
+
+  status_icon: Record<HarmonyJobStatus, string> = {
+    ready: 'input',
+    queued: 'schedule',
+    running: 'sync',
+    successful: 'check_circle',
+    failed: 'error',
+    canceled: 'block',
+    warning: 'warning',
+  };
+}
