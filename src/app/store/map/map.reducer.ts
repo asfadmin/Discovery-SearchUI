@@ -61,6 +61,13 @@ export function mapReducer(state = initState, action: MapActions): MapState {
       };
     }
 
+    case MapActionType.SET_SLOPE_VIEW: {
+      return {
+        ...state,
+        layerType: models.MapLayerTypes.SLOPE,
+      };
+    }
+
     case MapActionType.SET_MAP_DRAW_MODE: {
       return {
         ...state,

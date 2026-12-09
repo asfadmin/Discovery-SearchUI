@@ -935,6 +935,8 @@
   "SLC_BURST_FILTERS": "Filtros SLC BURST",
   "SLC_X": "Polarización SLC X",
   "SLC_Y": "Polarización SLC Y",
+  "SLOPE_LAYER": "Capa de Pendiente",
+  "SLOPE_LAYER_PENDING": "Fuente de la capa de pendiente por confirmar.",
   "SMAP_DESC": "La misión SMAP proporciona mediciones globales de la humedad del suelo y su estado de congelación y descongelación. SMAP mide la cantidad de agua en los 5 cm superiores del suelo en todas partes...",
   "SOIL_MOISTURE": "Humedad del Suelo",
   "SORT_CRITERIA": "Criterios de Clasificación",

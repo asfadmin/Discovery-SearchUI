@@ -87,6 +87,7 @@ export class LayerSelectorComponent implements OnInit, OnDestroy {
       [models.MapLayerTypes.SATELLITE]: new mapStore.SetSatelliteView(),
       [models.MapLayerTypes.STREET]: new mapStore.SetStreetView(),
       [models.MapLayerTypes.SHADED_RELIEF]: new mapStore.SetShadedReliefView(),
+      [models.MapLayerTypes.SLOPE]: new mapStore.SetSlopeView(),
     }[newLayerType];
 
     window.dataLayer = window.dataLayer || [];

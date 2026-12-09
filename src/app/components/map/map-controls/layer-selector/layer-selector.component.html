@@ -9,6 +9,8 @@
       <mat-icon class="control-icon">terrain</mat-icon>
     } @else if (layerType() === layerTypes.SHADED_RELIEF) {
       <mat-icon class="control-icon">texture</mat-icon>
+    } @else if (layerType() === layerTypes.SLOPE) {
+      <mat-icon class="control-icon">signal_cellular_4_bar</mat-icon>
     } @else {
       <mat-icon class="control-icon">directions_car</mat-icon>
     }
@@ -58,6 +60,20 @@
       >
       </app-docs-modal>
     </span>
+  </button>
+
+  <button
+    mat-menu-item
+    class="control-mat-button-toggle"
+    [matTooltip]="'SLOPE_LAYER_PENDING' | translate"
+    matTooltipPosition="right"
+    [class.selected-layer]="layerType() === layerTypes.SLOPE"
+    [value]="layerTypes.SLOPE"
+  >
+    <mat-icon class="control-icon" iconPositionEnd
+      >signal_cellular_4_bar</mat-icon
+    >
+    {{ 'SLOPE_LAYER' | translate }}
   </button>
 
   <mat-divider></mat-divider>
