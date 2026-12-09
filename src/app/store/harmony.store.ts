@@ -137,13 +137,14 @@ export const HarmonyStore = signalStore(
             const { token, label } = jobsQuery;
             const jobsRequest$ = harmony.getJobs$(token, label);
 
-            const onSuccess = ({ jobs, links }) =>
+            const onSuccess = ({ jobs, links }) => {
               patchState(store, {
                 jobs,
                 pageLinks: links,
                 isLoading: false,
                 selectedJobId: null,
               });
+            };
 
             const onError = (err: unknown) => {
               patchState(store, {

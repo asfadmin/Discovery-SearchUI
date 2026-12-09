@@ -1,7 +1,8 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { beforeEach, describe, expect, it } from 'vitest';
 
-import { HarmonyJobStatus } from '@models';
+import { HarmonyJob, HarmonyJobStatus } from '@models';
+import { buildHarmonyJob } from '@testing/harmony-factory';
 
 import { HarmonyJobStatusComponent } from './harmony-job-status.component';
 
@@ -9,9 +10,8 @@ describe('HarmonyJobStatusComponent', () => {
   let fixture: ComponentFixture<HarmonyJobStatusComponent>;
   let el: HTMLElement;
 
-  const render = (status: HarmonyJobStatus, isLoading = false) => {
-    fixture.componentRef.setInput('status', status);
-    fixture.componentRef.setInput('isLoading', isLoading);
+  const render = (job: HarmonyJob) => {
+    fixture.componentRef.setInput('job', job);
     fixture.detectChanges();
   };
 
@@ -26,12 +26,14 @@ describe('HarmonyJobStatusComponent', () => {
   });
 
   it('should be created', () => {
-    render('ready');
+    const job = buildHarmonyJob({ status: 'ready' });
+    render(job);
     expect(fixture.componentInstance).toBeTruthy();
   });
 
   describe('loading', () => {
-    beforeEach(() => render('running', true));
+    const loadingJob = buildHarmonyJob({ status: 'running', state: 'loading' });
+    beforeEach(() => render(loadingJob));
 
     it('shows the loading text', () => {
       expect(el.textContent).toContain('Loading...');
@@ -55,7 +57,7 @@ describe('HarmonyJobStatusComponent', () => {
     ];
 
     it.each(statuses)('renders text, icon, and class for "%s"', (status) => {
-      render(status);
+      render(buildHarmonyJob({ status }));
 
       expect(el.textContent).toContain(status);
       expect(icon()?.textContent?.trim()).toBeTruthy();
@@ -63,16 +65,19 @@ describe('HarmonyJobStatusComponent', () => {
     });
 
     it('does not show the loading text', () => {
-      render('successful');
+      const job = buildHarmonyJob({ status: 'successful' });
+      render(job);
       expect(el.textContent).not.toContain('Loading...');
     });
   });
 
   describe('input changes', () => {
     it('updates the icon and class when status changes', () => {
-      render('queued');
+      const queued = buildHarmonyJob({ status: 'queued' });
+      render(queued);
 
-      fixture.componentRef.setInput('status', 'failed');
+      const failed = buildHarmonyJob({ status: 'failed' });
+      fixture.componentRef.setInput('job', failed);
       fixture.detectChanges();
 
       expect(icon()?.textContent?.trim()).toBe('error');
@@ -81,10 +86,18 @@ describe('HarmonyJobStatusComponent', () => {
     });
 
     it('swaps from loading to loaded', () => {
-      render('running', true);
+      const loadingJob = buildHarmonyJob({
+        status: 'running',
+        state: 'loading',
+      });
+      render(loadingJob);
       expect(el.textContent).toContain('Loading...');
 
-      fixture.componentRef.setInput('isLoading', false);
+      const loadedJob = buildHarmonyJob({
+        status: 'running',
+        state: 'loaded',
+      });
+      fixture.componentRef.setInput('job', loadedJob);
       fixture.detectChanges();
 
       expect(el.textContent).not.toContain('Loading...');

@@ -10,9 +10,11 @@ import { HarmonyStore } from '@store';
 
 import {
   DataLinksPipe,
+  IsHarmonyJobExpiredPipe,
   HarmonyJobDetailComponent,
 } from './harmony-job-detail/harmony-job-detail.component';
 import { HarmonyJobStatusComponent } from './harmony-job-status/harmony-job-status.component';
+import { isHarmonyJobExpired } from './is-harmony-job-expired';
 
 @Component({
   selector: 'app-harmony-jobs-list',
@@ -23,6 +25,7 @@ import { HarmonyJobStatusComponent } from './harmony-job-status/harmony-job-stat
     HarmonyJobDetailComponent,
     HarmonyJobStatusComponent,
     DataLinksPipe,
+    IsHarmonyJobExpiredPipe,
     DatasetChipComponent,
   ],
   templateUrl: 'harmony-jobs-list.component.html',
@@ -38,6 +41,10 @@ export class HarmonyJobsListComponent {
   selectedJobId = computed(() => this.store.selectedJobId());
 
   async toggleJob(job: HarmonyJob) {
+    if (isHarmonyJobExpired(job)) {
+      return;
+    }
+
     await this.store.toggleSelected(job.jobID);
   }
 }
