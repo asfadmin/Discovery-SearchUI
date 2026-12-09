@@ -5,9 +5,12 @@ import {
   HttpParams,
 } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
-import { Observable } from 'rxjs';
+import { Store } from '@ngrx/store';
+import { firstValueFrom, Observable } from 'rxjs';
 
 import { HarmonyJob, HarmonyJobParameters, HarmonyJobsResp } from '@models';
+import { AppState } from '@store';
+import * as userStore from '@store/user';
 
 const HARMONY_URL = 'https://harmony.earthdata.nasa.gov';
 const HARMONY_JOBS_URL = f`${HARMONY_URL}/jobs`;
@@ -26,6 +29,9 @@ const strictCodec: HttpParameterCodec = {
 @Injectable({ providedIn: 'root' })
 export class HarmonyService {
   private http = inject(HttpClient);
+  private token = inject<Store<AppState>>(Store).selectSignal(
+    userStore.getUserEDLToken,
+  );
 
   getJobs$(token: string, label?: string): Observable<HarmonyJobsResp> {
     const params = label
@@ -43,10 +49,7 @@ export class HarmonyService {
     return this.get<HarmonyJob>(`${HARMONY_JOBS_URL}/${jobId}`, token);
   }
 
-  submitJob$(
-    parameters: HarmonyJobParameters,
-    token: string,
-  ): Observable<HarmonyJob> {
+  submitJob(parameters: HarmonyJobParameters): Promise<HarmonyJob> {
     const params = new HttpParams({ encoder: strictCodec })
       .set('outputCrs', parameters.outputCrs)
       .set(
@@ -59,10 +62,12 @@ export class HarmonyService {
       .set('format', parameters.format)
       .set('forceAsync', parameters.forceAsync);
 
-    return this.get<HarmonyJob>(
-      `${HARMONY_SUBMIT_JOB_URL(parameters.collectionID)}`,
-      token,
-      params,
+    return firstValueFrom(
+      this.get<HarmonyJob>(
+        `${HARMONY_SUBMIT_JOB_URL(parameters.collectionID)}`,
+        this.token(),
+        params,
+      ),
     );
   }
 
