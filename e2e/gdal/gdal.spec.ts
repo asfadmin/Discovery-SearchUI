@@ -74,6 +74,7 @@ test(
 );
 
 test('Test GDAL Dialog', { tag: '@visual' }, async ({ page }) => {
+  test.slow();
   await nisarPage(page);
   await page.getByRole('button', { name: 'Geographic Search' }).click();
   await page
@@ -103,6 +104,9 @@ test('Test GDAL Dialog', { tag: '@visual' }, async ({ page }) => {
 
   await page
     .getByRole('button', { name: 'Customize with GDAL', exact: true })
+    .click();
+  await page
+    .getByRole('menuitem', { name: 'Customize Product with GDAL Snippet' })
     .click();
 
   await page

@@ -5,12 +5,14 @@ test('Import a geojson point file', async ({ page }) => {
   await sentinel1Page(page);
   await page.locator('app-aoi-filter').getByText('arrow_drop_down').click();
 
+  const wktResponse = page.waitForResponse((r) =>
+    r.url().includes('files_to_wkt'),
+  );
   await page
     .locator('app-aoi-filter')
     .locator('input[type="file"]')
     .setInputFiles('./e2e/geographic/assets/point.geojson');
-
-  await page.waitForResponse((r) => r.url().includes('files_to_wkt'));
+  await wktResponse;
 
   const value = await page
     .locator('app-aoi-filter')
@@ -23,12 +25,14 @@ test('Import a KML file', async ({ page }) => {
   await sentinel1Page(page);
   await page.locator('app-aoi-filter').getByText('arrow_drop_down').click();
 
+  const wktResponse = page.waitForResponse((r) =>
+    r.url().includes('files_to_wkt'),
+  );
   await page
     .locator('app-aoi-filter')
     .locator('input[type="file"]')
     .setInputFiles('./e2e/geographic/assets/basic.kml');
-
-  await page.waitForResponse((r) => r.url().includes('files_to_wkt'));
+  await wktResponse;
 
   const value = await page
     .locator('app-aoi-filter')
@@ -42,12 +46,14 @@ test('Import a .shp shape file', async ({ page }) => {
   await sentinel1Page(page);
   await page.locator('app-aoi-filter').getByText('arrow_drop_down').click();
 
+  const wktResponse = page.waitForResponse((r) =>
+    r.url().includes('files_to_wkt'),
+  );
   await page
     .locator('app-aoi-filter')
     .locator('input[type="file"]')
     .setInputFiles('./e2e/geographic/assets/boundary.shp');
-
-  await page.waitForResponse((r) => r.url().includes('files_to_wkt'));
+  await wktResponse;
 
   const value = await page
     .locator('app-aoi-filter')
@@ -60,12 +66,14 @@ test('Import a .zip shape file', async ({ page }) => {
   await sentinel1Page(page);
   await page.locator('app-aoi-filter').getByText('arrow_drop_down').click();
 
+  const wktResponse = page.waitForResponse((r) =>
+    r.url().includes('files_to_wkt'),
+  );
   await page
     .locator('app-aoi-filter')
     .locator('input[type="file"]')
     .setInputFiles('./e2e/geographic/assets/boundary.zip');
-
-  await page.waitForResponse((r) => r.url().includes('files_to_wkt'));
+  await wktResponse;
 
   const value = await page
     .locator('app-aoi-filter')
@@ -79,12 +87,14 @@ test('Import multiple geojson files sequentially', async ({ page }) => {
 
   await page.locator('app-aoi-filter').getByText('arrow_drop_down').click();
 
+  const wktResponse = page.waitForResponse((r) =>
+    r.url().includes('files_to_wkt'),
+  );
   await page
     .locator('app-aoi-filter')
     .locator('input[type="file"]')
     .setInputFiles('./e2e/geographic/assets/basic.geojson');
-
-  await page.waitForResponse((r) => r.url().includes('files_to_wkt'));
+  await wktResponse;
 
   const firstValue = await page
     .locator('app-aoi-filter')
@@ -92,12 +102,14 @@ test('Import multiple geojson files sequentially', async ({ page }) => {
     .inputValue();
   expect(firstValue).toContain('POLYGON');
 
+  const secondWktResponse = page.waitForResponse((r) =>
+    r.url().includes('files_to_wkt'),
+  );
   await page
     .locator('app-aoi-filter')
     .locator('input[type="file"]')
     .setInputFiles('./e2e/geographic/assets/north-carolina.geojson');
-
-  await page.waitForResponse((r) => r.url().includes('files_to_wkt'));
+  await secondWktResponse;
 
   const secondValue = await page
     .locator('app-aoi-filter')
