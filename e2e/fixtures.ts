@@ -40,6 +40,7 @@ export const test = base.extend({
         {
           url: '**/services/**',
           update: UPDATE,
+          updateContent: 'embed',
           notFound: 'fallback',
         },
       );
