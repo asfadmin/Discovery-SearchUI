@@ -1,7 +1,4 @@
-<app-dataset-chip
-  class="status-chip"
-  [class]="isExpired() ? '' : `status-${status()}`"
->
+<app-dataset-chip class="status-chip" [class]="statusClass()">
   @if (isExpired()) {
     <span> Expired </span>
     <span>

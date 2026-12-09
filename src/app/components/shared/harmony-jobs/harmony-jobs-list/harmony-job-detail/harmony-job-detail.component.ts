@@ -4,22 +4,14 @@ import { CopyToClipboardComponent } from '@components/shared/copy-to-clipboard';
 import { DownloadFileButtonComponent } from '@components/shared/download-file-button/download-file-button.component';
 import { HarmonyJob } from '@models';
 
+import { isHarmonyJobExpired } from '../is-harmony-job-expired';
+
 @Pipe({ name: 'dataLinks' })
 export class DataLinksPipe implements PipeTransform {
   transform(job: HarmonyJob | null) {
     return (job?.links ?? []).filter((link) => link.rel === 'data');
   }
 }
-
-export const isHarmonyJobExpired = (job: HarmonyJob | null) => {
-  if (!job?.dataExpiration) {
-    return false;
-  }
-
-  const now: Date = new Date();
-
-  return new Date(job.dataExpiration).getTime() <= now.getTime();
-};
 
 @Pipe({ name: 'isHarmonyJobExpired' })
 export class IsHarmonyJobExpiredPipe implements PipeTransform {

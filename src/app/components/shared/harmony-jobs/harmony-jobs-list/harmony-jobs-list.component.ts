@@ -12,9 +12,9 @@ import {
   DataLinksPipe,
   IsHarmonyJobExpiredPipe,
   HarmonyJobDetailComponent,
-  isHarmonyJobExpired,
 } from './harmony-job-detail/harmony-job-detail.component';
 import { HarmonyJobStatusComponent } from './harmony-job-status/harmony-job-status.component';
+import { isHarmonyJobExpired } from './is-harmony-job-expired';
 
 @Component({
   selector: 'app-harmony-jobs-list',

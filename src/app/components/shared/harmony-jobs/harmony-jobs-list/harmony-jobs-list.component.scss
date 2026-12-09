@@ -28,10 +28,3 @@ mat-list-item {
 app-dataset-chip {
   margin: 0.25em;
 }
-
-.expired {
-  cursor: default;
-
-  --mat-list-list-item-hover-state-layer-opacity: 0;
-  --mat-list-list-item-focus-state-layer-opacity: 0;
-}
