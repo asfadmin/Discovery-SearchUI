@@ -49,6 +49,8 @@ jobs:
         with:
           node-version: lts/*
           cache: 'npm'
+      - name: Install dependencies
+        run: npm i -D @playwright/test
       - name: Restore built app
         uses: actions/cache/restore@v4
         with:
