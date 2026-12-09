@@ -13,7 +13,7 @@ import { AppState } from '@store';
 import * as userStore from '@store/user';
 
 const HARMONY_URL = 'https://harmony.earthdata.nasa.gov';
-const HARMONY_JOBS_URL = f`${HARMONY_URL}/jobs`;
+const HARMONY_JOBS_URL = `${HARMONY_URL}/jobs`;
 const HARMONY_SUBMIT_JOB_URL = (collectionId) =>
   `${HARMONY_URL}/${collectionId}/ogc-api-coverages/1.0.0/collections/parameter_vars/coverage/rangeset`;
 
