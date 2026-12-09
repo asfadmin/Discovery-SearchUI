@@ -7,8 +7,28 @@ on:
 permissions:
   contents: read
 jobs:
+  build:
+    runs-on: ubuntu-latest
+    container:
+      image: mcr.microsoft.com/playwright:v1.59.1-noble
+      options: --user 1001
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: lts/*
+          cache: 'npm'
+      - name: Install dependencies
+        run: npm ci
+      - name: Build app
+        run: npm run build
+      - name: Cache built app
+        uses: actions/cache/save@v4
+        with:
+          path: dist/search-ui/browser
+          key: app-dist-${{ github.sha }}
   test:
-    timeout-minutes: 60
+    needs: [build]
     runs-on: ubuntu-latest
     container:
       image: mcr.microsoft.com/playwright:v1.59.1-noble
@@ -28,13 +48,19 @@ jobs:
       - uses: actions/setup-node@v6
         with:
           node-version: lts/*
+          cache: 'npm'
       - name: Install dependencies
         run: npm ci
+      - name: Restore built app
+        uses: actions/cache/restore@v4
+        with:
+          path: dist/search-ui/browser
+          key: app-dist-${{ github.sha }}
+          fail-on-cache-miss: true
       - name: Run Playwright tests
-        run: npm run e2e -- --shard=${{ matrix.shardIndex }}/${{ matrix.shardTotal }}
+        run: npx playwright test --shard=${{ matrix.shardIndex }}/${{ matrix.shardTotal }}
         env:
-          PLAYWRIGHT_USERNAME: ${{ secrets.TEST_ACCOUNT_USERNAME }}
-          PLAYWRIGHT_PASSWORD: ${{ secrets.TEST_ACCOUNT_PASSWORD }}
+          E2E_DIST_DIR: dist/search-ui/browser
       - uses: actions/upload-artifact@v7
         if: ${{ !cancelled() }}
         with:
