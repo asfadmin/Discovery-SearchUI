@@ -9,9 +9,6 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
-    container:
-      image: mcr.microsoft.com/playwright:v1.59.1-noble
-      options: --user 1001
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-node@v6
@@ -19,9 +16,9 @@ jobs:
           node-version: lts/*
           cache: 'npm'
       - name: Install dependencies
-        run: npm ci
+        run: npm ci --no-audit --no-fund
       - name: Build app
-        run: npm run build
+        run: npx ng build --configuration local
       - name: Cache built app
         uses: actions/cache/save@v4
         with:
@@ -45,12 +42,13 @@ jobs:
         shardTotal: [16]
     steps:
       - uses: actions/checkout@v6
-      - uses: actions/setup-node@v6
-        with:
-          node-version: lts/*
-          cache: 'npm'
-      - name: Install dependencies
-        run: npm i -D @playwright/test
+      - name: Install e2e dependencies
+        run: |
+          for pkg in @playwright/test csv-parse serve; do
+            specs="$specs $pkg@$(npm pkg get devDependencies.$pkg | tr -d '"')"
+          done
+          npm install --prefix "$RUNNER_TEMP/e2e" --no-save $specs
+          ln -s "$RUNNER_TEMP/e2e/node_modules" node_modules
       - name: Restore built app
         uses: actions/cache/restore@v4
         with:
@@ -84,7 +82,7 @@ jobs:
           pattern: blob-report-*
           merge-multiple: true
       - name: Merge into HTML Report
-        run: npx playwright merge-reports --reporter html ./all-blob-reports
+        run: npx -y playwright@1.59.1 merge-reports --reporter html ./all-blob-reports
       - name: Upload HTML report
         uses: actions/upload-artifact@v7
         with:
