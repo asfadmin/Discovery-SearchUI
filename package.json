@@ -123,6 +123,7 @@
     "lint-staged": "^17.6.2",
     "playwright-ng-schematics": "21.0.3",
     "prettier": "3.6.2",
+    "serve": "^14.2.8",
     "stylelint": "^17.14.1",
     "stylelint-config-recess-order": "^7.8.0",
     "stylelint-config-standard": "^19.0.0",

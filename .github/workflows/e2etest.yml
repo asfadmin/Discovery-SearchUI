@@ -7,8 +7,26 @@ on:
 permissions:
   contents: read
 jobs:
+  build:
+    runs-on: ubuntu-latest
+    container:
+      image: node:lts-slim
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          cache: 'npm'
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+      - name: Build app
+        run: npx ng build --configuration local --optimization
+      - name: Cache built app
+        uses: actions/cache/save@v6
+        with:
+          path: dist/search-ui/browser
+          key: app-dist-${{ github.sha }}
   test:
-    timeout-minutes: 60
+    needs: build
     runs-on: ubuntu-latest
     container:
       image: mcr.microsoft.com/playwright:v1.59.1-noble
@@ -16,8 +34,6 @@ jobs:
     environment:
       name: playwright
       deployment: false
-    permissions:
-      contents: read
     strategy:
       fail-fast: false
       matrix:
@@ -25,45 +41,47 @@ jobs:
         shardTotal: [16]
     steps:
       - uses: actions/checkout@v6
-      - uses: actions/setup-node@v6
+      - name: Install e2e dependencies
+        run: |
+          for pkg in @playwright/test csv-parse serve; do
+            specs="$specs $pkg@$(npm pkg get devDependencies.$pkg | tr -d '"')"
+          done
+          npm install --prefix "$RUNNER_TEMP/e2e" --no-save $specs
+          ln -s "$RUNNER_TEMP/e2e/node_modules" node_modules
+      - name: Restore built app
+        uses: actions/cache/restore@v6
         with:
-          node-version: lts/*
-      - name: Install dependencies
-        run: npm ci
+          path: dist/search-ui/browser
+          key: app-dist-${{ github.sha }}
+          fail-on-cache-miss: true
       - name: Run Playwright tests
-        run: npm run e2e -- --shard=${{ matrix.shardIndex }}/${{ matrix.shardTotal }}
+        run: npx playwright test --shard=${{ matrix.shardIndex }}/${{ matrix.shardTotal }}
         env:
-          PLAYWRIGHT_USERNAME: ${{ secrets.TEST_ACCOUNT_USERNAME }}
-          PLAYWRIGHT_PASSWORD: ${{ secrets.TEST_ACCOUNT_PASSWORD }}
-      - uses: actions/upload-artifact@v7
+          E2E_DIST_DIR: dist/search-ui/browser
+      - name: Upload blob report
         if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
         with:
           name: blob-report-${{ matrix.shardIndex }}
           path: blob-report
           retention-days: 30
   merge-reports:
     if: ${{ !cancelled() }}
-    needs: [test]
-
+    needs: test
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-node@v6
         with:
           node-version: lts/*
-      - name: Install dependencies
-        run: npm ci
-
       - name: Download blob reports from GitHub Actions Artifacts
         uses: actions/download-artifact@v8
         with:
           path: all-blob-reports
           pattern: blob-report-*
           merge-multiple: true
-
       - name: Merge into HTML Report
-        run: npx playwright merge-reports --reporter html ./all-blob-reports
-
+        run: npx -y playwright@1.59.1 merge-reports --reporter html ./all-blob-reports
       - name: Upload HTML report
         uses: actions/upload-artifact@v7
         with:
