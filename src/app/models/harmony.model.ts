@@ -55,6 +55,10 @@ export interface HarmonyJobParameters {
   forceAsync: boolean;
 }
 
+export const getDataLinks = (job: HarmonyJob | null) => {
+  return (job?.links ?? []).filter((link) => link.rel === 'data');
+};
+
 export const isHarmonyJobExpired = (job: HarmonyJob | null) => {
   if (!job?.dataExpiration) {
     return false;

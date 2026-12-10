@@ -3,13 +3,10 @@ import { Component, input, computed, inject } from '@angular/core';
 import { MatListModule } from '@angular/material/list';
 
 import { DatasetChipComponent } from '@components/shared/product-customize-menu/gdal-customize-dialog/gdal-dataset-selector/dataset-info/dataset-chip/dataset-chip.component';
-import { HarmonyJob, isHarmonyJobExpired } from '@models';
+import { HarmonyJob, isHarmonyJobExpired, getDataLinks } from '@models';
 import { HarmonyStore } from '@store';
 
-import {
-  DataLinksPipe,
-  HarmonyJobDetailComponent,
-} from './harmony-job-detail/harmony-job-detail.component';
+import { HarmonyJobDetailComponent } from './harmony-job-detail/harmony-job-detail.component';
 import { HarmonyJobStatusComponent } from './harmony-job-status/harmony-job-status.component';
 
 @Component({
@@ -19,7 +16,6 @@ import { HarmonyJobStatusComponent } from './harmony-job-status/harmony-job-stat
     MatListModule,
     HarmonyJobDetailComponent,
     HarmonyJobStatusComponent,
-    DataLinksPipe,
     DatasetChipComponent,
   ],
   templateUrl: './harmony-job.component.html',
@@ -32,6 +28,7 @@ export class HarmonyJobComponent {
 
   selectedJobId = computed(() => this.store.selectedJobId());
   isExpired = computed(() => isHarmonyJobExpired(this.job()));
+  dataLinks = computed(() => getDataLinks(this.job()));
 
   async toggle() {
     const job = this.job();

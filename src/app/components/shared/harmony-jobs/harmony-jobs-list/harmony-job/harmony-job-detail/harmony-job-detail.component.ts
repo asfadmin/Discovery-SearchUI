@@ -1,33 +1,17 @@
-import { Component, input, Pipe, PipeTransform } from '@angular/core';
+import { Component, computed, input } from '@angular/core';
 
 import { CopyToClipboardComponent } from '@components/shared/copy-to-clipboard';
 import { DownloadFileButtonComponent } from '@components/shared/download-file-button/download-file-button.component';
-import { HarmonyJob, isHarmonyJobExpired } from '@models';
-
-@Pipe({ name: 'dataLinks' })
-export class DataLinksPipe implements PipeTransform {
-  transform(job: HarmonyJob | null) {
-    return (job?.links ?? []).filter((link) => link.rel === 'data');
-  }
-}
-
-@Pipe({ name: 'isHarmonyJobExpired' })
-export class IsHarmonyJobExpiredPipe implements PipeTransform {
-  transform(job: HarmonyJob | null) {
-    return isHarmonyJobExpired(job);
-  }
-}
+import { getDataLinks, HarmonyJob } from '@models';
 
 @Component({
   selector: 'app-harmony-job-detail',
-  imports: [
-    DownloadFileButtonComponent,
-    CopyToClipboardComponent,
-    DataLinksPipe,
-  ],
+  imports: [DownloadFileButtonComponent, CopyToClipboardComponent],
   templateUrl: './harmony-job-detail.component.html',
   styleUrl: './harmony-job-detail.component.scss',
 })
 export class HarmonyJobDetailComponent {
   job = input.required<HarmonyJob>();
+
+  dataLinks = computed(() => getDataLinks(this.job()));
 }
