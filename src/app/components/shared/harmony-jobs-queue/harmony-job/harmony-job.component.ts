@@ -75,10 +75,6 @@ export class HarmonyJobComponent {
 
   constructor() {
     effect(() => {
-      console.log(this.gatedTick());
-    });
-
-    effect(() => {
       if (this.jobResource.hasValue()) {
         this.currentJob.set(this.jobResource.value());
       }

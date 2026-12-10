@@ -51,8 +51,7 @@ export class HarmonyService {
   }
 
   submitJob(parameters: HarmonyJobParameters): Promise<HarmonyJob> {
-    const params = new HttpParams({ encoder: strictCodec })
-      .set('outputCrs', parameters.outputCrs)
+    let params = new HttpParams({ encoder: strictCodec })
       .set(
         'variable',
         Array.isArray(parameters.variables)
@@ -62,6 +61,22 @@ export class HarmonyService {
       .set('granuleName', parameters.granuleName)
       .set('format', parameters.format)
       .set('forceAsync', parameters.forceAsync);
+
+    if (parameters.outputCrs) {
+      params = params.set('outputCrs', parameters.outputCrs);
+    }
+
+    if (parameters.boundingBox) {
+      params = params
+        .append(
+          'subset',
+          `lon(${parameters.boundingBox[0]}:${parameters.boundingBox[2]})`,
+        )
+        .append(
+          'subset',
+          `lat(${parameters.boundingBox[1]}:${parameters.boundingBox[3]})`,
+        );
+    }
 
     return firstValueFrom(
       this.get<HarmonyJob>(
