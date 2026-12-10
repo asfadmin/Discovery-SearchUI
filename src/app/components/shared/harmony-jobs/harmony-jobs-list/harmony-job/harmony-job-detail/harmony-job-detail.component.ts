@@ -2,9 +2,7 @@ import { Component, input, Pipe, PipeTransform } from '@angular/core';
 
 import { CopyToClipboardComponent } from '@components/shared/copy-to-clipboard';
 import { DownloadFileButtonComponent } from '@components/shared/download-file-button/download-file-button.component';
-import { HarmonyJob } from '@models';
-
-import { isHarmonyJobExpired } from '../../is-harmony-job-expired';
+import { HarmonyJob, isHarmonyJobExpired } from '@models';
 
 @Pipe({ name: 'dataLinks' })
 export class DataLinksPipe implements PipeTransform {

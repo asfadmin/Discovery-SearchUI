@@ -3,10 +3,9 @@ import { Component, input, computed, inject } from '@angular/core';
 import { MatListModule } from '@angular/material/list';
 
 import { DatasetChipComponent } from '@components/shared/product-customize-menu/gdal-customize-dialog/gdal-dataset-selector/dataset-info/dataset-chip/dataset-chip.component';
-import { HarmonyJob } from '@models';
+import { HarmonyJob, isHarmonyJobExpired } from '@models';
 import { HarmonyStore } from '@store';
 
-import { isHarmonyJobExpired } from '../is-harmony-job-expired';
 import {
   DataLinksPipe,
   HarmonyJobDetailComponent,
