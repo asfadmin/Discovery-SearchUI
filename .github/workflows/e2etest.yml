@@ -58,7 +58,7 @@ jobs:
         run: npx playwright test --shard=${{ matrix.shardIndex }}/${{ matrix.shardTotal }}
         env:
           E2E_DIST_DIR: dist/search-ui/browser
-          E2E_TEST_TARGET: ${{ github.base_ref == 'test' && 'prod' || 'dev' }}
+          E2E_TEST_TARGET: ${{ github.base_ref == 'prod' && 'prod' || 'dev' }}
       - name: Upload blob report
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v7
