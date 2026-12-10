@@ -19,7 +19,7 @@ jobs:
       - name: Install dependencies
         run: npm ci --no-audit --no-fund
       - name: Build app
-        run: npx ng build --configuration local
+        run: npx ng build --configuration local --optimization
       - name: Cache built app
         uses: actions/cache/save@v4
         with:
@@ -88,5 +88,5 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: html-report--attempt-${{ github.run_attempt }}
-          path: playwright-report
+          path: all-blob-reports
           retention-days: 14
