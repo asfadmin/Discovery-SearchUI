@@ -22,10 +22,10 @@ export function arctic(): MapView {
   const view = new View({
     projection: proj.get(projection.epsg),
     extent,
+    showFullExtent: true,
     center: [0, 0],
     zoom: 1.0,
-    minZoom: 1.0,
-    maxZoom: 6,
+    maxZoom: 10,
   });
 
   const options: WMTS_Options = {
