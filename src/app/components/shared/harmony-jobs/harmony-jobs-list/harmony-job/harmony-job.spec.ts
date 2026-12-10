@@ -28,6 +28,10 @@ describe('HarmonyJobComponent', () => {
     fixture.debugElement.query(By.directive(MatListItem))
       .componentInstance as MatListItem;
 
+  const listItemEl = () =>
+    fixture.debugElement.query(By.directive(MatListItem))
+      .nativeElement as HTMLElement;
+
   beforeEach(() => {
     selectedJobId.set(null);
     toggleSelected.mockReset();
@@ -52,9 +56,24 @@ describe('HarmonyJobComponent', () => {
       expect(listItem().disabled).toBe(true);
     });
 
-    it('Not disabled if valid', () => {
+    it('not disabled if valid', () => {
       render(buildHarmonyJob());
       expect(listItem().disabled).toBe(false);
+    });
+
+    it('does not toggle job if expired', () => {
+      render(buildExpiredHarmonyJob());
+
+      listItemEl().click();
+      expect(toggleSelected).not.toHaveBeenCalled();
+    });
+
+    it('toggle job if valid', () => {
+      const job = buildHarmonyJob({ jobID: 'my-job-id' });
+      render(job);
+
+      listItemEl().click();
+      expect(toggleSelected).toHaveBeenCalledExactlyOnceWith(job.jobID);
     });
   });
 });
