@@ -24,7 +24,6 @@ import { SubSink } from 'subsink';
 
 import { SearchButtonComponent } from '@components/shared/search-button/search-button.component';
 import {
-  CMRProduct,
   Breakpoints,
   UserAuth,
   SidebarType,
