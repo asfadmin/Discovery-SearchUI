@@ -1,0 +1,18 @@
+<app-dataset-chip class="status-chip" [class]="chipClass()">
+  @if (isExpired()) {
+    <span>Expired</span>
+    <span><mat-icon class="icon">close_small</mat-icon></span>
+  } @else if (isLoading()) {
+    <span>Loading...</span>
+    <span><mat-icon class="icon spinning">autorenew</mat-icon></span>
+  } @else {
+    <span>{{ status() }}</span>
+    <span>
+      @if (status_icon[status()]; as icon) {
+        <mat-icon class="icon" [class.spinning]="status() === 'running'">{{
+          icon
+        }}</mat-icon>
+      }
+    </span>
+  }
+</app-dataset-chip>

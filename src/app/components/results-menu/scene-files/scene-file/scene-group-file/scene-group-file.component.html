@@ -50,10 +50,11 @@
       </span>
 
       @if (isGdalable()) {
-        <app-gdal-customize-menu
+        <app-product-customize-menu
           class="compact"
           [gdalProduct]="gdalProduct()"
-        ></app-gdal-customize-menu>
+          [cmrProduct]="product()"
+        ></app-product-customize-menu>
       }
 
       <app-copy-to-clipboard

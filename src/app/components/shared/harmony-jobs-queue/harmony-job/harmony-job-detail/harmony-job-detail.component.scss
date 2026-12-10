@@ -1,0 +1,91 @@
+@use 'asf-theme-variables' as *;
+
+:host {
+  display: block;
+}
+
+.detail {
+  padding: 0.75rem 1rem;
+  margin: 0 1rem 0.75rem;
+  background: var(--mat-sys-surface-container-low);
+  border-left: 3px solid var(--mat-sys-primary);
+  border-radius: 0 var(--mat-sys-corner-small) var(--mat-sys-corner-small) 0;
+}
+
+// Shared inset + shape for every row-like thing inside the panel
+.row {
+  padding: 0.4rem 0.5rem;
+  border-radius: var(--mat-sys-corner-extra-small);
+}
+
+.status {
+  font: var(--mat-sys-body-medium);
+  color: var(--mat-sys-on-surface-variant);
+
+  &.error {
+    color: var(--mat-sys-error);
+  }
+}
+
+.job-links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.link-row {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+
+  &:hover {
+    background: var(--mat-sys-surface-container-high);
+  }
+}
+
+.link-info {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 0.25rem;
+  align-items: flex-start;
+  min-width: 0;
+}
+
+.link-title {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font: var(--mat-sys-body-medium);
+  white-space: nowrap;
+
+  @include themify($themes) {
+    color: themed('dark-primary-text');
+  }
+}
+
+.link-type {
+  padding: 0.1rem 0.5rem;
+  font: var(--mat-sys-label-small);
+  color: var(--mat-sys-on-secondary-container);
+  background: var(--mat-sys-secondary-container);
+  border-radius: var(--mat-sys-corner-full);
+}
+
+.link-actions {
+  display: flex;
+  flex: none;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.clipboard-button {
+  font-size: 16px;
+
+  @include themify($themes) {
+    color: themed('dark-primary-text');
+  }
+}

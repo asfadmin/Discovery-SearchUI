@@ -1,0 +1,16 @@
+@use '@angular/material' as mat;
+
+.submit-job {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-bottom: 1em;
+}
+
+.submit-button {
+  @include mat.button-overrides(
+    (
+      text-label-text-size: 22px,
+    )
+  );
+}
