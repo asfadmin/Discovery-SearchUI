@@ -3,8 +3,8 @@ import { MatIconButton } from '@angular/material/button';
 import { MatIcon } from '@angular/material/icon';
 import { MatTooltip } from '@angular/material/tooltip';
 
+import { HarmonyJobsQueueStore } from '@components/shared/harmony-jobs-queue/harmony-jobs-queue.store';
 import { HarmonyLink } from '@models';
-import { HarmonyStore } from '@store';
 
 @Component({
   selector: 'app-harmony-jobs-paginator',
@@ -13,7 +13,7 @@ import { HarmonyStore } from '@store';
   styleUrl: 'harmony-jobs-paginator.component.scss',
 })
 export class HarmonyJobsPaginatorComponent {
-  store = inject(HarmonyStore);
+  store = inject(HarmonyJobsQueueStore);
 
   loadingJobs = computed(() => this.store.areJobsLoading());
   paginator = computed(() => this.store.paginator());

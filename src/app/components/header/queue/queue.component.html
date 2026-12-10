@@ -220,24 +220,7 @@
       </div>
     }
   } @else if (tab() === 'harmony') {
-    <div class="harmony-filters">
-      @if (!harmonyStore.token()) {
-        Sign in to view harmony jobs.
-      } @else {
-        <app-harmony-label-filter
-          [label]="harmonyStore.label()"
-          (labelChange)="harmonyStore.setLabel($event)"
-        />
-
-        <app-harmony-jobs-list />
-
-        @if (harmonyStore.showPaginator()) {
-          <app-harmony-jobs-paginator />
-        }
-      }
-    </div>
-
-    <div class="footer-margin"></div>
+    <app-harmony-jobs-queue />
   }
 </mat-dialog-content>
 

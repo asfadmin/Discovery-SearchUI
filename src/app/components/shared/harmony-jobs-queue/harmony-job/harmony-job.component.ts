@@ -2,9 +2,9 @@ import { DatePipe } from '@angular/common';
 import { Component, input, computed, inject } from '@angular/core';
 import { MatListModule } from '@angular/material/list';
 
+import { HarmonyJobsQueueStore } from '@components/shared/harmony-jobs-queue/harmony-jobs-queue.store';
 import { DatasetChipComponent } from '@components/shared/product-customize-menu/gdal-customize-dialog/gdal-dataset-selector/dataset-info/dataset-chip/dataset-chip.component';
 import { HarmonyJob, isHarmonyJobExpired, getDataLinks } from '@models';
-import { HarmonyStore } from '@store';
 
 import { HarmonyJobDetailComponent } from './harmony-job-detail/harmony-job-detail.component';
 import { HarmonyJobStatusComponent } from './harmony-job-status/harmony-job-status.component';
@@ -24,7 +24,7 @@ import { HarmonyJobStatusComponent } from './harmony-job-status/harmony-job-stat
 export class HarmonyJobComponent {
   job = input.required<HarmonyJob>();
 
-  store = inject(HarmonyStore);
+  store = inject(HarmonyJobsQueueStore);
 
   selectedJobId = computed(() => this.store.selectedJobId());
   isExpired = computed(() => isHarmonyJobExpired(this.job()));

@@ -5,7 +5,7 @@ import { MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { TranslatePipe } from '@ngx-translate/core';
 
 import { DocsModalComponent } from '@components/shared/docs-modal/docs-modal.component';
-import { HarmonyJobsListComponent } from '@components/shared/harmony-jobs/harmony-jobs-list/harmony-jobs-list.component';
+import { HarmonyJobsQueueComponent } from '@components/shared/harmony-jobs-queue/harmony-jobs-queue.component';
 import { StepComponent } from '@components/shared/step-by-step/step/step.component';
 import { StepByStepHeaderComponent } from '@components/shared/step-by-step/step-by-step-header/step-by-step-header.component';
 import { StepByStepComponent } from '@components/shared/step-by-step/step-by-step.component';
@@ -41,7 +41,7 @@ export interface HarmonyCustomizeDialogData {
     GDALDatasetSelectorComponent,
     SpatialOptionsComponent,
     MatButtonModule,
-    HarmonyJobsListComponent,
+    HarmonyJobsQueueComponent,
   ],
   templateUrl: './harmony-customize-dialog.component.html',
   styleUrl: './harmony-customize-dialog.component.scss',

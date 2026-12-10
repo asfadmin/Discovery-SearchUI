@@ -25,7 +25,7 @@ import { HarmonyService } from '@services';
 import { AppState } from '@store';
 import * as userStore from '@store/user';
 
-interface HarmonyState {
+interface HarmonyJobsQueueState {
   jobs: HarmonyJob[];
   pageLinks: HarmonyLink[];
   selectedJobId: string | null;
@@ -33,7 +33,7 @@ interface HarmonyState {
   label: string | null;
 }
 
-const initialState: HarmonyState = {
+const initialState: HarmonyJobsQueueState = {
   jobs: [],
   pageLinks: [],
   selectedJobId: null,
@@ -49,7 +49,7 @@ interface JobsQuery {
 const sameQuery = (a: JobsQuery, b: JobsQuery) =>
   a.token === b.token && a.label === b.label;
 
-export const HarmonyStore = signalStore(
+export const HarmonyJobsQueueStore = signalStore(
   { providedIn: 'root' },
   withState(initialState),
   withProps(() => ({
