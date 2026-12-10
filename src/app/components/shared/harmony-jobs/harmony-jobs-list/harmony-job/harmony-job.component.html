@@ -18,7 +18,7 @@
 
   <span matListItemMeta class="job-actions">
     @if (job().state === 'loaded') {
-      @let numLinks = (dataLinks()).length;
+      @let numLinks = dataLinks().length;
       <span class="num-links">
         {{ numLinks }} Data File{{ numLinks === 1 ? '' : 's' }}
       </span>
