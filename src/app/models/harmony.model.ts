@@ -54,3 +54,17 @@ export interface HarmonyJobParameters {
   format: string;
   forceAsync: boolean;
 }
+
+export const getDataLinks = (job: HarmonyJob | null) => {
+  return (job?.links ?? []).filter((link) => link.rel === 'data');
+};
+
+export const isHarmonyJobExpired = (job: HarmonyJob | null) => {
+  if (!job?.dataExpiration) {
+    return false;
+  }
+
+  const now: Date = new Date();
+
+  return new Date(job.dataExpiration).getTime() <= now.getTime();
+};

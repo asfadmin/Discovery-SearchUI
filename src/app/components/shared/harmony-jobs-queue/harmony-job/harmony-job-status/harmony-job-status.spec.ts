@@ -15,6 +15,7 @@ describe('HarmonyJobStatusComponent', () => {
     fixture.detectChanges();
   };
 
+  const chip = () => el.querySelector('app-dataset-chip');
   const icon = () => el.querySelector('mat-icon');
 
   beforeEach(() => {
@@ -26,14 +27,14 @@ describe('HarmonyJobStatusComponent', () => {
   });
 
   it('should be created', () => {
-    const job = buildHarmonyJob({ status: 'ready' });
-    render(job);
+    render(buildHarmonyJob({ status: 'ready' }));
     expect(fixture.componentInstance).toBeTruthy();
   });
 
   describe('loading', () => {
-    const loadingJob = buildHarmonyJob({ status: 'running', state: 'loading' });
-    beforeEach(() => render(loadingJob));
+    beforeEach(() =>
+      render(buildHarmonyJob({ status: 'running', state: 'loading' })),
+    );
 
     it('shows the loading text', () => {
       expect(el.textContent).toContain('Loading...');
@@ -41,7 +42,7 @@ describe('HarmonyJobStatusComponent', () => {
 
     it('shows the spinning progress icon', () => {
       expect(icon()?.textContent?.trim()).toBe('autorenew');
-      expect(icon()?.classList).toContain('status-running');
+      expect(icon()?.classList).toContain('spinning');
     });
   });
 
@@ -56,49 +57,47 @@ describe('HarmonyJobStatusComponent', () => {
       'warning',
     ];
 
-    it.each(statuses)('renders text, icon, and class for "%s"', (status) => {
-      render(buildHarmonyJob({ status }));
+    it.each(statuses)(
+      'renders text, icon, and chip class for "%s"',
+      (status) => {
+        render(buildHarmonyJob({ status }));
 
-      expect(el.textContent).toContain(status);
-      expect(icon()?.textContent?.trim()).toBeTruthy();
-      expect(icon()?.classList).toContain(`status-${status}`);
+        expect(el.textContent).toContain(status);
+        expect(icon()?.textContent?.trim()).toBeTruthy();
+        expect(chip()?.classList).toContain(`chip-${status}`);
+      },
+    );
+
+    it('spins the icon only while running', () => {
+      render(buildHarmonyJob({ status: 'running' }));
+      expect(icon()?.classList).toContain('spinning');
+
+      render(buildHarmonyJob({ status: 'successful' }));
+      expect(icon()?.classList).not.toContain('spinning');
     });
 
     it('does not show the loading text', () => {
-      const job = buildHarmonyJob({ status: 'successful' });
-      render(job);
+      render(buildHarmonyJob({ status: 'successful' }));
       expect(el.textContent).not.toContain('Loading...');
     });
   });
 
   describe('input changes', () => {
-    it('updates the icon and class when status changes', () => {
-      const queued = buildHarmonyJob({ status: 'queued' });
-      render(queued);
+    it('updates the icon and chip class when status changes', () => {
+      render(buildHarmonyJob({ status: 'queued' }));
 
-      const failed = buildHarmonyJob({ status: 'failed' });
-      fixture.componentRef.setInput('job', failed);
-      fixture.detectChanges();
+      render(buildHarmonyJob({ status: 'failed' }));
 
       expect(icon()?.textContent?.trim()).toBe('error');
-      expect(icon()?.classList).toContain('status-failed');
-      expect(icon()?.classList).not.toContain('status-queued');
+      expect(chip()?.classList).toContain('chip-failed');
+      expect(chip()?.classList).not.toContain('chip-queued');
     });
 
     it('swaps from loading to loaded', () => {
-      const loadingJob = buildHarmonyJob({
-        status: 'running',
-        state: 'loading',
-      });
-      render(loadingJob);
+      render(buildHarmonyJob({ status: 'running', state: 'loading' }));
       expect(el.textContent).toContain('Loading...');
 
-      const loadedJob = buildHarmonyJob({
-        status: 'running',
-        state: 'loaded',
-      });
-      fixture.componentRef.setInput('job', loadedJob);
-      fixture.detectChanges();
+      render(buildHarmonyJob({ status: 'running', state: 'loaded' }));
 
       expect(el.textContent).not.toContain('Loading...');
       expect(el.textContent).toContain('running');

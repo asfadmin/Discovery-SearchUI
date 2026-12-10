@@ -10,29 +10,29 @@
   padding: 0.25em;
 }
 
-.status-running mat-icon {
-  animation: spin 1.5s linear infinite;
-}
-
-.status-warning {
+.chip-warning {
   @include themify($themes) {
     color: themed('dark-primary-text');
     background-color: themed('warn');
   }
 }
 
-.status-failed {
+.chip-failed {
   @include themify($themes) {
     color: themed('light-primary-text');
     background-color: themed('err');
   }
 }
 
-.status-successful {
+.chip-successful {
   @include themify($themes) {
     color: themed('light-primary-text');
     background-color: themed('primary');
   }
+}
+
+.spinning {
+  animation: spin 1.5s linear infinite;
 }
 
 @keyframes spin {

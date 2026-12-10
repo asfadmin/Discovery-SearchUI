@@ -2,7 +2,7 @@
   @switch (job().state) {
     @case ('loaded') {
       <ul class="job-links">
-        @for (link of job() | dataLinks; track link.href) {
+        @for (link of dataLinks(); track link.href) {
           <li class="row link-row">
             <div class="link-info">
               <span class="link-title" [title]="link.title">{{

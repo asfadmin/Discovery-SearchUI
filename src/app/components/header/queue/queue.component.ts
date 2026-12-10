@@ -43,16 +43,14 @@ import {
   DownloadFileButtonComponent,
   DownloadFileButtonComponent as DownloadFileButtonComponent_1,
 } from '@components/shared/download-file-button/download-file-button.component';
-import { HarmonyJobsListComponent } from '@components/shared/harmony-jobs/harmony-jobs-list/harmony-jobs-list.component';
-import { HarmonyJobsPaginatorComponent } from '@components/shared/harmony-jobs/harmony-jobs-paginator/harmony-jobs-paginator.component';
-import { HarmonyLabelFilterComponent } from '@components/shared/harmony-jobs/harmony-label-filter/harmony-label-filter.component';
+import { HarmonyJobsQueueComponent } from '@components/shared/harmony-jobs-queue/harmony-jobs-queue.component';
 import { ResizedEvent, ResizedDirective } from '@directives/resized.directive';
 import { CMRProduct, AsfApiOutputFormat, Breakpoints } from '@models';
 import { FilterExtensionPipe } from '@pipes/filter-extension.pipe';
 import { ReadableSizeFromBytesPipe } from '@pipes/readable-size-from-bytes.pipe';
 import { NotificationService, ScreenSizeService } from '@services';
 import { DownloadService } from '@services/download.service';
-import { AppState, HarmonyStore } from '@store';
+import { AppState } from '@store';
 import * as queueStore from '@store/queue';
 import * as userStore from '@store/user';
 
@@ -77,9 +75,7 @@ export type Tab = 'downloads' | 'harmony';
     MatProgressBar,
     DocsModalComponent,
     MatIcon,
-    HarmonyJobsListComponent,
-    HarmonyJobsPaginatorComponent,
-    HarmonyLabelFilterComponent,
+    HarmonyJobsQueueComponent,
 
     CdkScrollable,
     MatDialogContent,
@@ -114,7 +110,6 @@ export class QueueComponent implements OnInit, OnDestroy {
   private screenSize = inject(ScreenSizeService);
   private notificationService = inject(NotificationService);
   private downloadService = inject(DownloadService);
-  protected harmonyStore = inject(HarmonyStore);
 
   tab = signal<Tab>('downloads');
 
