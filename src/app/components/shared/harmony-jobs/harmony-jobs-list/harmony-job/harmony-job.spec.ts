@@ -12,7 +12,6 @@ import {
   buildLinks,
 } from '@testing/harmony-factory';
 
-import { HarmonyJobDetailComponent } from './harmony-job-detail/harmony-job-detail.component';
 import { HarmonyJobComponent } from './harmony-job.component';
 
 describe('HarmonyJobComponent', () => {
