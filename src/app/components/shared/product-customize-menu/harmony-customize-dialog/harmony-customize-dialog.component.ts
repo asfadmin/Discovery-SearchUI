@@ -10,7 +10,7 @@ import { StepComponent } from '@components/shared/step-by-step/step/step.compone
 import { StepByStepHeaderComponent } from '@components/shared/step-by-step/step-by-step-header/step-by-step-header.component';
 import { StepByStepComponent } from '@components/shared/step-by-step/step-by-step.component';
 import { GDALCategory, HarmonyJob } from '@models';
-import { HarmonyService } from '@services';
+import { HarmonyService, WktService } from '@services';
 import { GdalProductInfo, GdalService } from '@services/gdal/gdal.service';
 
 import { GDALDatasetSelectorComponent } from '../gdal-customize-dialog/gdal-dataset-selector/gdal-dataset-selector.component';
@@ -51,6 +51,8 @@ export class HarmonyCustomizeDialogComponent {
   readonly gdalService = inject(GdalService);
 
   harmonyService = inject(HarmonyService);
+  wktService = inject(WktService);
+
   submittedJob = signal<HarmonyJob>(null);
 
   harmonyConfigModel = signal<HarmonyConfigModel>({
@@ -92,6 +94,12 @@ export class HarmonyCustomizeDialogComponent {
       outputCrs: harmonyConfig.geospatial.selectedProjection,
       collectionID: 'NISAR_L2_GCOV_V1',
       forceAsync: true,
+      boundingBox: harmonyConfig.geospatial.cropToAOI
+        ? this.wktService
+            .wktToFeature(harmonyConfig.geospatial.cutlineWKT, 'EPSG:4326')
+            .getGeometry()
+            .getExtent()
+        : null,
     });
 
     this.submittedJob.set(response);

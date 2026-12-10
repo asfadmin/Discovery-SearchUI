@@ -1,3 +1,5 @@
+import { Extent } from 'ol/extent';
+
 export interface HarmonyJobsResp {
   count: number;
   jobs: HarmonyJob[];
@@ -53,6 +55,7 @@ export interface HarmonyJobParameters {
   granuleName: string;
   format: string;
   forceAsync: boolean;
+  boundingBox: Extent;
 }
 
 export const getDataLinks = (job: HarmonyJob | null) => {
