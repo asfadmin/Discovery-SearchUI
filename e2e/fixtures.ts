@@ -44,6 +44,9 @@ export const test = base.extend({
           notFound: 'fallback',
         },
       );
+      console.info('Using HAR files for e2e tests');
+    } else {
+      console.info('Not using HAR files for e2e tests');
     }
 
     await page.route(
