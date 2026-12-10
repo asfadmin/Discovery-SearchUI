@@ -55,6 +55,14 @@
       >
         <div class="selector-text">{{ 'SHADED_RELIEF' | translate }}</div>
       </mat-checkbox>
+      <mat-checkbox
+        disabled
+        disabledInteractive
+        [matTooltip]="'SLOPE_LAYER_PENDING' | translate"
+        matTooltipPosition="right"
+      >
+        <div class="selector-text">{{ 'SLOPE' | translate }}</div>
+      </mat-checkbox>
     }
 
     <div class="footer">
