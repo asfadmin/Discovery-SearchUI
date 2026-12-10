@@ -4,7 +4,7 @@ import { CopyToClipboardComponent } from '@components/shared/copy-to-clipboard';
 import { DownloadFileButtonComponent } from '@components/shared/download-file-button/download-file-button.component';
 import { HarmonyJob } from '@models';
 
-import { isHarmonyJobExpired } from '../is-harmony-job-expired';
+import { isHarmonyJobExpired } from '../../is-harmony-job-expired';
 
 @Pipe({ name: 'dataLinks' })
 export class DataLinksPipe implements PipeTransform {
