@@ -21,7 +21,7 @@ jobs:
       - name: Build app
         run: npx ng build --configuration local --optimization
       - name: Cache built app
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@v6
         with:
           path: dist/search-ui/browser
           key: app-dist-${{ github.sha }}
