@@ -26,7 +26,11 @@ import {
   FindPair,
   MakeDownloadScriptFromList,
 } from './queue.action';
-import { getDuplicates, getQueuedProducts } from './queue.reducer';
+import {
+  getDuplicates,
+  getQueuedProducts,
+  isCMRProduct,
+} from './queue.reducer';
 
 export interface MetadataDownload {
   params: Record<string, string | null>;
@@ -49,7 +53,7 @@ export class QueueEffects {
         withLatestFrom(this.store$.select(getQueuedProducts)),
         map(([_, products]) => products),
         switchMap((products) =>
-          this.bulkDownloadService.downloadCMRProductsScript$(products),
+          this.bulkDownloadService.downloadItemsScript$(products),
         ),
         map((req) => {
           FileSaver.saveAs(
@@ -69,7 +73,7 @@ export class QueueEffects {
         ),
         map((action) => action.payload),
         switchMap((products) =>
-          this.bulkDownloadService.downloadCMRProductsScript$(products),
+          this.bulkDownloadService.downloadItemsScript$(products),
         ),
         map((blob) =>
           FileSaver.saveAs(blob.body, `download-all-${this.currentDate()}.py`),
@@ -109,6 +113,7 @@ export class QueueEffects {
           this.store$.select(getQueuedProducts).pipe(
             map((products) =>
               products
+                .filter(isCMRProduct)
                 .map((product) => product.metadata?.parentID ?? product.id)
                 .join(','),
             ),

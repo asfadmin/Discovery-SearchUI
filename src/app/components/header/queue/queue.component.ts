@@ -151,17 +151,24 @@ export class QueueComponent implements OnInit, OnDestroy {
         (loggedIn) => loggedIn && new UAParser().getBrowser().name === 'Chrome',
       ),
     );
+
+  isCmrProduct = queueStore.isCMRProduct;
+
   public products$ = this.store$.select(queueStore.getQueuedProducts).pipe(
     tap((products) => (this.areAnyProducts = products.length > 0)),
     tap((products) => {
-      this.queueHasOnDemandProducts = !products.every(
-        (product) => !product.metadata.job,
+      const cmrProducts: CMRProduct[] = products.filter(
+        queueStore.isCMRProduct,
       );
+
+      this.queueHasOnDemandProducts = cmrProducts.some((product) => {
+        return !!product.metadata.job;
+      });
       this.showDemWarning = this.areAnyProducts
-        ? this.demWarning(products)
+        ? this.demWarning(cmrProducts)
         : false;
       this.showRestrictedDatasetWarning = this.areAnyProducts
-        ? this.restrictedDatasetWarning(products)
+        ? this.restrictedDatasetWarning(cmrProducts)
         : false;
     }),
   );
@@ -177,7 +184,9 @@ export class QueueComponent implements OnInit, OnDestroy {
   public numberOfS3Products$ = this.products$.pipe(
     map(
       (products) =>
-        products.filter((product) => !!product.metadata.s3URI).length,
+        products
+          .filter(queueStore.isCMRProduct)
+          .filter((product) => !!product.metadata.s3URI).length,
     ),
   );
 
@@ -197,7 +206,7 @@ export class QueueComponent implements OnInit, OnDestroy {
     );
   }
 
-  private keepGoing(product) {
+  private keepGoing(product: CMRProduct) {
     const removedButton = this.downloadButtons.find(
       (button) => button.product() === product,
     );
@@ -212,9 +221,11 @@ export class QueueComponent implements OnInit, OnDestroy {
     }
   }
 
-  public onRemoveProduct(product: CMRProduct): void {
-    this.keepGoing(product);
-    this.store$.dispatch(new queueStore.RemoveItem(product));
+  public onRemoveItem(item: queueStore.DownloadQueueItem): void {
+    if (queueStore.isCMRProduct(item)) {
+      this.keepGoing(item);
+    }
+    this.store$.dispatch(new queueStore.RemoveItem(item));
   }
 
   public onClearQueue(products: any[]): void {
@@ -223,7 +234,9 @@ export class QueueComponent implements OnInit, OnDestroy {
     this.store$.dispatch(new queueStore.ClearQueue());
   }
 
-  public onRestoreQueue(previousProducts): void {
+  public onRestoreQueue(
+    previousProducts: queueStore.DownloadQueueItem[],
+  ): void {
     this.store$.dispatch(new queueStore.AddItems(previousProducts));
     this.previousQueue = null;
   }
@@ -248,8 +261,9 @@ export class QueueComponent implements OnInit, OnDestroy {
     this.downloadMetadata(AsfApiOutputFormat.METALINK);
   }
 
-  public onCopyQueue(products: CMRProduct[]): void {
+  public onCopyQueueFileId(products: queueStore.DownloadQueueItem[]): void {
     const productListStr = products
+      .filter(queueStore.isCMRProduct)
       .map((product) => {
         if (product.metadata.productType === 'BURST_XML') {
           return product.id?.split('-XML')[0];
@@ -265,11 +279,16 @@ export class QueueComponent implements OnInit, OnDestroy {
     }
   }
 
-  public onCopyQueueURLs(products: CMRProduct[], useS3Urls = false): void {
+  public onCopyQueueURLs(
+    products: queueStore.DownloadQueueItem[],
+    useS3Urls = false,
+  ): void {
     const productListStr = products
-      .map((product) =>
-        useS3Urls ? (product.metadata?.s3URI ?? null) : product.downloadUrl,
-      )
+      .map((product) => {
+        return useS3Urls && queueStore.isCMRProduct(product)
+          ? (product.metadata?.s3URI ?? null)
+          : product.downloadUrl;
+      })
       .filter((url) => !!url)
       .join('\n');
     this.clipboardService.copyFromContent(productListStr);

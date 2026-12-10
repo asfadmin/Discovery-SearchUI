@@ -4,14 +4,26 @@ import { CMRProduct, QueuedHyp3Job, DownloadStatus } from '@models';
 
 import { QueueActionType, QueueActions } from './queue.action';
 
-export type ProductMap = Record<string, CMRProduct>;
+export const isCMRProduct = (item: DownloadQueueItem): item is CMRProduct =>
+  'metadata' in item;
 
-export type DownloadMap = Record<string, DownloadStatus>;
+export const isHarmonyQueueItem = (
+  item: DownloadQueueItem,
+): item is HarmonyQueueItem => !isCMRProduct(item);
+
+export interface HarmonyQueueItem {
+  id: string;
+  downloadUrl: string;
+  name: string;
+  bytes?: number;
+}
+export type DownloadQueueItem = CMRProduct | HarmonyQueueItem;
+
 export interface QueueState {
-  products: ProductMap;
+  products: Record<string, DownloadQueueItem>;
   ids: string[];
   customJobs: QueuedHyp3Job[];
-  downloads: DownloadMap;
+  downloads: Record<string, DownloadStatus>;
   duplicates: number;
 }
 
@@ -290,7 +302,7 @@ export const getQueueState = createFeatureSelector<QueueState>('queue');
 
 export const getQueuedProducts = createSelector(
   getQueueState,
-  (state: QueueState) =>
+  (state: QueueState): DownloadQueueItem[] =>
     state.ids.reduce((total, id) => [...total, state.products[id]], []),
 );
 
