@@ -3,7 +3,9 @@
 } @else if (loadingJobs()) {
   <div class="status-message">Loading Jobs...</div>
 } @else {
-  @for (job of jobs(); track job.jobID) {
-    <app-harmony-job [job]="job" />
-  }
+  <mat-nav-list>
+    @for (job of jobs(); track job.jobID) {
+      <app-harmony-job [job]="job" />
+    }
+  </mat-nav-list>
 }

@@ -11,7 +11,6 @@ import { HarmonyJobComponent } from './harmony-job/harmony-job.component';
   imports: [HarmonyJobComponent, MatListModule],
   templateUrl: 'harmony-jobs-list.component.html',
   styleUrl: 'harmony-jobs-list.component.scss',
-  host: { style: 'display: block' }, // or :host { display: block } in the styles
 })
 export class HarmonyJobsListComponent {
   harmony = inject(HarmonyService);

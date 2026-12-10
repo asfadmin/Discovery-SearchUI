@@ -1,4 +1,8 @@
-<mat-list-item [disabled]="isExpired()" (click)="!isExpired() && toggle()">
+<mat-list-item
+  [disabled]="isExpired()"
+  [disableRipple]="isExpired()"
+  (click)="!isExpired() && toggle()"
+>
   <span matListItemTitle>
     <b>
       {{ job().createdAt | date }}
