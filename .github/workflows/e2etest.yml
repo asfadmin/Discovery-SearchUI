@@ -26,7 +26,7 @@ jobs:
           path: dist/search-ui/browser
           key: app-dist-${{ github.sha }}
   test:
-    needs: [build]
+    needs: build
     runs-on: ubuntu-latest
     container:
       image: mcr.microsoft.com/playwright:v1.59.1-noble
@@ -34,8 +34,6 @@ jobs:
     environment:
       name: playwright
       deployment: false
-    permissions:
-      contents: read
     strategy:
       fail-fast: false
       matrix:
@@ -51,7 +49,7 @@ jobs:
           npm install --prefix "$RUNNER_TEMP/e2e" --no-save $specs
           ln -s "$RUNNER_TEMP/e2e/node_modules" node_modules
       - name: Restore built app
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v6
         with:
           path: dist/search-ui/browser
           key: app-dist-${{ github.sha }}
@@ -60,16 +58,16 @@ jobs:
         run: npx playwright test --shard=${{ matrix.shardIndex }}/${{ matrix.shardTotal }}
         env:
           E2E_DIST_DIR: dist/search-ui/browser
-      - uses: actions/upload-artifact@v7
+      - name: Upload blob report
         if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
         with:
           name: blob-report-${{ matrix.shardIndex }}
           path: blob-report
           retention-days: 30
   merge-reports:
     if: ${{ !cancelled() }}
-    needs: [test]
-
+    needs: test
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
@@ -88,5 +86,5 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: html-report--attempt-${{ github.run_attempt }}
-          path: all-blob-reports
+          path: playwright-report
           retention-days: 14

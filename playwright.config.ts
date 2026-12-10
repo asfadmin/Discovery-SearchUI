@@ -30,7 +30,6 @@ export default defineConfig({
     ? {
         command: `npx serve "${distDir}" --listen 4200 --no-request-logging`,
         url: 'http://localhost:4200',
-        reuseExistingServer: false,
       }
     : undefined,
   expect: {
