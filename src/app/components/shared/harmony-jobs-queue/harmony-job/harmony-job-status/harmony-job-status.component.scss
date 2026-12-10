@@ -33,6 +33,7 @@
     color: themed('light-primary-text');
     background-color: themed('primary');
   }
+
   font-weight: 600;
 }
 
@@ -43,12 +44,12 @@
 $icon-scale: 1.2;
 
 .icon {
-  font-size: #{$icon-scale}em;
+  display: block;
   width: 1em;
   height: 1em;
-  line-height: 1;
-  display: block;
   padding: 0 0 0 0.25em;
+  font-size: #{$icon-scale}em;
+  line-height: 1;
 }
 
 @keyframes spin {
