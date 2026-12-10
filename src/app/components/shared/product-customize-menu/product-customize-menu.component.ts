@@ -4,10 +4,13 @@ import { MatDialog } from '@angular/material/dialog';
 import { MatIcon } from '@angular/material/icon';
 import { MatMenuModule } from '@angular/material/menu';
 import { MatTooltipModule } from '@angular/material/tooltip';
+import { Store } from '@ngrx/store';
 import { TranslateModule } from '@ngx-translate/core';
 
 import { CMRProduct } from '@models';
 import { GdalProductInfo, GdalService } from '@services/gdal/gdal.service';
+import { AppState } from '@store';
+import * as userStore from '@store/user';
 
 import {
   GdalCustomizeDialogComponent,
@@ -32,6 +35,9 @@ import {
 })
 export class ProductCustomizeMenuComponent {
   gdalService = inject(GdalService);
+  token = inject<Store<AppState>>(Store).selectSignal(
+    userStore.getUserEDLToken,
+  );
 
   gdalProduct = input.required<GdalProductInfo>();
   cmrProduct = input.required<CMRProduct>();
