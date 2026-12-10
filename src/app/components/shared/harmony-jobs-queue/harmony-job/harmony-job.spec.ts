@@ -4,8 +4,8 @@ import { MatListItem } from '@angular/material/list';
 import { By } from '@angular/platform-browser';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
+import { HarmonyJobsQueueStore } from '@components/shared/harmony-jobs-queue/harmony-jobs-queue.store';
 import { HarmonyJob } from '@models';
-import { HarmonyStore } from '@store';
 import {
   buildExpiredHarmonyJob,
   buildHarmonyJob,
@@ -43,7 +43,10 @@ describe('HarmonyJobComponent', () => {
     TestBed.configureTestingModule({
       imports: [HarmonyJobComponent],
       providers: [
-        { provide: HarmonyStore, useValue: { selectedJobId, toggleSelected } },
+        {
+          provide: HarmonyJobsQueueStore,
+          useValue: { selectedJobId, toggleSelected },
+        },
       ],
     });
     fixture = TestBed.createComponent(HarmonyJobComponent);
