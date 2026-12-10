@@ -16,6 +16,7 @@ const HARMONY_URL = 'https://harmony.earthdata.nasa.gov';
 const HARMONY_JOBS_URL = `${HARMONY_URL}/jobs`;
 const HARMONY_SUBMIT_JOB_URL = (collectionId) =>
   `${HARMONY_URL}/${collectionId}/ogc-api-coverages/1.0.0/collections/parameter_vars/coverage/rangeset`;
+const HARMONY_JOB_URL = (jobId) => `${HARMONY_JOBS_URL}/${jobId}`;
 
 // Angular's default codec leaves characters like , + & = unescaped in values and get jobs escapes commas.
 // https://harmony.earthdata.nasa.gov/docs#getting-the-list-of-jobs-for-a-user
@@ -64,10 +65,16 @@ export class HarmonyService {
 
     return firstValueFrom(
       this.get<HarmonyJob>(
-        `${HARMONY_SUBMIT_JOB_URL(parameters.collectionID)}`,
+        HARMONY_SUBMIT_JOB_URL(parameters.collectionID),
         this.token(),
         params,
       ),
+    );
+  }
+
+  getJob(id: string): Promise<HarmonyJob> {
+    return firstValueFrom(
+      this.get<HarmonyJob>(HARMONY_JOB_URL(id), this.token()),
     );
   }
 
