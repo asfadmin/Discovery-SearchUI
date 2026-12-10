@@ -1,4 +1,4 @@
-import { HarmonyJob } from '@models';
+import { HarmonyJob, HarmonyLink } from '@models';
 
 export const buildHarmonyJob = (job?: Partial<HarmonyJob>): HarmonyJob => {
   const tomorrow = new Date(Date.now() + 24 * 60 * 60 * 1000);
@@ -33,3 +33,15 @@ export const buildExpiredHarmonyJob = (
     dataExpiration: yesterday.toISOString(),
   };
 };
+
+export const buildLinks = (
+  n: number,
+  link?: Partial<HarmonyLink>,
+): HarmonyLink[] =>
+  Array.from({ length: n }, (_, i) => ({
+    href: `https://example.com/data/file-${i + 1}.tif`,
+    rel: 'data',
+    title: `file-${i + 1}.tif`,
+    type: 'image/tiff',
+    ...(link ?? {}),
+  }));

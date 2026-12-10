@@ -9,12 +9,15 @@ import { HarmonyStore } from '@store';
 import {
   buildExpiredHarmonyJob,
   buildHarmonyJob,
+  buildLinks,
 } from '@testing/harmony-factory';
 
+import { HarmonyJobDetailComponent } from './harmony-job-detail/harmony-job-detail.component';
 import { HarmonyJobComponent } from './harmony-job.component';
 
 describe('HarmonyJobComponent', () => {
   let fixture: ComponentFixture<HarmonyJobComponent>;
+  let el: HTMLElement;
 
   const selectedJobId = signal<string | null>(null);
   const toggleSelected = vi.fn();
@@ -32,6 +35,8 @@ describe('HarmonyJobComponent', () => {
     fixture.debugElement.query(By.directive(MatListItem))
       .nativeElement as HTMLElement;
 
+  const jobDetail = () => el.querySelector('app-harmony-job-detail');
+
   beforeEach(() => {
     selectedJobId.set(null);
     toggleSelected.mockReset();
@@ -43,6 +48,7 @@ describe('HarmonyJobComponent', () => {
       ],
     });
     fixture = TestBed.createComponent(HarmonyJobComponent);
+    el = fixture.nativeElement;
   });
 
   it('should be created', () => {
@@ -74,6 +80,55 @@ describe('HarmonyJobComponent', () => {
 
       listItemEl().click();
       expect(toggleSelected).toHaveBeenCalledExactlyOnceWith(job.jobID);
+    });
+  });
+
+  describe('loaded job', () => {
+    it('shows number of data files if loaded', () => {
+      render(buildHarmonyJob({ state: 'loaded', links: buildLinks(5) }));
+
+      expect(el.querySelector('.num-links')?.textContent?.trim()).toBe(
+        '5 Data Files',
+      );
+    });
+
+    it('uses the singular for one data file', () => {
+      render(buildHarmonyJob({ state: 'loaded', links: buildLinks(1) }));
+
+      expect(el.querySelector('.num-links')?.textContent?.trim()).toBe(
+        '1 Data File',
+      );
+    });
+
+    it('does not show the count while the job is not loaded', () => {
+      render(buildHarmonyJob({ links: buildLinks(5) }));
+
+      expect(el.querySelector('.num-links')).toBeNull();
+    });
+  });
+
+  describe('selected job', () => {
+    it('show details if selected', () => {
+      const job = buildHarmonyJob({ jobID: 'my-job-id' });
+      selectedJobId.set(job.jobID);
+      render(job);
+
+      expect(jobDetail()).not.toBeNull();
+    });
+
+    it('hide if not selected', () => {
+      const job = buildHarmonyJob({ jobID: 'my-job-id' });
+      selectedJobId.set('my-other-job-id');
+      render(job);
+
+      expect(jobDetail()).toBeNull();
+    });
+
+    it('hide if no job selected', () => {
+      render(buildHarmonyJob({ jobID: 'my-job-id' }));
+      selectedJobId.set(null);
+
+      expect(jobDetail()).toBeNull();
     });
   });
 });
