@@ -1,4 +1,4 @@
-import { Page } from '@playwright/test';
+import { expect, Page } from '@playwright/test';
 
 const userServiceMock = async (
   page: Page,
@@ -168,6 +168,7 @@ export async function login(page: Page) {
 
 export async function sentinel1Page(page: Page) {
   await page.goto('/#/?dataset=SENTINEL-1');
+  await expect(page.getByRole('button', { name: 'Sentinel-' })).toBeVisible();
   return page;
 }
 
