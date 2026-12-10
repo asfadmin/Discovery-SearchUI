@@ -31,8 +31,6 @@ jobs:
     container:
       image: mcr.microsoft.com/playwright:v1.59.1-noble
       options: --user 1001
-      env:
-        E2E_TEST_TARGET: ${{ github.base_ref == 'test' && 'prod' || 'dev' }}
     environment:
       name: playwright
       deployment: false
@@ -60,6 +58,7 @@ jobs:
         run: npx playwright test --shard=${{ matrix.shardIndex }}/${{ matrix.shardTotal }}
         env:
           E2E_DIST_DIR: dist/search-ui/browser
+          E2E_TEST_TARGET: ${{ github.base_ref == 'test' && 'prod' || 'dev' }}
       - name: Upload blob report
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v7
