@@ -536,6 +536,7 @@
   "LOADING_FILES": "Cargando archivos...",
   "LOADING_METADATA": "Cargando metadatos…",
   "LOGIN": "Iniciar sesión",
+  "LOGIN_TO_USE_THIS_FEATURE": "Login to use this feature.",
   "LOGIN_TO_VIEW": "inicie sesión para ver",
   "LOGIN_TO_VIEW_NUMBER_OF_CREDITS_LEFT_THIS_MONTH": "inicie sesión para ver el número de créditos que restan este mes",
   "LON": "lon",

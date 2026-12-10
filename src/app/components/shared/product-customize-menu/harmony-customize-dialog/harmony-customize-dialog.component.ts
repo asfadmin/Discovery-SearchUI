@@ -5,12 +5,12 @@ import { MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { TranslatePipe } from '@ngx-translate/core';
 
 import { DocsModalComponent } from '@components/shared/docs-modal/docs-modal.component';
-import { HarmonyJobsQueueComponent } from '@components/shared/harmony-jobs-queue/harmony-jobs-queue.component';
+import { HarmonyJobComponent } from '@components/shared/harmony-jobs-queue/harmony-job/harmony-job.component';
 import { StepComponent } from '@components/shared/step-by-step/step/step.component';
 import { StepByStepHeaderComponent } from '@components/shared/step-by-step/step-by-step-header/step-by-step-header.component';
 import { StepByStepComponent } from '@components/shared/step-by-step/step-by-step.component';
 import { GDALCategory, HarmonyJob } from '@models';
-import { HarmonyService } from '@services';
+import { HarmonyService, WktService } from '@services';
 import { GdalProductInfo, GdalService } from '@services/gdal/gdal.service';
 
 import { GDALDatasetSelectorComponent } from '../gdal-customize-dialog/gdal-dataset-selector/gdal-dataset-selector.component';
@@ -41,7 +41,7 @@ export interface HarmonyCustomizeDialogData {
     GDALDatasetSelectorComponent,
     SpatialOptionsComponent,
     MatButtonModule,
-    HarmonyJobsQueueComponent,
+    HarmonyJobComponent,
   ],
   templateUrl: './harmony-customize-dialog.component.html',
   styleUrl: './harmony-customize-dialog.component.scss',
@@ -51,6 +51,8 @@ export class HarmonyCustomizeDialogComponent {
   readonly gdalService = inject(GdalService);
 
   harmonyService = inject(HarmonyService);
+  wktService = inject(WktService);
+
   submittedJob = signal<HarmonyJob>(null);
 
   harmonyConfigModel = signal<HarmonyConfigModel>({
@@ -92,6 +94,12 @@ export class HarmonyCustomizeDialogComponent {
       outputCrs: harmonyConfig.geospatial.selectedProjection,
       collectionID: 'NISAR_L2_GCOV_V1',
       forceAsync: true,
+      boundingBox: harmonyConfig.geospatial.cropToAOI
+        ? this.wktService
+            .wktToFeature(harmonyConfig.geospatial.cutlineWKT, 'EPSG:4326')
+            .getGeometry()
+            .getExtent()
+        : null,
     });
 
     this.submittedJob.set(response);
