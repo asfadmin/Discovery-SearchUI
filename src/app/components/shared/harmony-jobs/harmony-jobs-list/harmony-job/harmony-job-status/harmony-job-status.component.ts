@@ -14,15 +14,12 @@ export class HarmonyJobStatusComponent {
   job = input.required<HarmonyJob>();
 
   status = computed(() => this.job().status);
-  statusClass = computed(() => {
-    if (this.isExpired()) {
-      return '';
-    } else {
-      return `status-${this.status()}`;
-    }
-  });
   isLoading = computed(() => this.job().state === 'loading');
   isExpired = computed(() => isHarmonyJobExpired(this.job()));
+
+  chipClass = computed(() =>
+    this.isExpired() ? 'chip-expired' : `chip-${this.status()}`,
+  );
 
   status_icon: Record<HarmonyJobStatus, string> = {
     ready: 'input',
