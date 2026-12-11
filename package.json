@@ -104,7 +104,7 @@
     "zone.js": "~0.15.1"
   },
   "devDependencies": {
-    "@angular/build": "^21.2.19",
+    "@angular/build": "^22.3.1",
     "@angular/language-service": "^21.2.9",
     "@eslint/json": "^2.1.0",
     "@ngrx/schematics": "^21.0.1",
