@@ -87,7 +87,7 @@ function equatorialView(
     center: [-10852977.98, 4818505.78],
     projection: projection.epsg,
     zoom: 3,
-    minZoom: 3,
+    minZoom: 2,
     maxZoom: 19,
     extent: proj.transformExtent(
       [-Number.MAX_VALUE, -90, Number.MAX_VALUE, 90],

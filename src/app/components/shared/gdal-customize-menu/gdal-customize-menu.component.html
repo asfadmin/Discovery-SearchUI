@@ -1,7 +1,8 @@
 <button
   [matTooltip]="'CUSTOMIZE_PRODUCT' | translate"
-  [aria-label]="'CUSTOMIZE_PRODUCT' | translate"
+  [attr.aria-label]="'CUSTOMIZE_PRODUCT' | translate"
   mat-icon-button
+  (click)="openDialog()"
 >
-  <mat-icon (click)="openDialog()" fontIcon="transform"></mat-icon>
+  <mat-icon fontIcon="transform"></mat-icon>
 </button>

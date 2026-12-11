@@ -1,0 +1,99 @@
+<div class="polarization-container">
+  <div>
+    <app-dataset-info [dataset]="dataset()"></app-dataset-info>
+    <div class="polarization-grid-container">
+      <div class="polarization-grid-label y">
+        {{
+          (!isCovarianceGrid() ? 'TRANSMIT_POLARIZATION' : 'SLC_X') | translate
+        }}
+      </div>
+
+      <div class="polarization-grid">
+        @for (row of grid(); track $index) {
+          <div class="polarization-row">
+            <p class="polarization-legend y">
+              {{ gridLegend()[$index] }}
+            </p>
+
+            @for (polarization of row; track $index) {
+              @if (polarization === '') {
+                <span class="polarization-element"> </span>
+              } @else {
+                <span
+                  class="polarization-element"
+                  (mouseenter)="
+                    isCovarianceGrid() &&
+                      registerHoverPolarization(polarization)
+                  "
+                  (mouseleave)="
+                    isCovarianceGrid() &&
+                      deregisterHoverPolarization(polarization)
+                  "
+                >
+                  <app-dataset-toggle
+                    [formField]="datasetField()"
+                    [dataset]="polarizations()?.[polarization]"
+                  >
+                    <span
+                      class="polarization-button-text"
+                      [class.highlight]="
+                        hoverPolarizations().includes(polarization)
+                      "
+                    >
+                      @for (
+                        letter of polarization;
+                        track `${letter}${$index}`
+                      ) {
+                        <span
+                          [class.v]="letter === 'V'"
+                          [class.h]="letter === 'H'"
+                          >{{ letter }}</span
+                        >
+                      }
+                    </span>
+                  </app-dataset-toggle>
+                </span>
+              }
+            }
+          </div>
+        }
+        <div class="polarization-row">
+          <p class="polarization-legend y"></p>
+          @for (polarization of gridLegend(); track polarization) {
+            <p class="polarization-legend x">
+              {{ polarization }}
+            </p>
+          }
+        </div>
+        <div class="polarization-grid-label x">
+          {{
+            (!isCovarianceGrid() ? 'RECEIVE_POLARIZATION' : 'SLC_Y') | translate
+          }}
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="flex-grow"></div>
+
+  @if (!this.isCovarianceGrid()) {
+    @for (polarization of activePolarizations(); track polarization.path) {
+      <app-polarization-graphic
+        [polarization]="polarization.polarization"
+        class="polarization-graphic"
+        (mouseenter)="registerHoverPolarization(polarization.polarization)"
+        (mouseleave)="deregisterHoverPolarization(polarization.polarization)"
+      >
+      </app-polarization-graphic>
+    }
+  }
+
+  @if (isCovarianceGrid()) {
+    @for (polarization of hoverPolarizations(); track polarization) {
+      <app-covariance-graphic
+        [covariance]="polarization"
+        class="polarization-graphic"
+      >
+      </app-covariance-graphic>
+    }
+  }
+</div>
