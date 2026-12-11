@@ -107,6 +107,10 @@ test('Test GDAL Dialog', { tag: '@visual' }, async ({ page }) => {
     .click();
 
   await page
+    .getByRole('menuitem', { name: 'Customize Product with GDAL' })
+    .click();
+
+  await page
     .getByRole('treeitem', { name: 'Toggle FREQUENCY_A Frequency A' })
     .click();
   await page.getByRole('button', { name: 'H H H H' }).click();
