@@ -221,7 +221,7 @@
                 }"
               >
                 <b>{{ product.name }}</b>
-                •
+                • Harmony
                 <span>
                   @if (product.bytes === 0) {
                     <span>{{ 'VIRTUAL' | translate }}</span>
@@ -244,12 +244,10 @@
                 class="download-button"
                 [attr.id]="'dlq_' + product.id"
                 [href]="product.downloadUrl"
-                (productDownloaded)="downloadContinue($event)"
-                (downloadCancelled)="downloadContinue($event)"
-                [useNewDownload]="true"
                 matListItemMeta
               >
               </app-download-file-button>
+
               <button
                 class="close-button"
                 (click)="onRemoveItem(product)"
