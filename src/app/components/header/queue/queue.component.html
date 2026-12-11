@@ -220,11 +220,19 @@
                   'dl-list-item-mobile': breakpoint === breakpoints.MOBILE,
                 }"
               >
-                <b>{{ product.name }}</b>
+                @let fileName = product.name;
+                <b>
+                  @if (breakpoint !== breakpoints.MOBILE) {
+                    <span>{{ fileName | truncate: 50 }}</span>
+                  }
+                  @if (breakpoint === breakpoints.MOBILE) {
+                    <span>{{ fileName | truncate: 10 }}</span>
+                  }
+                </b>
                 • Harmony
                 <span>
                   @if (product.bytes === 0) {
-                    <span>{{ 'VIRTUAL' | translate }}</span>
+                    <span></span>
                   }
                   @if (product.bytes !== 0) {
                     <span>{{ product.bytes | readableSizeFromBytes }}</span>
