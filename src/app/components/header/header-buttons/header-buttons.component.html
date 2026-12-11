@@ -54,11 +54,9 @@
             <mat-icon
               class="large-icon"
               aria-hidden="false"
-              [matBadge]="queuedProducts.length"
+              [matBadge]="numQueuedProducts"
               [matBadgeColor]="
-                this.queuedProducts.length > 0
-                  ? this.accentPalette
-                  : this.primaryPalette
+                numQueuedProducts > 0 ? this.accentPalette : this.primaryPalette
               "
               matBadgePosition="above after"
               matBadgeOverlap="true"
@@ -295,9 +293,7 @@
         svgIcon="hyp3"
         [matBadge]="queuedCustomProducts.length"
         [matBadgeColor]="
-          this.queuedProducts.length > 0
-            ? this.accentPalette
-            : this.primaryPalette
+          numQueuedProducts > 0 ? this.accentPalette : this.primaryPalette
         "
         matBadgePosition="above after"
         matBadgeOverlap="true"
@@ -322,11 +318,9 @@
       <mat-icon
         (click)="onOpenDownloadQueue()"
         class="mobile-icon-spacing"
-        [matBadge]="queuedProducts.length"
+        [matBadge]="numQueuedProducts"
         [matBadgeColor]="
-          this.queuedProducts.length > 0
-            ? this.accentPalette
-            : this.primaryPalette
+          numQueuedProducts > 0 ? this.accentPalette : this.primaryPalette
         "
         matBadgePosition="above after"
         matBadgeOverlap="true"

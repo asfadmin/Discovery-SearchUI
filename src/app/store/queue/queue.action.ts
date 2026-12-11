@@ -7,6 +7,8 @@ import {
   DownloadStatus,
 } from '@models';
 
+import { DownloadQueueItem } from './queue.reducer';
+
 export enum QueueActionType {
   ADD_ITEMS = '[Queue] Add Items',
   REMOVE_ITEM = '[Queue] Remove Item',
@@ -38,25 +40,25 @@ export enum QueueActionType {
 export class AddItems implements Action {
   public readonly type = QueueActionType.ADD_ITEMS;
 
-  constructor(public payload: CMRProduct[]) {}
+  constructor(public payload: DownloadQueueItem[]) {}
 }
 
 export class RemoveItem implements Action {
   public readonly type = QueueActionType.REMOVE_ITEM;
 
-  constructor(public payload: CMRProduct) {}
+  constructor(public payload: DownloadQueueItem) {}
 }
 
 export class RemoveItems implements Action {
   public readonly type = QueueActionType.REMOVE_ITEMS;
 
-  constructor(public payload: CMRProduct[]) {}
+  constructor(public payload: DownloadQueueItem[]) {}
 }
 
 export class ToggleProduct implements Action {
   public readonly type = QueueActionType.TOGGLE_PRODUCT;
 
-  constructor(public payload: CMRProduct) {}
+  constructor(public payload: DownloadQueueItem) {}
 }
 export class DownloadProduct implements Action {
   public readonly type = QueueActionType.DOWNLOAD_PRODUCT;

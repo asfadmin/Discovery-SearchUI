@@ -24,7 +24,6 @@ import { SubSink } from 'subsink';
 
 import { SearchButtonComponent } from '@components/shared/search-button/search-button.component';
 import {
-  CMRProduct,
   Breakpoints,
   UserAuth,
   SidebarType,
@@ -101,7 +100,7 @@ export class HeaderButtonsComponent implements OnInit, OnDestroy {
   public accentPalette: ThemePalette = 'accent' as const;
   public primaryPalette: ThemePalette = 'primary' as const;
 
-  public queuedProducts: CMRProduct[];
+  public numQueuedProducts: number;
   public queuedCustomProducts: QueuedHyp3Job[];
 
   public qOnDemandState = false;
@@ -142,7 +141,7 @@ export class HeaderButtonsComponent implements OnInit, OnDestroy {
   ngOnInit() {
     this.subs.add(
       this.store$.select(queueStore.getQueuedProducts).subscribe((products) => {
-        this.queuedProducts = products;
+        this.numQueuedProducts = products.length;
         if (this.lastQProdCount !== products.length) {
           this.lastQProdCount = products.length;
           this.qProdState = !this.qProdState;

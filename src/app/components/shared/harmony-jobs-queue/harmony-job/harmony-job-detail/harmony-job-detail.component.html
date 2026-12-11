@@ -23,6 +23,13 @@
                 [attr.id]="'dlq_' + link.title"
                 [href]="link.href"
               />
+
+              <app-cart-toggle
+                matListItemMeta
+                (toggle)="toggleQueued(link)"
+                [isQueued]="queuedIds().has(link.href)"
+              >
+              </app-cart-toggle>
             </div>
           </li>
         } @empty {

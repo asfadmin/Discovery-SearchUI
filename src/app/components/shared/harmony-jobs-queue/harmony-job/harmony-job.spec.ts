@@ -2,6 +2,8 @@ import { signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { MatListItem } from '@angular/material/list';
 import { By } from '@angular/platform-browser';
+import { Store } from '@ngrx/store';
+import { of } from 'rxjs';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { HarmonyJobsQueueStore } from '@components/shared/harmony-jobs-queue/harmony-jobs-queue.store';
@@ -46,6 +48,10 @@ describe('HarmonyJobComponent', () => {
         {
           provide: HarmonyJobsQueueStore,
           useValue: { selectedJobId, toggleSelected },
+        },
+        {
+          provide: Store,
+          useValue: { select: vi.fn().mockReturnValue(of([])) },
         },
       ],
     });

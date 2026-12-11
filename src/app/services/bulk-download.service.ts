@@ -2,8 +2,8 @@ import { HttpClient, HttpResponse } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { Observable } from 'rxjs';
 
-import { CMRProduct } from '@models';
 import { EnvironmentService } from '@services/environment.service';
+import { DownloadQueueItem } from '@store/queue';
 
 @Injectable({
   providedIn: 'root',
@@ -16,8 +16,8 @@ export class BulkDownloadService {
     return this.env.currentEnv.bulk_download;
   }
 
-  public downloadCMRProductsScript$(
-    products: CMRProduct[],
+  public downloadItemsScript$(
+    products: DownloadQueueItem[],
   ): Observable<HttpResponse<Blob>> {
     const productsStr = products
       .map((product) => product.downloadUrl)
