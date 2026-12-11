@@ -71,6 +71,10 @@ test('Map: switch base layer between Satellite and Street', async ({
   await expect(layerIcon).toHaveText('directions_car');
 
   await layerButton.click();
+  await page.getByRole('menuitem', { name: 'Shaded Relief Layer' }).click();
+  await expect(layerIcon).toHaveText('texture');
+
+  await layerButton.click();
   await page.getByRole('menuitem', { name: 'Satellite Layer' }).click();
   await expect(layerIcon).toHaveText('terrain');
 });

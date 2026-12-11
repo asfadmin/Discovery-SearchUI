@@ -449,13 +449,16 @@ export class MapService {
     layerType: models.MapLayerTypes,
     overlay,
   ): void {
+    const equatorialView = {
+      [models.MapLayerTypes.SATELLITE]: views.equatorial,
+      [models.MapLayerTypes.STREET]: views.equatorialStreet,
+      [models.MapLayerTypes.SHADED_RELIEF]: views.equatorialShadedRelief,
+    }[layerType];
+
     const view = {
       [models.MapViewType.ANTARCTIC]: views.antarctic(),
       [models.MapViewType.ARCTIC]: views.arctic(),
-      [models.MapViewType.EQUATORIAL]:
-        layerType === models.MapLayerTypes.SATELLITE
-          ? views.equatorial()
-          : views.equatorialStreet(),
+      [models.MapViewType.EQUATORIAL]: equatorialView(),
     }[viewType];
 
     this.setMap(view, overlay);

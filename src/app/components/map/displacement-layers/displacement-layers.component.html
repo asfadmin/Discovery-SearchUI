@@ -48,6 +48,15 @@
       </div>
     }
 
+    @if (mapView() === MapViewTypes.EQUATORIAL) {
+      <mat-checkbox
+        [checked]="mapLayerType() === MapLayerTypes.SHADED_RELIEF"
+        (change)="onToggleShadedReliefLayer($event.checked)"
+      >
+        <div class="selector-text">{{ 'SHADED_RELIEF' | translate }}</div>
+      </mat-checkbox>
+    }
+
     <div class="footer">
       <div class="footer--text container space-between">
         <div>

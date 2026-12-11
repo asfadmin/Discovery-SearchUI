@@ -1,4 +1,5 @@
-@use "asf-theme-variables" as *;
+@use '@angular/material' as mat;
+@use 'asf-theme-variables' as *;
 
 .layer-select-button {
   @include themify($themes) {
@@ -24,6 +25,25 @@
   }
 }
 
+.layer-label {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.layer-info {
+  @include mat.menu-overrides(
+    (
+      item-icon-size: 14px,
+      item-spacing: 0,
+    )
+  );
+
+  display: inline-flex;
+  font-size: 14px;
+  line-height: 0;
+}
+
 .layer-select-icon {
   display: inline-block;
   margin-top: 1px;
@@ -43,7 +63,6 @@
   bottom: -13px;
   transform: rotate(-45deg);
 }
-
 
 .checkbox {
   margin-right: 22px;

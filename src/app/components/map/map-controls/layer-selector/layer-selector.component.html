@@ -7,6 +7,8 @@
   <div class="layer-btn layer-select-icon arctic">
     @if (layerType() === layerTypes.SATELLITE) {
       <mat-icon class="control-icon">terrain</mat-icon>
+    } @else if (layerType() === layerTypes.SHADED_RELIEF) {
+      <mat-icon class="control-icon">texture</mat-icon>
     } @else {
       <mat-icon class="control-icon">directions_car</mat-icon>
     }
@@ -15,10 +17,11 @@
   <span class="fa fa-caret-down bottom-right"></span>
 </button>
 
-<mat-menu #layerMenu="matMenu">
+<mat-menu #layerMenu="matMenu" class="layer-selector">
   <button
     mat-menu-item
     class="control-mat-button-toggle"
+    [class.selected-layer]="layerType() === layerTypes.SATELLITE"
     (click)="onNewLayerType(layerTypes.SATELLITE)"
     [value]="layerTypes.SATELLITE | translate"
   >
@@ -29,11 +32,32 @@
   <button
     mat-menu-item
     class="control-mat-button-toggle"
+    [class.selected-layer]="layerType() === layerTypes.STREET"
     (click)="onNewLayerType(layerTypes.STREET)"
     [value]="layerTypes.STREET"
   >
     <mat-icon class="control-icon" iconPositionEnd>directions_car</mat-icon>
     {{ 'STREET_LAYER' | translate }}
+  </button>
+
+  <button
+    mat-menu-item
+    class="control-mat-button-toggle"
+    [class.selected-layer]="layerType() === layerTypes.SHADED_RELIEF"
+    (click)="onNewLayerType(layerTypes.SHADED_RELIEF)"
+    [value]="layerTypes.SHADED_RELIEF"
+  >
+    <mat-icon class="control-icon" iconPositionEnd>texture</mat-icon>
+    <span class="layer-label">
+      {{ 'SHADED_RELIEF_LAYER' | translate }}
+      <app-docs-modal
+        class="layer-info"
+        url="https://www.earthdata.nasa.gov/news/blog/global-digital-elevation-models-now-available-aster-gdem-srtm"
+        tooltip="SHADED_RELIEF_INFO"
+        (click)="$event.stopPropagation()"
+      >
+      </app-docs-modal>
+    </span>
   </button>
 
   <mat-divider></mat-divider>

@@ -207,9 +207,11 @@ export class UrlStateService {
       this.themeService.setTheme('theme-light');
     }
     const action =
-      profile.mapLayer === models.MapLayerTypes.STREET
-        ? new mapStore.SetStreetView()
-        : new mapStore.SetSatelliteView();
+      {
+        [models.MapLayerTypes.STREET]: new mapStore.SetStreetView(),
+        [models.MapLayerTypes.SHADED_RELIEF]:
+          new mapStore.SetShadedReliefView(),
+      }[profile.mapLayer] ?? new mapStore.SetSatelliteView();
 
     this.store$.dispatch(action);
   }

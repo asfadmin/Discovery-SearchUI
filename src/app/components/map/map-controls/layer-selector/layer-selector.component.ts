@@ -11,6 +11,7 @@ import { Store } from '@ngrx/store';
 import { TranslateModule } from '@ngx-translate/core';
 import { SubSink } from 'subsink';
 
+import { DocsModalComponent } from '@components/shared/docs-modal/docs-modal.component';
 import * as models from '@models';
 import { MapService, ScreenSizeService } from '@services';
 import { AppState } from '@store';
@@ -35,6 +36,7 @@ import * as searchStore from '@store/search';
     MatRadioButton,
     AsyncPipe,
     TranslateModule,
+    DocsModalComponent,
   ],
 })
 export class LayerSelectorComponent implements OnInit, OnDestroy {
@@ -81,10 +83,11 @@ export class LayerSelectorComponent implements OnInit, OnDestroy {
   }
 
   public onNewLayerType(newLayerType: models.MapLayerTypes): void {
-    const action =
-      newLayerType === models.MapLayerTypes.STREET
-        ? new mapStore.SetStreetView()
-        : new mapStore.SetSatelliteView();
+    const action = {
+      [models.MapLayerTypes.SATELLITE]: new mapStore.SetSatelliteView(),
+      [models.MapLayerTypes.STREET]: new mapStore.SetStreetView(),
+      [models.MapLayerTypes.SHADED_RELIEF]: new mapStore.SetShadedReliefView(),
+    }[newLayerType];
 
     window.dataLayer = window.dataLayer || [];
     window.dataLayer.push({
