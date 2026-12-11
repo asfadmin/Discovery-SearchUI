@@ -31,7 +31,11 @@
 }
 
 .layer-info {
+  --mat-menu-item-icon-size: 14px;
+  --mat-menu-item-spacing: 0;
+
   display: inline-flex;
+  font-size: 14px;
   line-height: 0;
 }
 
