@@ -45,12 +45,14 @@ $icon-scale: 1.2;
 
 .icon {
   display: block;
+  flex-shrink: 0;
   width: 1em;
   height: 1em;
-  padding: 0 0 0 0.25em;
+  margin-left: 0.25em;
   font-size: #{$icon-scale}em;
   line-height: 1;
 }
+
 
 @keyframes spin {
   to { transform: rotate(360deg); }
