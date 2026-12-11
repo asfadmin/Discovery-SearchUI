@@ -1,3 +1,4 @@
+@use '@angular/material' as mat;
 @use "asf-theme-variables" as *;
 
 .layer-select-button {
@@ -31,8 +32,12 @@
 }
 
 .layer-info {
-  --mat-menu-item-icon-size: 14px;
-  --mat-menu-item-spacing: 0;
+  @include mat.menu-overrides(
+    (
+      item-icon-size: 14px,
+      item-spacing: 0,
+    )
+  );
 
   display: inline-flex;
   font-size: 14px;
