@@ -1,5 +1,5 @@
 @use '@angular/material' as mat;
-@use "asf-theme-variables" as *;
+@use 'asf-theme-variables' as *;
 
 .layer-select-button {
   @include themify($themes) {
@@ -63,7 +63,6 @@
   bottom: -13px;
   transform: rotate(-45deg);
 }
-
 
 .checkbox {
   margin-right: 22px;
