@@ -56,6 +56,7 @@ export interface HarmonyJobParameters {
   format: string;
   forceAsync: boolean;
   boundingBox: Extent;
+  labels: string[];
 }
 
 export const getDataLinks = (job: HarmonyJob | null) => {

@@ -77,6 +77,12 @@ export class HarmonyService {
         );
     }
 
+    if (Array.isArray(parameters.labels) && parameters.labels.length > 0) {
+      for (const label of parameters.labels) {
+        params = params.append('label', label);
+      }
+    }
+
     return firstValueFrom(
       this.get<HarmonyJob>(
         `${HARMONY_SUBMIT_JOB_URL(parameters.collectionID)}`,
