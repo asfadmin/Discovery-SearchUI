@@ -43,6 +43,10 @@ export class DisplacementLayersComponent implements OnInit, OnDestroy {
   public displacementOverview: models.DisplacementLayerTypes | null = null;
   public cumulativeDisplacementSelectionEnabled = false;
   public DispLayerTypes = models.DisplacementLayerTypes;
+  public MapLayerTypes = models.MapLayerTypes;
+  public mapLayerType = this.store$.selectSignal(mapStore.getMapLayerType);
+  public MapViewTypes = models.MapViewType;
+  public mapView = this.store$.selectSignal(mapStore.getMapView);
   private subs = new SubSink();
   public velocityOverlayOpacity: number;
 
@@ -117,6 +121,14 @@ export class DisplacementLayersComponent implements OnInit, OnDestroy {
       this.clearDisplacementLayer();
       this.displacementOverview = null;
     }
+  }
+
+  public onToggleShadedReliefLayer(checked: boolean): void {
+    const action = checked
+      ? new mapStore.SetShadedReliefView()
+      : new mapStore.SetSatelliteView();
+
+    this.store$.dispatch(action);
   }
 
   public onSetVelocityOpacity(event: any) {
