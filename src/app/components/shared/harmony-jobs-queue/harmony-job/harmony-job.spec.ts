@@ -6,6 +6,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { HarmonyJobsQueueStore } from '@components/shared/harmony-jobs-queue/harmony-jobs-queue.store';
 import { HarmonyJob } from '@models';
+import { HarmonyService } from '@services';
 import {
   buildExpiredHarmonyJob,
   buildHarmonyJob,
@@ -20,6 +21,7 @@ describe('HarmonyJobComponent', () => {
 
   const selectedJobId = signal<string | null>(null);
   const toggleSelected = vi.fn();
+  const getJob = vi.fn();
 
   const render = (job: HarmonyJob) => {
     fixture.componentRef.setInput('job', job);
@@ -39,6 +41,7 @@ describe('HarmonyJobComponent', () => {
   beforeEach(() => {
     selectedJobId.set(null);
     toggleSelected.mockReset();
+    getJob.mockReset();
 
     TestBed.configureTestingModule({
       imports: [HarmonyJobComponent],
@@ -46,6 +49,10 @@ describe('HarmonyJobComponent', () => {
         {
           provide: HarmonyJobsQueueStore,
           useValue: { selectedJobId, toggleSelected },
+        },
+        {
+          provide: HarmonyService,
+          useValue: { getJob },
         },
       ],
     });
