@@ -1,0 +1,14 @@
+@use 'asf-theme-variables' as *;
+
+.dataset-category-node {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  border-radius: 15px;
+}
+
+.hover:hover {
+  @include themify($themes) {
+    background-color: themed('dark-focused');
+  }
+}

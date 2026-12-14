@@ -159,7 +159,6 @@ export class MapComponent implements OnInit, OnDestroy {
   ]);
 
   private chartStates: models.timeseriesChartItemState[] = [];
-  //@ts-expect-error Variable used later
   private selectedSeries: any = null;
   private injector = inject(Injector);
 

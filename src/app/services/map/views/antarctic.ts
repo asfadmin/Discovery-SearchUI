@@ -41,8 +41,8 @@ export function antarctic(): MapView {
   const view = new View({
     center: proj.transform([0, -90], 'EPSG:4326', projection.epsg),
     projection: proj.get(projection.epsg),
+    showFullExtent: true,
     zoom: 1.0,
-    minZoom: 1.0,
     maxZoom: 6,
     extent,
   });

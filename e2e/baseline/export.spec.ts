@@ -34,9 +34,10 @@ test('Results Menu Export CSV', { tag: '@visual' }, async ({ page }) => {
   const csvMenuItem = page.getByRole('menuitem', {
     name: 'csv',
   });
+  const downloadPromise = page.waitForEvent('download');
   await csvMenuItem.click();
 
-  const download = await page.waitForEvent('download');
+  const download = await downloadPromise;
   const path = await download.path();
 
   const records = parse(fs.readFileSync(path), {

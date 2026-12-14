@@ -20,12 +20,13 @@ import { waitForASFAPIResponse, sentinel1Page } from 'e2e/helpers';
 
     await page.getByRole('button', { name: 'Sentinel-' }).click();
     await page.getByRole('menuitem', { name: menuSelector }).click();
+    const searchResponse = waitForASFAPIResponse(page);
     await page
       .locator('app-dataset-header')
       .locator('app-search-button')
       .getByRole('button', { name: 'SEARCH' })
       .click();
-    await waitForASFAPIResponse(page);
+    await searchResponse;
     await expect(page.locator('mat-card-header')).toContainText(expected);
   });
 });

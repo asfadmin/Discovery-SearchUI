@@ -1,0 +1,98 @@
+@use '@angular/material' as mat;
+@use 'asf-theme-variables' as *;
+
+:host {
+  width: 100%;
+}
+
+.polarization-grid-container {
+  display: flex;
+}
+
+.polarization-grid {
+  display: flex;
+  flex-direction: column;
+  width: fit-content;
+  border-radius: 5px;
+}
+
+.polarization-legend {
+  @include themify($themes) {
+    color: themed('dark-secondary-text');
+  }
+
+  margin: 0;
+}
+
+.polarization-legend.y {
+  padding: 0 0.75em 0 0.5em;
+}
+
+.polarization-legend.x {
+  flex: 1;
+  width: 100px;
+  padding: 0.5em 0 0.4em;
+  text-align: center;
+}
+
+.polarization-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+
+.polarization-element {
+  display: flex;
+  flex: 1;
+  justify-content: start;
+  width: 100px;
+}
+
+.polarization-button-text {
+  display: flex;
+  gap: 0;
+  font-weight: normal;
+}
+
+.polarization-grid-label {
+  text-align: center;
+
+  @include themify($themes) {
+    color: themed('dark-secondary-text');
+  }
+}
+
+.polarization-grid-label.y {
+  white-space: pre-line;
+  writing-mode: vertical-rl;
+  text-orientation: sideways;
+  transform: rotate(180deg);
+}
+
+.polarization-grid-label.x {
+  width: 100%;
+  padding: 0;
+}
+
+.polarization-container {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: start;
+}
+
+.polarization-graphic {
+  height: 8em;
+}
+
+.highlight .h {
+  color: #236192;
+}
+
+.highlight .v {
+  color: #e27300;
+}
+
+.flex-grow {
+  flex-grow: 1;
+}

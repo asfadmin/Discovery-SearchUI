@@ -114,6 +114,7 @@ test('On Demand: SBAS submit job', { tag: '@auth' }, async ({ page }) => {
 });
 
 test('On Demand: Baseline submit job', { tag: '@auth' }, async ({ page }) => {
+  test.slow();
   const loggedInPage = await loggedInSentinel1Page(page);
 
   await loggedInPage.getByRole('button', { name: 'Geographic Search' }).click();

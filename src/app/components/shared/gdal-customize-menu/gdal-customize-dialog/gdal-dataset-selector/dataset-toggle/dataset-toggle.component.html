@@ -1,0 +1,20 @@
+<div class="dataset-toggle-container" [class.hover]="!isDisabled()">
+  <button
+    matButton
+    [attr.ariaLabel]="
+      this.dataset() ? `${('SELECT' | translate)} ${dataset().name}` : null
+    "
+    [disabled]="isDisabled()"
+    (click)="toggle()"
+    class="dataset-button"
+  >
+    <span class="dataset-toggle" [class.disabled]="isDisabled()">
+      <mat-pseudo-checkbox
+        class="gdal-dataset-check"
+        [state]="isChecked() ? 'checked' : 'unchecked'"
+        [disabled]="isDisabled()"
+      />
+      <ng-content></ng-content>
+    </span>
+  </button>
+</div>

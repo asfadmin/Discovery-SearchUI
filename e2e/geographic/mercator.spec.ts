@@ -24,7 +24,7 @@ test('Bounding Boxes Return Results in Mercator Projection', async ({
   await dateFilters.getByRole('textbox', { name: 'Start Date' }).fill('1/1/22');
   await dateFilters
     .getByRole('textbox', { name: 'End Date' })
-    .fill('8/25/2022');
+    .fill('8/26/2022');
   await page
     .locator('app-filters-dropdown')
     .getByRole('button', { name: 'Filters panel search button' })

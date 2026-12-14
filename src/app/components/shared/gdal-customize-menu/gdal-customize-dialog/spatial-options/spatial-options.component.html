@@ -1,0 +1,54 @@
+<div class="options-list">
+  <span class="option reproject">
+    <mat-form-field>
+      <mat-label> {{ 'REPROJECT' | translate }}</mat-label>
+      <input
+        matInput
+        [matTooltip]="'REPROJECT_TOOLTIP' | translate"
+        [formField]="geospatial().selectedProjection"
+      />
+      @for (
+        error of geospatial().selectedProjection().errors();
+        track error.message
+      ) {
+        <mat-error class="error-overflow">
+          {{ error.message | translate }}
+        </mat-error>
+      }
+    </mat-form-field>
+  </span>
+  <span class="option checkbox">
+    <mat-checkbox
+      [formField]="geospatial().cropToAOI"
+      [matTooltip]="
+        !gdalService.isCropToAOIAvailable()
+          ? ('CROP_TO_AOI_DISABLED' | translate)
+          : ('CROP_TO_AOI_TOOLTIP' | translate)
+      "
+      >{{
+        (gdalService.isCropToAOIAvailable()
+          ? 'CROP_TO_AOI'
+          : 'CROP_TO_WKT_POLYGON_STRING'
+        ) | translate
+      }}</mat-checkbox
+    >
+  </span>
+  @if (gdalService.isCropToAOIAvailable() || geospatial().cropToAOI().value()) {
+    <span class="option cutline">
+      <mat-form-field>
+        <mat-label>{{ 'AREA_OF_INTEREST_WKT' | translate }}</mat-label>
+        <input
+          matInput
+          disabledInteractive
+          [matTooltip]="cutlineWKTStringTooltip() | translate"
+          [formField]="geospatial().cutlineWKT"
+        />
+        @for (error of geospatial().cutlineWKT().errors(); track error) {
+          <mat-error class="error-overflow">
+            {{ error.message | translate }}</mat-error
+          >
+        }
+      </mat-form-field>
+    </span>
+  }
+</div>

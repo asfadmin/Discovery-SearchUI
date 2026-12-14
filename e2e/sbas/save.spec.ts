@@ -1,5 +1,5 @@
 import { test, expect } from 'e2e/fixtures';
-import { loggedInSentinel1Page } from 'e2e/helpers';
+import { loggedInSentinel1Page, waitForASFAPIResponse } from 'e2e/helpers';
 
 test('SBAS: Saved Search', { tag: ['@auth', '@visual'] }, async ({ page }) => {
   const loggedInPage = await loggedInSentinel1Page(page);
@@ -14,10 +14,12 @@ test('SBAS: Saved Search', { tag: ['@auth', '@visual'] }, async ({ page }) => {
     .fill(
       'S1B_IW_SLC__1SDV_20210704T135937_20210704T140004_027645_034CB0_4B2C',
     );
+  const searchResponse = waitForASFAPIResponse(loggedInPage);
   await loggedInPage
     .locator('app-filters-dropdown')
     .getByRole('button', { name: 'Filters panel search button' })
     .click();
+  await searchResponse;
   await loggedInPage
     .locator('app-baseline-header app-search-button .arrow-button-toggle')
     .click();

@@ -246,8 +246,8 @@ export function datasetsForGDALProduct(product: GdalProductInfo): GDALCategory {
               'IONOSPHERE_PHASE_SCREEN_UNCERTAINTY',
               [
                 {
-                  path: `//science/LSAR/GUNW/grids/frequencyA/unwrappedInterferogram/${polarization}/ionospherePhaseScreen`,
-                  name: `Frequency A ${polarization} Unwrapped Ionosphere Phase Screen`,
+                  path: `//science/LSAR/GUNW/grids/frequencyA/unwrappedInterferogram/${polarization}/ionospherePhaseScreenUncertainty`,
+                  name: `Frequency A ${polarization} Unwrapped Ionosphere Phase Screen Uncertainty`,
                   type: 'Float32',
                   ancillary: true,
                   polarization: polarization,
@@ -255,8 +255,8 @@ export function datasetsForGDALProduct(product: GdalProductInfo): GDALCategory {
               ],
               'polarization_grid',
               {
-                path: `//science/LSAR/GUNW/grids/frequencyA/unwrappedInterferogram/<POLARIZATION>/ionospherePhaseScreen`,
-                name: `Frequency A Unwrapped Ionosphere Phase Screen`,
+                path: `//science/LSAR/GUNW/grids/frequencyA/unwrappedInterferogram/<POLARIZATION>/ionospherePhaseScreenUncertainty`,
+                name: `Frequency A Unwrapped Ionosphere Phase Screen Uncertainty`,
                 type: 'Float32',
                 ancillary: true,
               },
@@ -892,6 +892,11 @@ export type DatasetNode =
       kind: 'dataset';
       value: GDALDataset;
     };
+
+export type PolarizationNode = Extract<
+  DatasetNode,
+  { kind: 'covariance_grid' | 'polarization_grid' }
+>;
 
 export class DatasetDisplayTree {
   nodes: DatasetNode[];

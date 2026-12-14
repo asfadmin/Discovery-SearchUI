@@ -12,13 +12,15 @@ test('Auto Search when max results changes', async ({ page }) => {
     .locator('app-dataset-header')
     .getByRole('button', { name: 'Select max results' });
 
+  const searchResponse = waitForASFAPIResponse(page);
   await searchButton.click();
-  await waitForASFAPIResponse(page);
+  await searchResponse;
 
   await maxResultsSelector.click();
 
+  const maxResultsResponse = waitForASFAPIResponse(page);
   await page.getByRole('menuitem', { name: '500 Files' }).click();
-  await waitForASFAPIResponse(page);
+  await maxResultsResponse;
 
   await expect(
     page.locator('app-dataset-header').locator('app-max-results-selector'),

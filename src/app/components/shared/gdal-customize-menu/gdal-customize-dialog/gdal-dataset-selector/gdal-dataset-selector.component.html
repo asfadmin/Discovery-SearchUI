@@ -1,0 +1,38 @@
+<mat-tree
+  #tree
+  [dataSource]="datasetDisplayTree()"
+  [childrenAccessor]="childrenAccessor"
+>
+  <mat-tree-node *matTreeNodeDef="let node; tree: tree" matTreeNodePadding>
+    @if (node.kind === 'covariance_grid' || node.kind === 'polarization_grid') {
+      <app-polarization-selector
+        [node]="node"
+        [datasetField]="datasetField()"
+      ></app-polarization-selector>
+    } @else if (node.kind === 'dataset') {
+      <app-dataset-toggle
+        [dataset]="node.value"
+        [formField]="datasetField()"
+        [matTooltip]="`${('SELECT' | translate)} ${node.value.name}`"
+      >
+        <app-dataset-info [dataset]="node.value"> </app-dataset-info>
+      </app-dataset-toggle>
+    }
+  </mat-tree-node>
+  <mat-tree-node
+    *matTreeNodeDef="let node; when: hasChild; tree: tree"
+    matTreeNodePadding
+    matTreeNodeToggle
+  >
+    @if (node.kind === 'category') {
+      <div class="hover dataset-category-node">
+        <button matIconButton [attr.aria-label]="'Toggle ' + node.value">
+          <mat-icon class="mat-icon-rtl-mirror">
+            {{ tree.isExpanded(node) ? 'expand_more' : 'chevron_right' }}
+          </mat-icon>
+        </button>
+        {{ node.value | translate }}
+      </div>
+    }
+  </mat-tree-node>
+</mat-tree>

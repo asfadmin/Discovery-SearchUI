@@ -11,9 +11,21 @@
     "lint:js": "eslint -c eslint.config.js src e2e",
     "lint:css": "stylelint -c stylelint.config.mjs \"**/*.scss\"",
     "e2e": "ng e2e",
-    "check_keys": "node scripts/check-keys.js"
+    "check_keys": "node scripts/check-keys.js",
+    "prepare": "husky"
+  },
+  "lint-staged": {
+    "*.{ts,html}": [
+      "eslint -c eslint.config.js --fix"
+    ],
+    "*.{css,scss}": [
+      "stylelint -c stylelint.config.mjs"
+    ]
   },
   "private": true,
+  "workspaces": [
+    "e2e"
+  ],
   "dependencies": {
     "@angular/animations": "^21.2.9",
     "@angular/cdk": "^21.2.7",
@@ -99,17 +111,17 @@
     "@angular/language-service": "^21.2.9",
     "@eslint/json": "^2.1.0",
     "@ngrx/schematics": "^21.0.1",
-    "@playwright/test": "1.59.1",
     "@stylistic/eslint-plugin": "^5.10.0",
     "@vitest/coverage-v8": "^4.0.17",
     "angular-eslint": "21.3.1",
-    "csv-parse": "^6.2.1",
     "dotenv": "^17.4.2",
     "esbuild": "^0.28.0",
     "eslint": "^9.35.0",
     "eslint-config-prettier": "^10.1.8",
     "eslint-plugin-prettier": "^5.5.4",
+    "husky": "^9.1.7",
     "jsdom": "^27.4.0",
+    "lint-staged": "^17.6.2",
     "playwright-ng-schematics": "21.0.3",
     "prettier": "3.6.2",
     "stylelint": "^17.14.1",

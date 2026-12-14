@@ -1,0 +1,29 @@
+<div class="tooltip-container" [matTooltip]="tooltip() | translate">
+  <div class="header-container">
+    <h2>
+      <ng-content select=".step-header"></ng-content>
+    </h2>
+    <span class="flex-grow"></span>
+    @for (error of fieldTree()?.().errorSummary(); track error.message) {
+      <p
+        class="step-error"
+        [class.error]="errorType() === 'error'"
+        [class.info]="errorType() === 'info'"
+      >
+        {{ error.message | translate }}
+      </p>
+    }
+    <mat-icon
+      [fontIcon]="configureIcon()"
+      [class.error]="fieldTree()?.().invalid() && errorType() === 'error'"
+      [class.info]="fieldTree()?.().invalid() && errorType() === 'info'"
+      class="step-icon"
+    ></mat-icon>
+  </div>
+
+  @if (expanded()) {
+    <div class="step-card-content">
+      <ng-content></ng-content>
+    </div>
+  }
+</div>

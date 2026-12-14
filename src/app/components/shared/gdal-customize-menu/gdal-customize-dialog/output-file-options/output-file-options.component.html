@@ -1,0 +1,32 @@
+<div class="options-list">
+  <span class="option short">
+    <mat-form-field>
+      <mat-label> {{ 'OUTPUT_FORMAT' | translate }}</mat-label>
+      <mat-select
+        [formField]="output().format"
+        [matTooltip]="'OUTPUT_FORMAT_TOOLTIP' | translate"
+      >
+        @for (format of outputFormats; track format) {
+          <mat-option [value]="format">
+            {{ format | uppercase | translate }}
+          </mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+  </span>
+  <span class="option filename">
+    <mat-form-field>
+      <mat-label> {{ 'OUTPUT_FILENAME' | translate }}</mat-label>
+      <input
+        matInput
+        [formField]="output().filename"
+        [matTooltip]="
+          (output().filename().disabled()
+            ? 'OUTPUT_FILENAME_TOOLTIP_DISABLED'
+            : 'OUTPUT_FILENAME_TOOLTIP'
+          ) | translate
+        "
+      />
+    </mat-form-field>
+  </span>
+</div>

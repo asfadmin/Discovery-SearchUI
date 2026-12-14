@@ -299,12 +299,18 @@ button,
   display: none !important;
 }
 
-.mat-mdc-form-field.mat-focused {
-  /* TODO(mdc-migration): The following rule targets internal classes of form-field that may no longer apply for the MDC version. */
-  .mat-form-field-label {
-    @include themify_non_host($themes) {
-      color: themed('dark-secondary-text') !important;
-    }
+.mat-mdc-form-field {
+  @include themify_non_host($themes) {
+    @include mat.form-field-overrides(
+      (
+        filled-focus-label-text-color: themed('dark-primary-text'),
+      )
+    );
+    @include mat.select-overrides(
+      (
+        focused-arrow-color: themed('dark-primary-text'),
+      )
+    );
   }
 }
 

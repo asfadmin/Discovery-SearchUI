@@ -1,0 +1,22 @@
+.filename {
+  flex-grow: 1;
+  min-width: 80%;
+  max-width: 100%;
+}
+
+.options-list {
+  display: flex;
+  flex-flow: row wrap;
+  column-gap: 2em;
+  padding: 0 1em;
+}
+
+.option {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.short {
+  width: 15ch;
+}

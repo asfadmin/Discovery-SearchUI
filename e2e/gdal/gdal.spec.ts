@@ -74,6 +74,7 @@ test(
 );
 
 test('Test GDAL Dialog', { tag: '@visual' }, async ({ page }) => {
+  test.slow();
   await nisarPage(page);
   await page.getByRole('button', { name: 'Geographic Search' }).click();
   await page

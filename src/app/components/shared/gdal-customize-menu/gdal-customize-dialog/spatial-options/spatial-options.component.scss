@@ -1,0 +1,41 @@
+@use '@angular/material' as mat;
+
+.error-overflow {
+  padding: 0;
+  margin: 0;
+  overflow: visible;
+  text-wrap: nowrap;
+}
+
+.options-list {
+  display: flex;
+  flex-flow: row wrap;
+  column-gap: 2em;
+  padding: 0 1em;
+}
+
+.option {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+
+  @include mat.checkbox-overrides(
+    (
+      label-text-size: 16px,
+    )
+  );
+}
+
+.option.checkbox {
+  padding-bottom: 20px;
+}
+
+.reproject {
+  width: 20ch;
+}
+
+.cutline {
+  flex-grow: 1;
+  min-width: 50%;
+  max-width: 100%;
+}

@@ -1,4 +1,4 @@
-import { Page } from '@playwright/test';
+import { expect, Page } from '@playwright/test';
 
 const userServiceMock = async (
   page: Page,
@@ -61,7 +61,7 @@ export async function login(page: Page) {
     // remove the fake cmr_token
     url.searchParams.delete('cmr_token');
 
-    route.continue({ url: url.toString() });
+    route.fallback({ url: url.toString() });
   });
   await page.route('**hyp3**/user', (route) => {
     route.fulfill({
@@ -168,6 +168,7 @@ export async function login(page: Page) {
 
 export async function sentinel1Page(page: Page) {
   await page.goto('/#/?dataset=SENTINEL-1');
+  await expect(page.getByRole('button', { name: 'Sentinel-' })).toBeVisible();
   return page;
 }
 

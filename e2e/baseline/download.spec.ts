@@ -12,7 +12,9 @@ test('Add files to Download Queue', async ({ page }) => {
   await page
     .getByRole('region', { name: 'Scene' })
     .getByLabel('Scene')
-    .fill('R1_65192_ST6_F111');
+    .fill(
+      'S1A_IW_SLC__1SDV_20180616T210817_20180616T210845_022387_026C91_EDAA',
+    );
   await page
     .locator('app-filters-dropdown')
     .getByRole('button', { name: 'Filters panel search button' })

@@ -22,7 +22,7 @@ test('Anti-Meridian Granules', async ({ page }) => {
     .getByRole('button', { name: 'SEARCH' })
     .click();
   await page
-    .getByRole('button', { name: 'ALAV2A236613470 July 4, 2010' })
+    .getByRole('button', { name: 'ALAV2A236582290 July 3, 2010' })
     .click();
-  await expect(page.locator('mat-card-title')).toContainText('ALAV2A236613470');
+  await expect(page.locator('mat-card-title')).toContainText('ALAV2A236582290');
 });

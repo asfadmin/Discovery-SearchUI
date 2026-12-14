@@ -34,15 +34,19 @@ export const test = base.extend({
       }),
     );
 
-    if (testInfo.retry === 0) {
+    if (testInfo.retry === 0 && process.env['E2E_TEST_TARGET'] !== 'prod') {
       await page.routeFromHAR(
         `./e2e/hars/${testInfo.titlePath.slice(0, -1).join('/')}/${sanitize(testInfo.title)}.har`,
         {
           url: '**/services/**',
           update: UPDATE,
+          updateContent: 'embed',
           notFound: 'fallback',
         },
       );
+      console.info('Using HAR files for e2e tests');
+    } else {
+      console.info('Not using HAR files for e2e tests');
     }
 
     await page.route(
