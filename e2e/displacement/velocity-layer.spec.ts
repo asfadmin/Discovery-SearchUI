@@ -13,7 +13,7 @@ test('Displacement: velocity layer is enabled by default and shows legend and op
 
   const displacementLayers = page.locator('app-displacement-layers');
   const velocityCheckbox = displacementLayers.getByRole('checkbox', {
-    name: /Velocity 2016-2024/i,
+    name: /Velocity 2016-2026/i,
   });
 
   await expect(velocityCheckbox).toBeChecked();
