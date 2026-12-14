@@ -42,12 +42,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
       - name: Install e2e dependencies
-        run: |
-          for pkg in @playwright/test csv-parse serve; do
-            specs="$specs $pkg@$(npm pkg get devDependencies.$pkg | tr -d '"')"
-          done
-          npm install --prefix "$RUNNER_TEMP/e2e" --no-save $specs
-          ln -s "$RUNNER_TEMP/e2e/node_modules" node_modules
+        run: npm ci --workspace e2e --no-audit --no-fund
       - name: Restore built app
         uses: actions/cache/restore@v6
         with:
