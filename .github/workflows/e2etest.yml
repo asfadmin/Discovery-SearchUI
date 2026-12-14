@@ -42,7 +42,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
       - name: Install e2e dependencies
-        run: npm ci --workspace e2e --no-audit --no-fund
+        run: npm ci --workspace e2e --no-audit --no-fund --ignore-scripts
       - name: Restore built app
         uses: actions/cache/restore@v6
         with:
