@@ -10,6 +10,7 @@ import {
   inject,
   input,
   signal,
+  computed,
 } from '@angular/core';
 import { MatIconButton, MatButton } from '@angular/material/button';
 import {
@@ -62,6 +63,10 @@ export interface selectedItems {
 }
 
 export type Tab = 'downloads' | 'harmony';
+export interface QueueTab {
+  id: Tab;
+  label: string;
+}
 
 @Component({
   selector: 'app-queue',
@@ -111,23 +116,23 @@ export class QueueComponent implements OnInit, OnDestroy {
   private notificationService = inject(NotificationService);
   private downloadService = inject(DownloadService);
 
-  tab = signal<Tab>('downloads');
+  readonly queueTabs: readonly QueueTab[] = [
+    { id: 'downloads', label: 'Downloads' },
+    { id: 'harmony', label: 'Harmony' },
+  ];
+
+  readonly tab = signal<Tab>('downloads');
 
   readonly appQueueComponentModel = input<string>();
 
   @ViewChildren(DownloadFileButtonComponent)
   downloadButtons!: QueryList<DownloadFileButtonComponent>;
 
-  public queueHasOnDemandProducts = false;
-  public showDemWarning: boolean;
-  public showRestrictedDatasetWarning: boolean;
-
   public breakpoint$ = this.screenSize.breakpoint$;
   public breakpoints = Breakpoints;
   public breakpoint: Breakpoints;
 
   public previousQueue: any[] | null = null;
-  public areAnyProducts = false;
   public areAnyS3Products = false;
 
   public style: object = {};
@@ -154,24 +159,44 @@ export class QueueComponent implements OnInit, OnDestroy {
 
   isCmrProduct = queueStore.isCMRProduct;
 
-  public products$ = this.store$.select(queueStore.getQueuedProducts).pipe(
-    tap((products) => (this.areAnyProducts = products.length > 0)),
-    tap((products) => {
-      const cmrProducts: CMRProduct[] = products.filter(
-        queueStore.isCMRProduct,
-      );
+  products$ = this.store$.select(queueStore.getQueuedProducts);
 
-      this.queueHasOnDemandProducts = cmrProducts.some((product) => {
-        return !!product.metadata.job;
-      });
-      this.showDemWarning = this.areAnyProducts
-        ? this.demWarning(cmrProducts)
-        : false;
-      this.showRestrictedDatasetWarning = this.areAnyProducts
-        ? this.restrictedDatasetWarning(cmrProducts)
-        : false;
+  products = this.store$.selectSignal(queueStore.getQueuedProducts);
+  cmrProducts = computed(() => this.products().filter(queueStore.isCMRProduct));
+
+  areProducts = computed(() => this.products().length > 0);
+
+  public hasOnDemandProducts = computed(() =>
+    this.cmrProducts().some((product) => {
+      return !!product?.metadata?.job;
     }),
   );
+
+  public hasDemWarning = computed(() => {
+    const products = this.cmrProducts();
+    if (!products) {
+      return false;
+    }
+
+    return products
+      .filter((product) => product.metadata.productType !== null)
+      .some(
+        (product) =>
+          product.dataset === 'ALOS' &&
+          product.metadata.productType.includes('RTC_'),
+      );
+  });
+
+  public hasRestrictedDataset = computed(() => {
+    const products = this.cmrProducts();
+
+    if (!products) {
+      return false;
+    }
+    return products
+      .filter((product) => product.metadata.productType !== null)
+      .some((product) => product.dataset === 'JERS-1');
+  });
 
   public numberOfProducts$ = this.products$.pipe(
     map((products) => products.length),
