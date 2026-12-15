@@ -11,8 +11,8 @@
       {{ 'DOWNLOADS' | translate }}
     </h1>
     <div class="dl-subtitle">
-      {{ numberOfProducts$ | async }} {{ 'FILES' | translate }},
-      {{ totalSize$ | async | readableSizeFromBytes }}
+      {{ products().length }} {{ 'FILES' | translate }},
+      {{ totalSize() | readableSizeFromBytes }}
     </div>
     <mat-progress-bar
       class="global-progress"
@@ -100,10 +100,10 @@
   "
 >
   @if (tab() === 'downloads') {
-    @if ((products$ | async).length > 0) {
+    @if (areProducts()) {
       <cdk-virtual-scroll-viewport itemSize="50" class="queue-scroll-viewport">
         <mat-list
-          *cdkVirtualFor="let product of products$"
+          *cdkVirtualFor="let product of products()"
           id="matListProducts"
           role="list"
           class="dl-list"
@@ -262,9 +262,7 @@
         </mat-list>
         <div class="footer-margin"></div>
       </cdk-virtual-scroll-viewport>
-    }
-
-    @if ((products$ | async).length < 1) {
+    } @else {
       <div class="dl-empty-message">
         <br /><br />
         {{ 'YOUR_DOWNLOAD_QUEUE_IS_EMPTY' | translate }}
@@ -280,10 +278,10 @@
 <mat-dialog-actions class="dl-mat-dialog-actions">
   @if (breakpoint$ | async; as breakpoint) {
     <div class="fx-row dl-card-actions">
-      @if (products$ | async; as products) {
+      @if (products()) {
         <div class="dl-clear-button btn-primary">
           @if (previousQueue === null) {
-            <button (click)="onClearQueue(products)" mat-button>
+            <button (click)="onClearQueue(products())" mat-button>
               <mat-icon class="dl-action-icon">delete</mat-icon>
               @if (breakpoint > breakpoints.MOBILE && dlWidth >= dlWidthMin) {
                 <span>{{ 'CLEAR' | translate }}</span>
@@ -302,7 +300,7 @@
           @if (areProducts()) {
             <div class="dl-download-buttons">
               <button
-                (click)="onCopyQueueFileId(products)"
+                (click)="onCopyQueueFileId(products())"
                 mat-button
                 [disabled]="!areProducts()"
                 class="btn-primary"
@@ -323,9 +321,9 @@
                   {{ 'IDS' | translate }}
                 }
               </button>
-              @if ((numberOfS3Products$ | async) === 0) {
+              @if (numberOfS3Products() === 0) {
                 <button
-                  (click)="onCopyQueueURLs(products)"
+                  (click)="onCopyQueueURLs(products())"
                   mat-button
                   [disabled]="!areProducts()"
                   class="btn-primary"
@@ -351,7 +349,7 @@
                   </span>
                 </button>
               }
-              @if ((numberOfS3Products$ | async) > 0) {
+              @if (numberOfS3Products() > 0) {
                 <button
                   [matMenuTriggerFor]="urlTypeMenu"
                   mat-button
@@ -380,10 +378,13 @@
                 </button>
               }
               <mat-menu #urlTypeMenu>
-                <button mat-menu-item (click)="onCopyQueueURLs(products)">
+                <button mat-menu-item (click)="onCopyQueueURLs(products())">
                   {{ 'DOWNLOAD_URLS' | translate }}
                 </button>
-                <button mat-menu-item (click)="onCopyQueueURLs(products, true)">
+                <button
+                  mat-menu-item
+                  (click)="onCopyQueueURLs(products(), true)"
+                >
                   {{ 'S3_URLS' | translate }}
                 </button>
               </mat-menu>

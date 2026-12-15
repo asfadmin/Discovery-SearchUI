@@ -133,7 +133,6 @@ export class QueueComponent implements OnInit, OnDestroy {
   public breakpoint: Breakpoints;
 
   public previousQueue: any[] | null = null;
-  public areAnyS3Products = false;
 
   public style: object = {};
   public dlWidth = 1000;
@@ -149,6 +148,7 @@ export class QueueComponent implements OnInit, OnDestroy {
   public dlDefaultChunkSize = 3;
   public dlQueueProgress = 0;
   public productList: DownloadFileButtonComponent[] = [];
+
   public isLoggedIn$ = this.store$
     .select(userStore.getIsUserLoggedIn)
     .pipe(
@@ -159,11 +159,8 @@ export class QueueComponent implements OnInit, OnDestroy {
 
   isCmrProduct = queueStore.isCMRProduct;
 
-  products$ = this.store$.select(queueStore.getQueuedProducts);
-
   products = this.store$.selectSignal(queueStore.getQueuedProducts);
   cmrProducts = computed(() => this.products().filter(queueStore.isCMRProduct));
-
   areProducts = computed(() => this.products().length > 0);
 
   public hasOnDemandProducts = computed(() =>
@@ -193,27 +190,23 @@ export class QueueComponent implements OnInit, OnDestroy {
     if (!products) {
       return false;
     }
+
     return products
       .filter((product) => product.metadata.productType !== null)
       .some((product) => product.dataset === 'JERS-1');
   });
 
-  public numberOfProducts$ = this.products$.pipe(
-    map((products) => products.length),
-  );
-  public totalSize$ = this.products$.pipe(
-    map((products) =>
-      products.reduce((total, product) => total + product.bytes, 0),
-    ),
-  );
-  public numberOfS3Products$ = this.products$.pipe(
-    map(
-      (products) =>
-        products
-          .filter(queueStore.isCMRProduct)
-          .filter((product) => !!product.metadata.s3URI).length,
-    ),
-  );
+  public totalSize = computed(() => {
+    const products = this.products();
+
+    return products.reduce((total, product) => total + product.bytes, 0);
+  });
+
+  public numberOfS3Products = computed(() => {
+    const cmrProducts = this.cmrProducts();
+
+    return cmrProducts.filter((product) => !!product.metadata.s3URI).length;
+  });
 
   private subs = new SubSink();
 
