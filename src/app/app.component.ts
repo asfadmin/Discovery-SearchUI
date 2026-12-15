@@ -121,7 +121,7 @@ export class AppComponent implements OnInit, OnDestroy, AfterViewInit {
 
   @ViewChild('sidenav', { static: true }) sidenav: MatSidenav;
 
-  private queueStateKey = 'asf-queue-state-v1';
+  private queueStateKey = `asf-queue-state-v${queueStore.QUEUE_STATE_VERSION}`;
   private customProductsQueueStateKey = 'asf-custom-products-queue-state-v2';
 
   public shouldOmitSearchPolygon$ = this.store$.select(

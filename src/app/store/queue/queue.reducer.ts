@@ -4,6 +4,8 @@ import { CMRProduct, QueuedHyp3Job, DownloadStatus } from '@models';
 
 import { QueueActionType, QueueActions } from './queue.action';
 
+export const QUEUE_STATE_VERSION = 2;
+
 export const isCMRProduct = (item: DownloadQueueItem): item is CMRProduct =>
   'metadata' in item;
 
