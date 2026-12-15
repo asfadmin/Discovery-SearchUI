@@ -24,6 +24,17 @@
   }
 }
 
+.layer-label {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.layer-info {
+  display: inline-flex;
+  line-height: 0;
+}
+
 .layer-select-icon {
   display: inline-block;
   margin-top: 1px;

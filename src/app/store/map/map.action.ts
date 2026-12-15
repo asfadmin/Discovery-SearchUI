@@ -5,6 +5,8 @@ import * as models from '@models';
 export enum MapActionType {
   SET_STREET_VIEW = '[Map] Set Street view',
   SET_SATELLITE_VIEW = '[Map] Set Satellite view',
+  SET_SHADED_RELIEF_VIEW = '[Map] Set Shaded Relief view',
+  SET_SLOPE_VIEW = '[Map] Set Slope view',
 
   SET_MAP_VIEW = '[Map] Set Map View',
   SET_MAP_DRAW_MODE = '[Map] Set Map Draw Mode',
@@ -28,6 +30,14 @@ export class SetStreetView implements Action {
 
 export class SetSatelliteView implements Action {
   public readonly type = MapActionType.SET_SATELLITE_VIEW;
+}
+
+export class SetShadedReliefView implements Action {
+  public readonly type = MapActionType.SET_SHADED_RELIEF_VIEW;
+}
+
+export class SetSlopeView implements Action {
+  public readonly type = MapActionType.SET_SLOPE_VIEW;
 }
 
 export class SetMapView implements Action {
@@ -106,6 +116,8 @@ export type MapActions =
   | SetMapView
   | SetStreetView
   | SetSatelliteView
+  | SetShadedReliefView
+  | SetSlopeView
   | SetMapDrawMode
   | SetMapInteractionMode
   | SetGridlines

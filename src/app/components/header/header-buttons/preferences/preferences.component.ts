@@ -25,6 +25,7 @@ import {
   MatInputModule,
 } from '@angular/material/input';
 import { MatSelect, MatOption } from '@angular/material/select';
+import { MatTooltip } from '@angular/material/tooltip';
 import { Store } from '@ngrx/store';
 import { TranslateService, TranslateModule } from '@ngx-translate/core';
 import { take } from 'rxjs';
@@ -68,6 +69,7 @@ import { Hyp3UrlSelectorComponent } from './hyp3-url-selector/hyp3-url-selector.
     MatFormFieldModule,
 
     MatOption,
+    MatTooltip,
     Hyp3UrlSelectorComponent,
     MatDialogActions,
     MatButton,
