@@ -65,7 +65,7 @@ export class ProductCustomizeMenuComponent {
   openHarmony(): void {
     const dialogueData: HarmonyCustomizeDialogData = {
       product: this.gdalProduct(),
-      collectionId: this.cmrProduct().metadata.collectionName,
+      cmrProduct: this.cmrProduct(),
       datasets: this.datasets(),
     };
 
