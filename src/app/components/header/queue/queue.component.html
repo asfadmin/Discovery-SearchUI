@@ -23,26 +23,18 @@
 
   <div class="doc-feedback-div">
     <div class="docs-div header-link">
-      <button
-        mat-flat-button
-        [color]="tab() === 'downloads' ? 'primary' : 'secondary'"
-        (click)="tab.set('downloads')"
-      >
-        @if (tab() === 'downloads') {
-          <mat-icon>check</mat-icon>
-        }
-        Downloads
-      </button>
-      <button
-        mat-flat-button
-        [color]="tab() === 'harmony' ? 'primary' : 'secondary'"
-        (click)="tab.set('harmony')"
-      >
-        @if (tab() === 'harmony') {
-          <mat-icon>check</mat-icon>
-        }
-        Harmony
-      </button>
+      @for (t of queueTabs; track t.id) {
+        <button
+          mat-flat-button
+          [color]="tab() === t.id ? 'primary' : 'secondary'"
+          (click)="tab.set(t.id)"
+        >
+          @if (tab() === t.id) {
+            <mat-icon>check</mat-icon>
+          }
+          {{ t.label }}
+        </button>
+      }
     </div>
     <div
       class="docs-div header-link"
@@ -71,7 +63,7 @@
   </div>
 </div>
 
-@if (showDemWarning) {
+@if (hasDemWarning()) {
   <div class="dem-warning">
     {{ 'RESAMPLED_DEM_SRTM_OR_NED_USED_FOR_RTC_PROCESSING' | translate }}
     <a
@@ -84,7 +76,7 @@
   </div>
 }
 
-@if (showRestrictedDatasetWarning) {
+@if (hasRestrictedDataset()) {
   <div class="dem-warning">
     {{
       'PRODUCTS_IN_YOUR_QUEUE_MAY_REQUIRE_A_RESTRICTED_DATASET_AGREEMENT'
@@ -102,9 +94,9 @@
 
 <mat-dialog-content
   class="dl-mat-dialog-content"
-  [class.dl-mat-dialog-content-warn]="showDemWarning"
+  [class.dl-mat-dialog-content-warn]="hasDemWarning()"
   [class.dl-mat-dialog-content-warn-mobile]="
-    showDemWarning && breakpoint === breakpoints.MOBILE
+    hasDemWarning() && breakpoint === breakpoints.MOBILE
   "
 >
   @if (tab() === 'downloads') {
@@ -307,12 +299,12 @@
         </div>
 
         <ng-container>
-          @if (areAnyProducts) {
+          @if (areProducts()) {
             <div class="dl-download-buttons">
               <button
                 (click)="onCopyQueueFileId(products)"
                 mat-button
-                [disabled]="!areAnyProducts"
+                [disabled]="!areProducts()"
                 class="btn-primary"
                 [class.button-clipboard-mobile]="
                   breakpoint === breakpoints.MOBILE || dlWidth < dlWidthMin
@@ -335,7 +327,7 @@
                 <button
                   (click)="onCopyQueueURLs(products)"
                   mat-button
-                  [disabled]="!areAnyProducts"
+                  [disabled]="!areProducts()"
                   class="btn-primary"
                   [class.button-clipboard-mobile]="
                     breakpoint === breakpoints.MOBILE || dlWidth < dlWidthMin
@@ -363,7 +355,7 @@
                 <button
                   [matMenuTriggerFor]="urlTypeMenu"
                   mat-button
-                  [disabled]="!areAnyProducts"
+                  [disabled]="!areProducts()"
                   class="btn-primary"
                   [class.button-clipboard-mobile]="
                     breakpoint === breakpoints.MOBILE || dlWidth < dlWidthMin
@@ -396,7 +388,7 @@
                 </button>
               </mat-menu>
               @if (breakpoint > breakpoints.MOBILE && dlWidth >= dlWidthMin) {
-                @if (queueHasOnDemandProducts) {
+                @if (hasOnDemandProducts()) {
                   <span class="on-demand-warning">
                     {{ 'On Demand products in queue - limited export options' }}
                   </span>
@@ -405,7 +397,7 @@
                   mat-flat-button
                   color="primary"
                   [matMenuTriggerFor]="dataMenu"
-                  [disabled]="!areAnyProducts"
+                  [disabled]="!areProducts()"
                   class="btn-primary"
                   style="margin-left: 15px"
                 >
@@ -416,7 +408,7 @@
                   mat-flat-button
                   color="primary"
                   [matMenuTriggerFor]="metadataMenu"
-                  [disabled]="!areAnyProducts"
+                  [disabled]="!areProducts()"
                   class="btn-primary"
                 >
                   {{ 'METADATA_DOWNLOAD' | translate }}
@@ -436,7 +428,7 @@
                   <button
                     mat-menu-item
                     [matMenuTriggerFor]="dataMenu"
-                    [disabled]="!areAnyProducts"
+                    [disabled]="!areProducts()"
                     class="btn-primary"
                   >
                     {{ 'DATA' | translate }}
@@ -462,7 +454,7 @@
                 </button>
                 <button
                   mat-menu-item
-                  [disabled]="queueHasOnDemandProducts"
+                  [disabled]="hasOnDemandProducts()"
                   (click)="onMetalinkDownload()"
                 >
                   {{ 'METADATA_METALINK' | translate }}
@@ -471,21 +463,21 @@
               <mat-menu #metadataMenu="matMenu" yPosition="above">
                 <button
                   mat-menu-item
-                  [disabled]="queueHasOnDemandProducts"
+                  [disabled]="hasOnDemandProducts()"
                   (click)="onCsvDownload()"
                 >
                   {{ 'METADATA_CSV' | translate }}
                 </button>
                 <button
                   mat-menu-item
-                  [disabled]="queueHasOnDemandProducts"
+                  [disabled]="hasOnDemandProducts()"
                   (click)="onKmlDownload()"
                 >
                   {{ 'METADATA_KML' | translate }}
                 </button>
                 <button
                   mat-menu-item
-                  [disabled]="queueHasOnDemandProducts"
+                  [disabled]="hasOnDemandProducts()"
                   (click)="onGeojsonDownload()"
                 >
                   {{ 'METADATA_GEOJSON' | translate }}
