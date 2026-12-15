@@ -1,10 +1,23 @@
 import { DatePipe } from '@angular/common';
-import { Component, input, computed, inject } from '@angular/core';
+import {
+  Component,
+  input,
+  computed,
+  inject,
+  DestroyRef,
+  linkedSignal,
+  effect,
+  resource,
+  ResourceLoaderParams,
+} from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
 import { MatListModule } from '@angular/material/list';
+import { interval } from 'rxjs';
 
 import { HarmonyJobsQueueStore } from '@components/shared/harmony-jobs-queue/harmony-jobs-queue.store';
 import { DatasetChipComponent } from '@components/shared/product-customize-menu/gdal-customize-dialog/gdal-dataset-selector/dataset-info/dataset-chip/dataset-chip.component';
 import { HarmonyJob, isHarmonyJobExpired, getDataLinks } from '@models';
+import { HarmonyService } from '@services';
 
 import { HarmonyJobDetailComponent } from './harmony-job-detail/harmony-job-detail.component';
 import { HarmonyJobStatusComponent } from './harmony-job-status/harmony-job-status.component';
@@ -22,8 +35,28 @@ import { HarmonyJobStatusComponent } from './harmony-job-status/harmony-job-stat
   styleUrl: './harmony-job.component.scss',
 })
 export class HarmonyJobComponent {
+  private destroyRef = inject(DestroyRef);
+  private tick = toSignal(interval(1000), { initialValue: 0 });
+  private gatedTick = computed(() =>
+    ['ready', 'queued', 'running'].includes(this.currentJob().status)
+      ? this.tick()
+      : 0,
+  );
   job = input.required<HarmonyJob>();
+  jobResource = resource({
+    params: () => ({ id: this.job().jobID, tick: this.gatedTick() }),
+    loader: ({
+      params,
+    }: ResourceLoaderParams<{ id: string; tick: number }>) => {
+      if (params.tick === 0) {
+        return undefined;
+      }
+      return this.service.getJob(params.id);
+    },
+  });
+  currentJob = linkedSignal<HarmonyJob>(() => this.job());
 
+  service = inject(HarmonyService);
   store = inject(HarmonyJobsQueueStore);
 
   selectedJobId = computed(() => this.store.selectedJobId());
@@ -38,5 +71,13 @@ export class HarmonyJobComponent {
     }
 
     await this.store.toggleSelected(job.jobID);
+  }
+
+  constructor() {
+    effect(() => {
+      if (this.jobResource.hasValue()) {
+        this.currentJob.set(this.jobResource.value());
+      }
+    });
   }
 }
