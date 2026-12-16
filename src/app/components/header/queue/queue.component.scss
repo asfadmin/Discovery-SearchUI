@@ -15,10 +15,6 @@ $idk-pad: 21px;
   margin-right: 5px;
 }
 
-.dl-copy-icon {
-  margin-left: 5px;
-}
-
 .dl-title-group {
   @include themify($themes) {
     color: themed("dark-primary-text");
@@ -338,4 +334,17 @@ button {
 
 .footer-margin {
   margin: #{$footer-height} 0 0 0;
+}
+
+.dl-copy-icon {
+  margin: 0 5px;
+}
+
+.dl-data-download {
+  margin-left: 15px;
+}
+
+.dl-downloads-mobile {
+  padding: 0 0 0 5px;
+  margin-left: 15px;
 }
