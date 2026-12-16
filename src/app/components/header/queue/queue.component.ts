@@ -99,7 +99,7 @@ export class QueueComponent {
     { id: 'harmony', label: 'Harmony' },
   ];
 
-  readonly tab = signal<Tab>('downloads');
+  readonly selectedTab = signal<Tab>('downloads');
 
   breakpoint = toSignal(this.screenSize.breakpoint$);
   isMobile = computed(() => this.breakpoint() === Breakpoints.MOBILE);
@@ -223,6 +223,7 @@ export class QueueComponent {
         return product.metadata.parentID || product.id;
       })
       .join('\n');
+
     this.clipboardService.copyFromContent(productListStr);
     const lines = this.lineCount(productListStr);
 
@@ -231,17 +232,28 @@ export class QueueComponent {
     }
   }
 
-  public onCopyQueueURLs(useS3Urls = false): void {
+  public onCopyUrls() {
     const productListStr = this.products()
-      .map((product) => {
-        return useS3Urls && queueStore.isCMRProduct(product)
-          ? (product.metadata?.s3URI ?? null)
-          : product.downloadUrl;
-      })
+      .map((product) => product.downloadUrl)
       .filter((url) => !!url)
       .join('\n');
-    this.clipboardService.copyFromContent(productListStr);
-    const lines = this.lineCount(productListStr);
+
+    this.copyToClipboard(productListStr);
+  }
+
+  public onCopyS3Urls() {
+    const productListStr = this.products()
+      .filter(queueStore.isCMRProduct)
+      .map((product) => product.metadata?.s3URI ?? null)
+      .filter((url) => !!url)
+      .join('\n');
+
+    this.copyToClipboard(productListStr);
+  }
+
+  public copyToClipboard(toCopy: string) {
+    this.clipboardService.copyFromContent(toCopy);
+    const lines = this.lineCount(toCopy);
     this.notificationService.clipboardCopyQueue(lines, false);
   }
 

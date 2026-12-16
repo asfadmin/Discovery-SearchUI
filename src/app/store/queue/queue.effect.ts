@@ -53,7 +53,7 @@ export class QueueEffects {
         withLatestFrom(this.store$.select(getQueuedProducts)),
         map(([_, products]) => products),
         switchMap((products) =>
-          this.bulkDownloadService.downloadItemsScript$(products),
+          this.bulkDownloadService.downloadScript$(products),
         ),
         map((req) => {
           FileSaver.saveAs(
@@ -73,7 +73,7 @@ export class QueueEffects {
         ),
         map((action) => action.payload),
         switchMap((products) =>
-          this.bulkDownloadService.downloadItemsScript$(products),
+          this.bulkDownloadService.downloadScript$(products),
         ),
         map((blob) =>
           FileSaver.saveAs(blob.body, `download-all-${this.currentDate()}.py`),

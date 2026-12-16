@@ -11,16 +11,16 @@
 
   <div class="doc-feedback-div">
     <div class="docs-div header-link">
-      @for (t of queueTabs; track t.id) {
+      @for (tab of queueTabs; track tab.id) {
         <button
           mat-flat-button
-          [color]="tab() === t.id ? 'primary' : 'secondary'"
-          (click)="tab.set(t.id)"
+          [color]="selectedTab() === tab.id ? 'primary' : 'secondary'"
+          (click)="selectedTab.set(tab.id)"
         >
-          @if (tab() === t.id) {
+          @if (selectedTab() === tab.id) {
             <mat-icon>check</mat-icon>
           }
-          {{ t.label }}
+          {{ tab.label }}
         </button>
       }
     </div>
@@ -82,7 +82,7 @@
   [class.dl-mat-dialog-content-warn]="hasDemWarning()"
   [class.dl-mat-dialog-content-warn-mobile]="hasDemWarning() && isMobile()"
 >
-  @if (tab() === 'downloads') {
+  @if (selectedTab() === 'downloads') {
     @if (areProducts()) {
       <cdk-virtual-scroll-viewport itemSize="50" class="queue-scroll-viewport">
         <mat-list
@@ -202,8 +202,7 @@
                 <span>
                   @if (product.bytes === 0) {
                     <span></span>
-                  }
-                  @if (product.bytes !== 0) {
+                  } @else {
                     <span>{{ product.bytes | readableSizeFromBytes }}</span>
                   }
                 </span>
@@ -245,7 +244,7 @@
         {{ 'YOUR_DOWNLOAD_QUEUE_IS_EMPTY' | translate }}
       </div>
     }
-  } @else if (tab() === 'harmony') {
+  } @else if (selectedTab() === 'harmony') {
     <app-harmony-jobs-queue />
 
     <div class="footer-margin"></div>
@@ -294,17 +293,17 @@
             [matTooltip]="'COPY_FILE_URLS_TO_CLIPBOARD' | translate"
             matTooltipPosition="above"
             [matMenuTriggerFor]="hasS3Products() ? urlTypeMenu : null"
-            (click)="!hasS3Products() && onCopyQueueURLs()"
+            (click)="!hasS3Products() && onCopyUrls()"
           >
             <mat-icon class="dl-copy-icon" fontIcon="file_copy"></mat-icon>
             <span>{{ (isMobile() ? 'URLS' : 'COPY_URLS') | translate }}</span>
           </button>
 
           <mat-menu #urlTypeMenu>
-            <button mat-menu-item (click)="onCopyQueueURLs()">
+            <button mat-menu-item (click)="onCopyUrls()">
               {{ 'DOWNLOAD_URLS' | translate }}
             </button>
-            <button mat-menu-item (click)="onCopyQueueURLs(true)">
+            <button mat-menu-item (click)="onCopyS3Urls()">
               {{ 'S3_URLS' | translate }}
             </button>
           </mat-menu>

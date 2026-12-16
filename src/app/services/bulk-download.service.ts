@@ -16,19 +16,15 @@ export class BulkDownloadService {
     return this.env.currentEnv.bulk_download;
   }
 
-  public downloadItemsScript$(
+  public downloadScript$(
     products: DownloadQueueItem[],
   ): Observable<HttpResponse<Blob>> {
     const productsStr = products
       .map((product) => product.downloadUrl)
       .join(',');
 
-    return this.downloadScript$(productsStr);
-  }
-
-  public downloadScript$(productsListStr: string) {
     const formData = new FormData();
-    formData.append('products', productsListStr);
+    formData.append('products', productsStr);
 
     return this.http.post<Blob>(this.url, formData, {
       responseType: 'blob' as 'json',
