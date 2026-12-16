@@ -1,9 +1,7 @@
 import { DatePipe } from '@angular/common';
 import { Component, input, computed, inject } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
 import { MatListModule } from '@angular/material/list';
 import { Store } from '@ngrx/store';
-import { map } from 'rxjs';
 
 import { HarmonyJobsQueueStore } from '@components/shared/harmony-jobs-queue/harmony-jobs-queue.store';
 import { DatasetChipComponent } from '@components/shared/product-customize-menu/gdal-customize-dialog/gdal-dataset-selector/dataset-info/dataset-chip/dataset-chip.component';
@@ -32,11 +30,13 @@ export class HarmonyJobComponent {
   harmonyStore = inject(HarmonyJobsQueueStore);
   private store$ = inject<Store<AppState>>(Store);
 
-  public queuedIds = toSignal(
-    this.store$
-      .select(queueStore.getQueuedProductIds)
-      .pipe(map((names) => new Set(names))),
-  );
+  public queuedIds = computed(() => {
+    const productIds = this.store$.selectSignal(
+      queueStore.getQueuedProductIds,
+    )();
+
+    return new Set(productIds);
+  });
 
   selectedJobId = computed(() => this.harmonyStore.selectedJobId());
   isExpired = computed(() => isHarmonyJobExpired(this.job()));
