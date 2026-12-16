@@ -16,9 +16,7 @@
               svgIcon="hyp3"
               [matBadge]="queuedCustomProducts.length"
               [matBadgeColor]="
-                this.queuedCustomProducts.length > 0
-                  ? this.accentPalette
-                  : this.primaryPalette
+                queuedCustomProducts.length > 0 ? accentPalette : primaryPalette
               "
               matBadgePosition="above after"
               matBadgeOverlap="true"
@@ -56,7 +54,7 @@
               aria-hidden="false"
               [matBadge]="numQueuedProducts"
               [matBadgeColor]="
-                numQueuedProducts > 0 ? this.accentPalette : this.primaryPalette
+                numQueuedProducts > 0 ? accentPalette : primaryPalette
               "
               matBadgePosition="above after"
               matBadgeOverlap="true"
@@ -184,7 +182,7 @@
               >
                 <mat-icon class="large-icon">account_circle</mat-icon>
                 <div class="text-under faint-text">
-                  {{ this.userAuth()?.id }}
+                  {{ userAuth()?.id }}
                 </div>
               </button>
             }
@@ -279,7 +277,7 @@
               mat-button
             >
               <mat-icon class="large-icon">account_circle</mat-icon>
-              <div class="text-under faint-text">{{ this.userAuth()?.id }}</div>
+              <div class="text-under faint-text">{{ userAuth()?.id }}</div>
             </button>
           }
         }
@@ -292,9 +290,7 @@
         [matTooltip]="'ON_DEMAND_QUEUE' | translate"
         svgIcon="hyp3"
         [matBadge]="queuedCustomProducts.length"
-        [matBadgeColor]="
-          numQueuedProducts > 0 ? this.accentPalette : this.primaryPalette
-        "
+        [matBadgeColor]="numQueuedProducts > 0 ? accentPalette : primaryPalette"
         matBadgePosition="above after"
         matBadgeOverlap="true"
         matBadgeSize="small"
@@ -319,9 +315,7 @@
         (click)="onOpenDownloadQueue()"
         class="mobile-icon-spacing"
         [matBadge]="numQueuedProducts"
-        [matBadgeColor]="
-          numQueuedProducts > 0 ? this.accentPalette : this.primaryPalette
-        "
+        [matBadgeColor]="numQueuedProducts > 0 ? accentPalette : primaryPalette"
         matBadgePosition="above after"
         matBadgeOverlap="true"
         matBadgeSize="small"
