@@ -1,10 +1,7 @@
-import { CdkDrag, CdkDragHandle } from '@angular/cdk/drag-drop';
 import { ScrollingModule, CdkScrollable } from '@angular/cdk/scrolling';
-import { NgClass, AsyncPipe } from '@angular/common';
+import { NgClass } from '@angular/common';
 import {
   Component,
-  OnInit,
-  OnDestroy,
   QueryList,
   ViewChildren,
   inject,
@@ -12,6 +9,7 @@ import {
   signal,
   computed,
 } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
 import { MatIconButton, MatButton } from '@angular/material/button';
 import {
   MatDialogRef,
@@ -28,14 +26,12 @@ import {
   MatListItemMeta,
 } from '@angular/material/list';
 import { MatMenuTrigger, MatMenu, MatMenuItem } from '@angular/material/menu';
-import { MatProgressBar } from '@angular/material/progress-bar';
 import { MatTooltip } from '@angular/material/tooltip';
 import { Store } from '@ngrx/store';
 import { TranslateModule } from '@ngx-translate/core';
 import { TruncateModule } from '@yellowspot/ng-truncate';
 import { ClipboardService } from 'ngx-clipboard';
-import { map, tap } from 'rxjs/operators';
-import { SubSink } from 'subsink';
+import { map } from 'rxjs/operators';
 import UAParser from 'ua-parser-js';
 
 import { CopyToClipboardComponent } from '@components/shared/copy-to-clipboard/copy-to-clipboard.component';
@@ -45,12 +41,10 @@ import {
   DownloadFileButtonComponent as DownloadFileButtonComponent_1,
 } from '@components/shared/download-file-button/download-file-button.component';
 import { HarmonyJobsQueueComponent } from '@components/shared/harmony-jobs-queue/harmony-jobs-queue.component';
-import { ResizedEvent, ResizedDirective } from '@directives/resized.directive';
 import { CMRProduct, AsfApiOutputFormat, Breakpoints } from '@models';
 import { FilterExtensionPipe } from '@pipes/filter-extension.pipe';
 import { ReadableSizeFromBytesPipe } from '@pipes/readable-size-from-bytes.pipe';
 import { NotificationService, ScreenSizeService } from '@services';
-import { DownloadService } from '@services/download.service';
 import { AppState } from '@store';
 import * as queueStore from '@store/queue';
 import * as userStore from '@store/user';
@@ -74,10 +68,6 @@ export interface QueueTab {
   styleUrls: ['./queue.component.scss'],
   imports: [
     MatDialogTitle,
-    CdkDrag,
-    CdkDragHandle,
-    ResizedDirective,
-    MatProgressBar,
     DocsModalComponent,
     MatIcon,
     HarmonyJobsQueueComponent,
@@ -100,7 +90,6 @@ export interface QueueTab {
     MatMenuTrigger,
     MatMenu,
     MatMenuItem,
-    AsyncPipe,
     TruncateModule,
     ReadableSizeFromBytesPipe,
     FilterExtensionPipe,
@@ -108,13 +97,12 @@ export interface QueueTab {
     ScrollingModule,
   ],
 })
-export class QueueComponent implements OnInit, OnDestroy {
+export class QueueComponent {
   private store$ = inject<Store<AppState>>(Store);
   private clipboardService = inject(ClipboardService);
   private dialogRef = inject<MatDialogRef<QueueComponent>>(MatDialogRef);
   private screenSize = inject(ScreenSizeService);
   private notificationService = inject(NotificationService);
-  private downloadService = inject(DownloadService);
 
   readonly queueTabs: readonly QueueTab[] = [
     { id: 'downloads', label: 'Downloads' },
@@ -128,26 +116,10 @@ export class QueueComponent implements OnInit, OnDestroy {
   @ViewChildren(DownloadFileButtonComponent)
   downloadButtons!: QueryList<DownloadFileButtonComponent>;
 
-  public breakpoint$ = this.screenSize.breakpoint$;
-  public breakpoints = Breakpoints;
-  public breakpoint: Breakpoints;
+  public breakpoint = toSignal(this.screenSize.breakpoint$);
+  isMobile = computed(() => this.breakpoint() === Breakpoints.MOBILE);
 
   public previousQueue: any[] | null = null;
-
-  public style: object = {};
-  public dlWidth = 1000;
-  public dlHeight = 1000;
-  public dlWidthMin = 715;
-
-  public selectedItems: selectedItems[] = [];
-  public allChecked = false;
-  public someChecked = false;
-
-  public dlQueueCount = 0;
-  public dlQueueNumProcessed = 0;
-  public dlDefaultChunkSize = 3;
-  public dlQueueProgress = 0;
-  public productList: DownloadFileButtonComponent[] = [];
 
   public isLoggedIn$ = this.store$
     .select(userStore.getIsUserLoggedIn)
@@ -208,41 +180,7 @@ export class QueueComponent implements OnInit, OnDestroy {
     return cmrProducts.filter((product) => !!product.metadata.s3URI).length;
   });
 
-  private subs = new SubSink();
-
-  ngOnInit() {
-    this.subs.add(
-      this.screenSize.breakpoint$.subscribe(
-        (breakpoint) => (this.breakpoint = breakpoint),
-      ),
-    );
-
-    this.subs.add(
-      this.store$.select(userStore.getUserProfile).subscribe((profile) => {
-        this.dlDefaultChunkSize = profile.defaultMaxConcurrentDownloads;
-      }),
-    );
-  }
-
-  private keepGoing(product: CMRProduct) {
-    const removedButton = this.downloadButtons.find(
-      (button) => button.product() === product,
-    );
-    if (removedButton?.dFile?.state !== 'DONE' && removedButton.dFile) {
-      removedButton.cancelDownload();
-      this.dlQueueNumProcessed--;
-      this.productList = this.productList?.filter(
-        (button) => button.product() !== product,
-      );
-      this.dlQueueCount--;
-      this.downloadContinue(product);
-    }
-  }
-
   public onRemoveItem(item: queueStore.DownloadQueueItem): void {
-    if (queueStore.isCMRProduct(item)) {
-      this.keepGoing(item);
-    }
     this.store$.dispatch(new queueStore.RemoveItem(item));
   }
 
@@ -332,21 +270,6 @@ export class QueueComponent implements OnInit, OnDestroy {
     this.store$.dispatch(new queueStore.DownloadMetadata(format));
   }
 
-  public toggleItemSelected(productId, downloadUrl) {
-    const idx = this.selectedItems.findIndex((o) => o.id === productId);
-    if (idx > -1) {
-      this.selectedItems.splice(idx, 1);
-    } else {
-      this.selectedItems.push({
-        id: productId,
-        url: downloadUrl,
-      });
-    }
-    if (this.selectedItems.length > 0) {
-      this.someChecked = true;
-    }
-  }
-
   public demWarning(products: CMRProduct[]) {
     if (!products) {
       return false;
@@ -370,44 +293,7 @@ export class QueueComponent implements OnInit, OnDestroy {
       .some((product) => product.dataset === 'JERS-1');
   }
 
-  public onResized(event: ResizedEvent) {
-    this.dlWidth = event.newRect.width;
-    this.dlHeight = event.newRect.height;
-  }
-
-  public async downloadAllFiles() {
-    this.downloadService.getDirectory(true).then(() => {
-      const buttons = this.downloadButtons
-        .toArray()
-        .filter((b) => !b?.dFile?.state);
-      for (const button of buttons.slice(0, 3)) {
-        const state = button?.dFile?.state;
-        if (!state) {
-          button.downloadFile(true);
-        }
-      }
-      this.productList = buttons;
-      this.dlQueueNumProcessed = 3;
-      this.dlQueueCount = this.productList.length;
-      this.dlDefaultChunkSize = this.dlDefaultChunkSize ?? 3;
-    });
-  }
-
-  public downloadContinue(_product?) {
-    this.dlQueueProgress = (this.dlQueueNumProcessed / this.dlQueueCount) * 100;
-    if (this.dlQueueNumProcessed < this.dlQueueCount) {
-      const button = this.productList[this.dlQueueNumProcessed++];
-      if (!button?.dFile?.state) {
-        button.downloadFile(true);
-      }
-    }
-  }
-
   onCloseDownloadQueue() {
     this.dialogRef.close();
-  }
-
-  ngOnDestroy() {
-    this.subs.unsubscribe();
   }
 }

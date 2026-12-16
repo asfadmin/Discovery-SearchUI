@@ -1,11 +1,4 @@
-<div
-  mat-dialog-title
-  cdkDrag
-  cdkDragHandle
-  cdkDragRootElement=".cdk-overlay-pane"
-  cdkDragBoundary=".cdk-global-overlay-wrapper"
-  (resized)="onResized($event)"
->
+<div mat-dialog-title>
   <div class="dl-title-group">
     <h1>
       {{ 'DOWNLOADS' | translate }}
@@ -14,11 +7,6 @@
       {{ products().length }} {{ 'FILES' | translate }},
       {{ totalSize() | readableSizeFromBytes }}
     </div>
-    <mat-progress-bar
-      class="global-progress"
-      mode="determinate"
-      [value]="dlQueueProgress"
-    ></mat-progress-bar>
   </div>
 
   <div class="doc-feedback-div">
@@ -36,10 +24,7 @@
         </button>
       }
     </div>
-    <div
-      class="docs-div header-link"
-      [class.header-link-mobile]="breakpoint === breakpoints.MOBILE"
-    >
+    <div class="docs-div header-link" [class.header-link-mobile]="isMobile()">
       <app-docs-modal
         class="text-link"
         text="DOCS"
@@ -50,7 +35,7 @@
 
     <div
       class="feedback-div header-link"
-      [class.header-link-mobile]="breakpoint === breakpoints.MOBILE"
+      [class.header-link-mobile]="isMobile()"
     >
       <a href="javascript:feedback.showForm();" onfocus="this.blur()">
         <mat-icon>comment</mat-icon> {{ 'FEEDBACK' | translate }}</a
@@ -95,9 +80,7 @@
 <mat-dialog-content
   class="dl-mat-dialog-content"
   [class.dl-mat-dialog-content-warn]="hasDemWarning()"
-  [class.dl-mat-dialog-content-warn-mobile]="
-    hasDemWarning() && breakpoint === breakpoints.MOBILE
-  "
+  [class.dl-mat-dialog-content-warn-mobile]="hasDemWarning() && isMobile()"
 >
   @if (tab() === 'downloads') {
     @if (areProducts()) {
@@ -114,7 +97,7 @@
                 matListItemTitle
                 class="item-content"
                 [ngClass]="{
-                  'dl-list-item-mobile': breakpoint === breakpoints.MOBILE,
+                  'dl-list-item-mobile': isMobile(),
                 }"
               >
                 @if (
@@ -122,16 +105,13 @@
                   as fileName
                 ) {
                   <b>
-                    @if (breakpoint !== breakpoints.MOBILE) {
-                      <span>{{ fileName | truncate: 50 }}</span>
-                    }
-                    @if (breakpoint === breakpoints.MOBILE) {
+                    @if (isMobile()) {
                       <span>{{ fileName | truncate: 10 }}</span>
                     }
-                    @if (
-                      fileName.length >
-                      (breakpoint !== breakpoints.MOBILE ? 50 : 10)
-                    ) {
+                    @if (!isMobile()) {
+                      <span>{{ fileName | truncate: 50 }}</span>
+                    }
+                    @if (fileName.length > (!isMobile() ? 50 : 10)) {
                       @if (
                         product.dataset === 'Sentinel-1D' ||
                         product.dataset === 'Sentinel-1C' ||
@@ -161,9 +141,9 @@
               <div
                 matListItemLine
                 [ngClass]="{
-                  'dl-list-item-mobile': breakpoint === breakpoints.MOBILE,
-                  'product-display-mobile': breakpoint === breakpoints.MOBILE,
-                  'product-display': breakpoint !== breakpoints.MOBILE,
+                  'dl-list-item-mobile': isMobile(),
+                  'product-display-mobile': isMobile(),
+                  'product-display': isMobile(),
                 }"
               >
                 {{ product.productTypeDisplay }}
@@ -187,9 +167,7 @@
                 class="download-button"
                 [attr.id]="'dlq_' + product.id"
                 [product]="product"
-                (productDownloaded)="downloadContinue($event)"
-                (downloadCancelled)="downloadContinue($event)"
-                [useNewDownload]="true"
+                [useNewDownload]="false"
                 matListItemMeta
               >
               </app-download-file-button>
@@ -209,15 +187,14 @@
                 matListItemTitle
                 class="item-content"
                 [ngClass]="{
-                  'dl-list-item-mobile': breakpoint === breakpoints.MOBILE,
+                  'dl-list-item-mobile': isMobile(),
                 }"
               >
                 @let fileName = product.name;
                 <b>
-                  @if (breakpoint !== breakpoints.MOBILE) {
+                  @if (!isMobile()) {
                     <span>{{ fileName | truncate: 50 }}</span>
-                  }
-                  @if (breakpoint === breakpoints.MOBILE) {
+                  } @else {
                     <span>{{ fileName | truncate: 10 }}</span>
                   }
                 </b>
@@ -234,9 +211,9 @@
               <div
                 matListItemLine
                 [ngClass]="{
-                  'dl-list-item-mobile': breakpoint === breakpoints.MOBILE,
-                  'product-display-mobile': breakpoint === breakpoints.MOBILE,
-                  'product-display': breakpoint !== breakpoints.MOBILE,
+                  'dl-list-item-mobile': isMobile(),
+                  'product-display-mobile': isMobile(),
+                  'product-display': isMobile(),
                 }"
               ></div>
 
@@ -276,38 +253,56 @@
 </mat-dialog-content>
 
 <mat-dialog-actions class="dl-mat-dialog-actions">
-  @if (breakpoint$ | async; as breakpoint) {
-    <div class="fx-row dl-card-actions">
-      @if (products()) {
-        <div class="dl-clear-button btn-primary">
-          @if (previousQueue === null) {
-            <button (click)="onClearQueue(products())" mat-button>
-              <mat-icon class="dl-action-icon">delete</mat-icon>
-              @if (breakpoint > breakpoints.MOBILE && dlWidth >= dlWidthMin) {
-                <span>{{ 'CLEAR' | translate }}</span>
+  <div class="fx-row dl-card-actions">
+    @if (products()) {
+      <div class="dl-clear-button btn-primary">
+        @if (previousQueue === null) {
+          <button (click)="onClearQueue(products())" mat-button>
+            <mat-icon class="dl-action-icon">delete</mat-icon>
+            @if (!isMobile()) {
+              <span>{{ 'CLEAR' | translate }}</span>
+            }
+          </button>
+        }
+        @if (previousQueue !== null) {
+          <button (click)="onRestoreQueue(previousQueue)" mat-button>
+            <mat-icon class="dl-action-icon">undo</mat-icon>
+            <span>{{ 'RESTORE' | translate }}</span>
+          </button>
+        }
+      </div>
+
+      <ng-container>
+        @if (areProducts()) {
+          <div class="dl-download-buttons">
+            <button
+              (click)="onCopyQueueFileId(products())"
+              mat-button
+              [disabled]="!areProducts()"
+              class="btn-primary"
+              [class.button-clipboard-mobile]="isMobile()"
+              [matTooltip]="'COPY_FILE_ID_TO_CLIPBOARD' | translate"
+              [matTooltipPosition]="'above'"
+            >
+              <mat-icon
+                style="margin-left: 5px"
+                fontIcon="file_copy"
+              ></mat-icon>
+              &nbsp;
+              @if (!isMobile()) {
+                <span>{{ 'COPY_FILE_IDS' | translate }}</span>
+              } @else {
+                {{ 'IDS' | translate }}
               }
             </button>
-          }
-          @if (previousQueue !== null) {
-            <button (click)="onRestoreQueue(previousQueue)" mat-button>
-              <mat-icon class="dl-action-icon">undo</mat-icon>
-              <span>{{ 'RESTORE' | translate }}</span>
-            </button>
-          }
-        </div>
-
-        <ng-container>
-          @if (areProducts()) {
-            <div class="dl-download-buttons">
+            @if (numberOfS3Products() === 0) {
               <button
-                (click)="onCopyQueueFileId(products())"
+                (click)="onCopyQueueURLs(products())"
                 mat-button
                 [disabled]="!areProducts()"
                 class="btn-primary"
-                [class.button-clipboard-mobile]="
-                  breakpoint === breakpoints.MOBILE || dlWidth < dlWidthMin
-                "
-                [matTooltip]="'COPY_FILE_ID_TO_CLIPBOARD' | translate"
+                [class.button-clipboard-mobile]="isMobile()"
+                [matTooltip]="'COPY_FILE_URLS_TO_CLIPBOARD' | translate"
                 [matTooltipPosition]="'above'"
               >
                 <mat-icon
@@ -315,179 +310,139 @@
                   fontIcon="file_copy"
                 ></mat-icon>
                 &nbsp;
-                @if (breakpoint > breakpoints.MOBILE && dlWidth >= dlWidthMin) {
-                  <span>{{ 'COPY_FILE_IDS' | translate }}</span>
-                } @else {
-                  {{ 'IDS' | translate }}
-                }
+                <span>
+                  @if (!isMobile()) {
+                    {{ 'COPY_URLS' | translate }}
+                  } @else {
+                    {{ 'URLS' | translate }}
+                  }
+                </span>
               </button>
-              @if (numberOfS3Products() === 0) {
-                <button
-                  (click)="onCopyQueueURLs(products())"
-                  mat-button
-                  [disabled]="!areProducts()"
-                  class="btn-primary"
-                  [class.button-clipboard-mobile]="
-                    breakpoint === breakpoints.MOBILE || dlWidth < dlWidthMin
-                  "
-                  [matTooltip]="'COPY_FILE_URLS_TO_CLIPBOARD' | translate"
-                  [matTooltipPosition]="'above'"
-                >
-                  <mat-icon
-                    style="margin-left: 5px"
-                    fontIcon="file_copy"
-                  ></mat-icon>
-                  &nbsp;
-                  <span>
-                    @if (
-                      breakpoint > breakpoints.MOBILE && dlWidth >= dlWidthMin
-                    ) {
-                      {{ 'COPY_URLS' | translate }}
-                    } @else {
-                      {{ 'URLS' | translate }}
-                    }
-                  </span>
-                </button>
+            }
+            @if (numberOfS3Products() > 0) {
+              <button
+                [matMenuTriggerFor]="urlTypeMenu"
+                mat-button
+                [disabled]="!areProducts()"
+                class="btn-primary"
+                [class.button-clipboard-mobile]="isMobile()"
+                [matTooltip]="'COPY_FILE_URLS_TO_CLIPBOARD' | translate"
+                [matTooltipPosition]="'above'"
+              >
+                <mat-icon
+                  style="margin-left: 5px"
+                  fontIcon="file_copy"
+                ></mat-icon>
+                &nbsp;
+                <span>
+                  @if (!isMobile()) {
+                    {{ 'COPY_URLS' | translate }}
+                  } @else {
+                    {{ 'URLS' | translate }}
+                  }
+                </span>
+              </button>
+            }
+            <mat-menu #urlTypeMenu>
+              <button mat-menu-item (click)="onCopyQueueURLs(products())">
+                {{ 'DOWNLOAD_URLS' | translate }}
+              </button>
+              <button mat-menu-item (click)="onCopyQueueURLs(products(), true)">
+                {{ 'S3_URLS' | translate }}
+              </button>
+            </mat-menu>
+            @if (!isMobile()) {
+              @if (hasOnDemandProducts()) {
+                <span class="on-demand-warning">
+                  {{ 'On Demand products in queue - limited export options' }}
+                </span>
               }
-              @if (numberOfS3Products() > 0) {
-                <button
-                  [matMenuTriggerFor]="urlTypeMenu"
-                  mat-button
-                  [disabled]="!areProducts()"
-                  class="btn-primary"
-                  [class.button-clipboard-mobile]="
-                    breakpoint === breakpoints.MOBILE || dlWidth < dlWidthMin
-                  "
-                  [matTooltip]="'COPY_FILE_URLS_TO_CLIPBOARD' | translate"
-                  [matTooltipPosition]="'above'"
-                >
-                  <mat-icon
-                    style="margin-left: 5px"
-                    fontIcon="file_copy"
-                  ></mat-icon>
-                  &nbsp;
-                  <span>
-                    @if (
-                      breakpoint > breakpoints.MOBILE && dlWidth >= dlWidthMin
-                    ) {
-                      {{ 'COPY_URLS' | translate }}
-                    } @else {
-                      {{ 'URLS' | translate }}
-                    }
-                  </span>
-                </button>
-              }
-              <mat-menu #urlTypeMenu>
-                <button mat-menu-item (click)="onCopyQueueURLs(products())">
-                  {{ 'DOWNLOAD_URLS' | translate }}
-                </button>
+              <button
+                mat-flat-button
+                color="primary"
+                [matMenuTriggerFor]="dataMenu"
+                [disabled]="!areProducts()"
+                class="btn-primary"
+                style="margin-left: 15px"
+              >
+                {{ 'DATA_DOWNLOAD' | translate }}
+                <mat-icon>arrow_drop_up</mat-icon>
+              </button>
+              <button
+                mat-flat-button
+                color="primary"
+                [matMenuTriggerFor]="metadataMenu"
+                [disabled]="!areProducts()"
+                class="btn-primary"
+              >
+                {{ 'METADATA_DOWNLOAD' | translate }}
+                <mat-icon>arrow_drop_up</mat-icon>
+              </button>
+            } @else {
+              <button
+                mat-flat-button
+                [matMenuTriggerFor]="typesMenu"
+                style="padding: 0 0 0 5px; margin-left: 15px"
+              >
+                {{ 'DOWNLOADS' | translate }}
+                <mat-icon>arrow_drop_up</mat-icon>
+              </button>
+              <mat-menu #typesMenu="matMenu">
                 <button
                   mat-menu-item
-                  (click)="onCopyQueueURLs(products(), true)"
-                >
-                  {{ 'S3_URLS' | translate }}
-                </button>
-              </mat-menu>
-              @if (breakpoint > breakpoints.MOBILE && dlWidth >= dlWidthMin) {
-                @if (hasOnDemandProducts()) {
-                  <span class="on-demand-warning">
-                    {{ 'On Demand products in queue - limited export options' }}
-                  </span>
-                }
-                <button
-                  mat-flat-button
-                  color="primary"
                   [matMenuTriggerFor]="dataMenu"
                   [disabled]="!areProducts()"
                   class="btn-primary"
-                  style="margin-left: 15px"
                 >
-                  {{ 'DATA_DOWNLOAD' | translate }}
-                  <mat-icon>arrow_drop_up</mat-icon>
+                  {{ 'DATA' | translate }}
                 </button>
                 <button
-                  mat-flat-button
-                  color="primary"
+                  mat-menu-item
                   [matMenuTriggerFor]="metadataMenu"
-                  [disabled]="!areProducts()"
                   class="btn-primary"
                 >
-                  {{ 'METADATA_DOWNLOAD' | translate }}
-                  <mat-icon>arrow_drop_up</mat-icon>
-                </button>
-              }
-              @if (breakpoint === breakpoints.MOBILE || dlWidth < dlWidthMin) {
-                <button
-                  mat-flat-button
-                  [matMenuTriggerFor]="typesMenu"
-                  style="padding: 0 0 0 5px; margin-left: 15px"
-                >
-                  {{ 'DOWNLOADS' | translate }}
-                  <mat-icon>arrow_drop_up</mat-icon>
-                </button>
-                <mat-menu #typesMenu="matMenu">
-                  <button
-                    mat-menu-item
-                    [matMenuTriggerFor]="dataMenu"
-                    [disabled]="!areProducts()"
-                    class="btn-primary"
-                  >
-                    {{ 'DATA' | translate }}
-                  </button>
-                  <button
-                    mat-menu-item
-                    [matMenuTriggerFor]="metadataMenu"
-                    class="btn-primary"
-                  >
-                    {{ 'METADATA' | translate }}
-                  </button>
-                </mat-menu>
-              }
-              <mat-menu #dataMenu="matMenu" yPosition="above">
-                <!-- TODO: Reenable when CORS figured out for data -->
-                <!-- <app-download-all
-                  (dlAllEvent)="downloadAllFiles()"
-                  [disabled]="!(isLoggedIn$ | async)"
-                >
-                </app-download-all> -->
-                <button mat-menu-item (click)="onMakeDownloadScript()">
-                  {{ 'DOWNLOAD_PYTHON_SCRIPT_PY' | translate }}
-                </button>
-                <button
-                  mat-menu-item
-                  [disabled]="hasOnDemandProducts()"
-                  (click)="onMetalinkDownload()"
-                >
-                  {{ 'METADATA_METALINK' | translate }}
+                  {{ 'METADATA' | translate }}
                 </button>
               </mat-menu>
-              <mat-menu #metadataMenu="matMenu" yPosition="above">
-                <button
-                  mat-menu-item
-                  [disabled]="hasOnDemandProducts()"
-                  (click)="onCsvDownload()"
-                >
-                  {{ 'METADATA_CSV' | translate }}
-                </button>
-                <button
-                  mat-menu-item
-                  [disabled]="hasOnDemandProducts()"
-                  (click)="onKmlDownload()"
-                >
-                  {{ 'METADATA_KML' | translate }}
-                </button>
-                <button
-                  mat-menu-item
-                  [disabled]="hasOnDemandProducts()"
-                  (click)="onGeojsonDownload()"
-                >
-                  {{ 'METADATA_GEOJSON' | translate }}
-                </button>
-              </mat-menu>
-            </div>
-          }
-        </ng-container>
-      }
-    </div>
-  }
+            }
+            <mat-menu #dataMenu="matMenu" yPosition="above">
+              <button mat-menu-item (click)="onMakeDownloadScript()">
+                {{ 'DOWNLOAD_PYTHON_SCRIPT_PY' | translate }}
+              </button>
+              <button
+                mat-menu-item
+                [disabled]="hasOnDemandProducts()"
+                (click)="onMetalinkDownload()"
+              >
+                {{ 'METADATA_METALINK' | translate }}
+              </button>
+            </mat-menu>
+            <mat-menu #metadataMenu="matMenu" yPosition="above">
+              <button
+                mat-menu-item
+                [disabled]="hasOnDemandProducts()"
+                (click)="onCsvDownload()"
+              >
+                {{ 'METADATA_CSV' | translate }}
+              </button>
+              <button
+                mat-menu-item
+                [disabled]="hasOnDemandProducts()"
+                (click)="onKmlDownload()"
+              >
+                {{ 'METADATA_KML' | translate }}
+              </button>
+              <button
+                mat-menu-item
+                [disabled]="hasOnDemandProducts()"
+                (click)="onGeojsonDownload()"
+              >
+                {{ 'METADATA_GEOJSON' | translate }}
+              </button>
+            </mat-menu>
+          </div>
+        }
+      </ng-container>
+    }
+  </div>
 </mat-dialog-actions>
