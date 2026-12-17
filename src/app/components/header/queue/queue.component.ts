@@ -1,8 +1,7 @@
 import { ScrollingModule, CdkScrollable } from '@angular/cdk/scrolling';
-import { NgClass } from '@angular/common';
 import { Component, inject, signal, computed } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { MatIconButton, MatButton } from '@angular/material/button';
+import { MatButton } from '@angular/material/button';
 import {
   MatDialogRef,
   MatDialogTitle,
@@ -10,13 +9,6 @@ import {
   MatDialogActions,
 } from '@angular/material/dialog';
 import { MatIcon } from '@angular/material/icon';
-import {
-  MatList,
-  MatListItem,
-  MatListItemTitle,
-  MatListItemLine,
-  MatListItemMeta,
-} from '@angular/material/list';
 import { MatMenuTrigger, MatMenu, MatMenuItem } from '@angular/material/menu';
 import { MatTooltip } from '@angular/material/tooltip';
 import { Store } from '@ngrx/store';
@@ -24,16 +16,15 @@ import { TranslateModule } from '@ngx-translate/core';
 import { TruncateModule } from '@yellowspot/ng-truncate';
 import { ClipboardService } from 'ngx-clipboard';
 
-import { CopyToClipboardComponent } from '@components/shared/copy-to-clipboard/copy-to-clipboard.component';
 import { DocsModalComponent } from '@components/shared/docs-modal/docs-modal.component';
-import { DownloadFileButtonComponent } from '@components/shared/download-file-button/download-file-button.component';
 import { HarmonyJobsQueueComponent } from '@components/shared/harmony-jobs-queue/harmony-jobs-queue.component';
 import { AsfApiOutputFormat, Breakpoints } from '@models';
-import { FilterExtensionPipe } from '@pipes/filter-extension.pipe';
 import { ReadableSizeFromBytesPipe } from '@pipes/readable-size-from-bytes.pipe';
 import { NotificationService, ScreenSizeService } from '@services';
 import { AppState } from '@store';
 import * as queueStore from '@store/queue';
+
+import { DownloadQueueFilesComponent } from './download-queue-files/download-queue-files.component';
 
 export interface selectedItems {
   id: string;
@@ -64,16 +55,7 @@ interface DownloadAction {
 
     CdkScrollable,
     MatDialogContent,
-    MatList,
 
-    MatListItem,
-    MatListItemTitle,
-    NgClass,
-    MatListItemLine,
-    CopyToClipboardComponent,
-    MatListItemMeta,
-    DownloadFileButtonComponent,
-    MatIconButton,
     MatTooltip,
     MatDialogActions,
     MatButton,
@@ -82,9 +64,10 @@ interface DownloadAction {
     MatMenuItem,
     TruncateModule,
     ReadableSizeFromBytesPipe,
-    FilterExtensionPipe,
     TranslateModule,
     ScrollingModule,
+
+    DownloadQueueFilesComponent,
   ],
 })
 export class QueueComponent {
@@ -107,7 +90,6 @@ export class QueueComponent {
   products = this.store$.selectSignal(queueStore.getQueuedProducts);
   previousProducts = signal<queueStore.DownloadQueueItem[] | null>(null);
 
-  isCmrProduct = queueStore.isCMRProduct;
   cmrProducts = computed(() => this.products().filter(queueStore.isCMRProduct));
   areProducts = computed(() => this.products().length > 0);
 
