@@ -28,5 +28,5 @@
 </mat-list-item>
 
 @if (selectedJobId() === job().jobID) {
-  <app-harmony-job-detail [job]="job()" />
+  <app-harmony-job-detail [job]="job()" [queuedIds]="queuedIds()" />
 }

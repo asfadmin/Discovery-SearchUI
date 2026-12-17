@@ -622,6 +622,7 @@
   "ON_DEMAND_ACCESS_DESCRIPTION": "Gracias por su interés en el servicio de procesamiento On Demand de ASF. Este servicio permite a los usuarios enviar adquisiciones de Sentinel-1 para su conversión en productos listos para análisis, incluidos SAR con Corrección Radiométrica del Terreno (RTC) y SAR Interferométrico (InSAR). Los productos se generan utilizando HyP3, la plataforma de procesamiento en la nube de ASF. Los productos finales pueden descargarse para su uso en una variedad de flujos de trabajo de análisis. Estos servicios se proporcionan sin costo para el usuario y cualquier persona puede solicitar acceso. Para garantizar que el procesamiento se distribuya de manera equitativa entre la comunidad de usuarios, cada usuario solo puede registrar una cuenta de Earthdata Login para utilizar el servicio On Demand de ASF.",
   "ON_DEMAND_HYP3_DOCS": "Documentos On Demand (HyP3)",
   "ON_DEMAND_HYP3_DOCUMENTATION": "Documentación On Demand (HyP3)",
+  "ON_DEMAND_LIMITED_EXPORT": "On Demand products in queue - limited export options",
   "ON_DEMAND_PRODUCTS": "Productos On Demand",
   "ON_DEMAND_QUEUE": "Lista de On Demand",
   "ON_DEMAND_SEARCH": "Búsqueda On Demand",

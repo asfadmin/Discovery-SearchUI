@@ -284,8 +284,9 @@ export class ScenesListComponent
     ]).pipe(
       debounceTime(0),
       map(([queueProducts, searchScenes]) => {
-        const queuedProductGroups: Record<string, string[]> =
-          queueProducts.reduce((total, product) => {
+        const queuedProductGroups: Record<string, string[]> = queueProducts
+          .filter(queueStore.isCMRProduct)
+          .reduce((total, product) => {
             const groupCriteria = this.getGroupCriteria(product);
             const scene = total[groupCriteria] || [];
 
