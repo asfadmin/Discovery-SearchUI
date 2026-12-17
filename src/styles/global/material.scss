@@ -198,6 +198,14 @@ button,
   }
 }
 
+.mat-mdc-menu-panel.layer-selector {
+  .selected-layer {
+    @include themify_non_host($themes) {
+      background-color: themed('dark-focused');
+    }
+  }
+}
+
 // Fix for Angular Material 20 MDC badges to ensure they remain circular
 .mat-badge-content {
   border-radius: 30% !important;

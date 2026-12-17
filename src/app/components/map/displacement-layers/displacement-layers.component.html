@@ -6,7 +6,7 @@
       [checked]="this.displacementOverview === DispLayerTypes.VELOCITY"
       (change)="onToggleVelocityLayerDisplay($event.checked)"
     >
-      <div class="selector-text">{{ 'VELOCITY' | translate }} 2016-2024</div>
+      <div class="selector-text">{{ 'VELOCITY' | translate }} 2016-2026</div>
     </mat-checkbox>
     <div class="velocity-help-icon">
       <app-docs-modal
@@ -46,6 +46,15 @@
           </mat-slider>
         </div>
       </div>
+    }
+
+    @if (mapView() === MapViewTypes.EQUATORIAL) {
+      <mat-checkbox
+        [checked]="mapLayerType() === MapLayerTypes.SHADED_RELIEF"
+        (change)="onToggleShadedReliefLayer($event.checked)"
+      >
+        <div class="selector-text">{{ 'SHADED_RELIEF' | translate }}</div>
+      </mat-checkbox>
     }
 
     <div class="footer">

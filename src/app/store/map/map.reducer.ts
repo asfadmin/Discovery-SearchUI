@@ -54,6 +54,13 @@ export function mapReducer(state = initState, action: MapActions): MapState {
       };
     }
 
+    case MapActionType.SET_SHADED_RELIEF_VIEW: {
+      return {
+        ...state,
+        layerType: models.MapLayerTypes.SHADED_RELIEF,
+      };
+    }
+
     case MapActionType.SET_MAP_DRAW_MODE: {
       return {
         ...state,
