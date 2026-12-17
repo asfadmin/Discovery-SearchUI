@@ -30,12 +30,12 @@ export class HarmonyJobComponent {
   harmonyStore = inject(HarmonyJobsQueueStore);
   private store$ = inject<Store<AppState>>(Store);
 
-  public queuedIds = computed(() => {
-    const productIds = this.store$.selectSignal(
-      queueStore.getQueuedProductIds,
-    )();
+  private queuedProductIds = this.store$.selectSignal(
+    queueStore.getQueuedProductIds,
+  );
 
-    return new Set(productIds);
+  public queuedIds = computed(() => {
+    return new Set(this.queuedProductIds());
   });
 
   selectedJobId = computed(() => this.harmonyStore.selectedJobId());
