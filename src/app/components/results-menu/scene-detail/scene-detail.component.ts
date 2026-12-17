@@ -102,6 +102,10 @@ export class SceneDetailComponent implements OnInit, OnDestroy {
     const crid = Number(scene?.metadata?.nisar?.crid?.replace(/\D/g, '') ?? '');
 
     if (crid >= validated.firstCrid) {
+      // TODO: Fix this when we get a actual validated SME2 crid
+      if (scene?.metadata?.productType === 'SME2') {
+        return provisional;
+      }
       return validated;
     }
     if (crid >= provisional.firstCrid) {
