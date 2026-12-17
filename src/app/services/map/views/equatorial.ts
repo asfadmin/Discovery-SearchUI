@@ -9,12 +9,17 @@ import * as models from '@models';
 
 import { MapView, Projection } from './map-view';
 
-function equatorialView(url: string): MapView {
+function equatorialView(
+  url: string,
+  tileSize = 512,
+  maxZoom?: number,
+): MapView {
   const projection = new Projection('EPSG:3857');
   const source = new ImageTile({
     url,
     wrapX: models.mapOptions.wrapX,
-    tileSize: [512, 512],
+    tileSize: [tileSize, tileSize],
+    maxZoom,
   });
 
   const layer = new TileLayer({ source });
@@ -106,5 +111,15 @@ export function equatorialStreet(): MapView {
 
   return equatorialView(
     `https://api.mapbox.com/${style}/tiles/{z}/{x}/{y}?access_token=${models.mapboxToken}`,
+  );
+}
+
+export function equatorialShadedRelief(): MapView {
+  const layer = 'ASTER_GDEM_Greyscale_Shaded_Relief';
+
+  return equatorialView(
+    `https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/${layer}/default/GoogleMapsCompatible_Level12/{z}/{y}/{x}.jpeg`,
+    256,
+    12,
   );
 }
