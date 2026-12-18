@@ -24,6 +24,7 @@ import { NotificationService, ScreenSizeService } from '@services';
 import { AppState } from '@store';
 import * as queueStore from '@store/queue';
 
+import { DownloadQueueClearComponent } from './download-queue-clear/download-queue-clear.component';
 import { DownloadQueueFilesComponent } from './download-queue-files/download-queue-files.component';
 
 export interface selectedItems {
@@ -68,6 +69,7 @@ interface DownloadAction {
     ScrollingModule,
 
     DownloadQueueFilesComponent,
+    DownloadQueueClearComponent,
   ],
 })
 export class QueueComponent {
@@ -185,15 +187,11 @@ export class QueueComponent {
   }
 
   public onClearQueue(): void {
-    this.previousProducts.set(this.products());
-
     this.store$.dispatch(new queueStore.ClearQueue());
   }
 
-  public onRestoreQueue(): void {
-    const previous = this.previousProducts();
+  public onRestoreQueue(previous: queueStore.DownloadQueueItem[]): void {
     this.store$.dispatch(new queueStore.AddItems(previous));
-    this.previousProducts.set(null);
   }
 
   public onCopyQueueFileId(): void {

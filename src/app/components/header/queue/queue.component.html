@@ -97,21 +97,11 @@
 
 <mat-dialog-actions class="dl-mat-dialog-actions">
   <div class="fx-row dl-card-actions">
-    <div class="dl-clear-button btn-primary">
-      @if (previousProducts() === null) {
-        <button (click)="onClearQueue()" mat-button>
-          <mat-icon class="dl-action-icon">delete</mat-icon>
-          @if (!isMobile()) {
-            <span>{{ 'CLEAR' | translate }}</span>
-          }
-        </button>
-      } @else {
-        <button (click)="onRestoreQueue()" mat-button>
-          <mat-icon class="dl-action-icon">undo</mat-icon>
-          <span>{{ 'RESTORE' | translate }}</span>
-        </button>
-      }
-    </div>
+    <app-download-queue-clear
+      [products]="products()"
+      (clear)="onClearQueue()"
+      (restore)="onRestoreQueue($event)"
+    />
 
     @if (areProducts()) {
       <div class="dl-download-buttons">
