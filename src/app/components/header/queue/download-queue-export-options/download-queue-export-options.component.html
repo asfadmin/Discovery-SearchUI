@@ -1,0 +1,98 @@
+<div>
+  <button
+    mat-button
+    [matTooltip]="'COPY_FILE_ID_TO_CLIPBOARD' | translate"
+    matTooltipPosition="above"
+    (click)="onCopyQueueFileId()"
+  >
+    <mat-icon fontIcon="file_copy"></mat-icon>
+    <span>{{ (isMobile() ? 'IDS' : 'COPY_FILE_IDS') | translate }}</span>
+  </button>
+
+  <button
+    mat-button
+    [matTooltip]="'COPY_FILE_URLS_TO_CLIPBOARD' | translate"
+    matTooltipPosition="above"
+    [matMenuTriggerFor]="hasS3Products() ? urlTypeMenu : null"
+    (click)="!hasS3Products() && onCopyUrls()"
+  >
+    <mat-icon fontIcon="file_copy"></mat-icon>
+    <span>{{ (isMobile() ? 'URLS' : 'COPY_URLS') | translate }}</span>
+  </button>
+
+  <mat-menu #urlTypeMenu>
+    <button mat-menu-item (click)="onCopyUrls()">
+      {{ 'DOWNLOAD_URLS' | translate }}
+    </button>
+    <button mat-menu-item (click)="onCopyS3Urls()">
+      {{ 'S3_URLS' | translate }}
+    </button>
+  </mat-menu>
+
+  @if (!isMobile()) {
+    @if (hasOnDemandProducts()) {
+      <span class="on-demand-warning">
+        {{ 'ON_DEMAND_LIMITED_EXPORT' | translate }}
+      </span>
+    }
+    <button
+      mat-flat-button
+      color="primary"
+      [matMenuTriggerFor]="dataMenu"
+    >
+      {{ 'DATA_DOWNLOAD' | translate }}
+      <mat-icon>arrow_drop_up</mat-icon>
+    </button>
+    <button
+      mat-flat-button
+      color="primary"
+      [matMenuTriggerFor]="metadataMenu"
+    >
+      {{ 'METADATA_DOWNLOAD' | translate }}
+      <mat-icon>arrow_drop_up</mat-icon>
+    </button>
+  } @else {
+    <button
+      mat-flat-button
+      [matMenuTriggerFor]="typesMenu"
+    >
+      {{ 'DOWNLOADS' | translate }}
+      <mat-icon>arrow_drop_up</mat-icon>
+    </button>
+    <mat-menu #typesMenu="matMenu">
+      <button mat-menu-item [matMenuTriggerFor]="dataMenu">
+        {{ 'DATA' | translate }}
+      </button>
+      <button
+        mat-menu-item
+        [matMenuTriggerFor]="metadataMenu"
+      >
+        {{ 'METADATA' | translate }}
+      </button>
+    </mat-menu>
+  }
+
+  <mat-menu #dataMenu="matMenu" yPosition="above">
+    @for (action of dataActions; track action.label) {
+      <button
+        mat-menu-item
+        [disabled]="action.blockedByOnDemand && hasOnDemandProducts()"
+        (click)="onDownload(action)"
+      >
+        {{ action.label | translate }}
+      </button>
+    }
+  </mat-menu>
+
+  <mat-menu #metadataMenu="matMenu" yPosition="above">
+    @for (action of metadataActions; track action.label) {
+      <button
+        mat-menu-item
+        [disabled]="action.blockedByOnDemand && hasOnDemandProducts()"
+        (click)="onDownload(action)"
+      >
+        {{ action.label | translate }}
+      </button>
+    }
+  </mat-menu>
+</div>
