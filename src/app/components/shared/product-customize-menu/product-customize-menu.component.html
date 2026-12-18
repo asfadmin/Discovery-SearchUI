@@ -1,0 +1,21 @@
+<button
+  [matTooltip]="'CUSTOMIZE_PRODUCT' | translate"
+  [attr.aria-label]="'CUSTOMIZE_PRODUCT' | translate"
+  [matMenuTriggerFor]="menu"
+  matIconButton
+>
+  <mat-icon fontIcon="transform"></mat-icon>
+</button>
+<mat-menu #menu="matMenu">
+  <button mat-menu-item (click)="openGDAL()">
+    {{ 'CUSTOMIZE_WITH_GDAL' | translate }}
+  </button>
+  <button
+    mat-menu-item
+    (click)="openHarmony()"
+    [disabled]="!token()"
+    [matTooltip]="(token() ? null : 'LOGIN_TO_USE_THIS_FEATURE') | translate"
+  >
+    {{ 'CUSTOMIZE_WITH_HARMONY' | translate }}
+  </button>
+</mat-menu>

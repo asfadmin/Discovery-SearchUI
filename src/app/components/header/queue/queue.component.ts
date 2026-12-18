@@ -9,6 +9,7 @@ import {
   ViewChildren,
   inject,
   input,
+  signal,
 } from '@angular/core';
 import { MatIconButton, MatButton } from '@angular/material/button';
 import {
@@ -42,6 +43,7 @@ import {
   DownloadFileButtonComponent,
   DownloadFileButtonComponent as DownloadFileButtonComponent_1,
 } from '@components/shared/download-file-button/download-file-button.component';
+import { HarmonyJobsQueueComponent } from '@components/shared/harmony-jobs-queue/harmony-jobs-queue.component';
 import { ResizedEvent, ResizedDirective } from '@directives/resized.directive';
 import { CMRProduct, AsfApiOutputFormat, Breakpoints } from '@models';
 import { FilterExtensionPipe } from '@pipes/filter-extension.pipe';
@@ -59,6 +61,8 @@ export interface selectedItems {
   url: string;
 }
 
+export type Tab = 'downloads' | 'harmony';
+
 @Component({
   selector: 'app-queue',
   templateUrl: './queue.component.html',
@@ -71,6 +75,7 @@ export interface selectedItems {
     MatProgressBar,
     DocsModalComponent,
     MatIcon,
+    HarmonyJobsQueueComponent,
 
     CdkScrollable,
     MatDialogContent,
@@ -106,6 +111,8 @@ export class QueueComponent implements OnInit, OnDestroy {
   private notificationService = inject(NotificationService);
   private downloadService = inject(DownloadService);
 
+  tab = signal<Tab>('downloads');
+
   readonly appQueueComponentModel = input<string>();
 
   @ViewChildren(DownloadFileButtonComponent)
@@ -113,7 +120,7 @@ export class QueueComponent implements OnInit, OnDestroy {
 
   public queueHasOnDemandProducts = false;
   public showDemWarning: boolean;
-  public showRestrictedDatasetWarning;
+  public showRestrictedDatasetWarning: boolean;
 
   public breakpoint$ = this.screenSize.breakpoint$;
   public breakpoints = Breakpoints;

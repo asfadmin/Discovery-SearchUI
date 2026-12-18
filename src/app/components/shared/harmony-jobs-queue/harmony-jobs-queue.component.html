@@ -1,0 +1,28 @@
+<div class="harmony-filters">
+  @if (!store.token()) {
+    Sign in to view harmony jobs.
+  } @else {
+    <app-harmony-label-filter
+      [label]="store.label()"
+      (labelChange)="store.setLabel($event)"
+    />
+
+    @if (store.areNoResults()) {
+      <div class="status-message">No Results Found</div>
+    } @else if (loadingJobs()) {
+      <div class="status-message">Loading Jobs...</div>
+    } @else {
+      <mat-nav-list>
+        @for (job of jobs(); track job.jobID) {
+          <app-harmony-job [job]="job" />
+        }
+      </mat-nav-list>
+    }
+
+    @if (store.showPaginator()) {
+      <app-harmony-jobs-paginator />
+    }
+  }
+</div>
+
+<div class="footer-margin"></div>
