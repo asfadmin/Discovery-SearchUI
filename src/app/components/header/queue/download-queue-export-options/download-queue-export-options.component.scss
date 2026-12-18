@@ -1,0 +1,12 @@
+@use "asf-theme-variables" as *;
+
+.on-demand-warning {
+  position: fixed;
+  margin-top: -18px;
+  font-size: small;
+  font-style: italic;
+
+  @include themify($themes) {
+    color: themed("blue-link");
+  }
+}
