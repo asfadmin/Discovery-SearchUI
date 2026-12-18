@@ -373,14 +373,6 @@ ul {
   list-style-type: none;
 }
 
-// ::ng-deep .mdc-checkbox {
-//  height: 7px;
-// }
-//
-// ::ng-deep .mat-mdc-checkbox .mdc-checkbox__background {
-//  top: 4px
-// }
-
 // Fix for black circle appearing around checkbox
 ::ng-deep .mat-mdc-checkbox .mdc-checkbox__ripple,
 ::ng-deep .mat-mdc-checkbox .mat-mdc-checkbox-ripple,
