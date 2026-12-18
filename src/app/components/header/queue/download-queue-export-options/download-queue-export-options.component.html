@@ -35,27 +35,16 @@
         {{ 'ON_DEMAND_LIMITED_EXPORT' | translate }}
       </span>
     }
-    <button
-      mat-flat-button
-      color="primary"
-      [matMenuTriggerFor]="dataMenu"
-    >
+    <button mat-flat-button color="primary" [matMenuTriggerFor]="dataMenu">
       {{ 'DATA_DOWNLOAD' | translate }}
       <mat-icon>arrow_drop_up</mat-icon>
     </button>
-    <button
-      mat-flat-button
-      color="primary"
-      [matMenuTriggerFor]="metadataMenu"
-    >
+    <button mat-flat-button color="primary" [matMenuTriggerFor]="metadataMenu">
       {{ 'METADATA_DOWNLOAD' | translate }}
       <mat-icon>arrow_drop_up</mat-icon>
     </button>
   } @else {
-    <button
-      mat-flat-button
-      [matMenuTriggerFor]="typesMenu"
-    >
+    <button mat-flat-button [matMenuTriggerFor]="typesMenu">
       {{ 'DOWNLOADS' | translate }}
       <mat-icon>arrow_drop_up</mat-icon>
     </button>
@@ -63,10 +52,7 @@
       <button mat-menu-item [matMenuTriggerFor]="dataMenu">
         {{ 'DATA' | translate }}
       </button>
-      <button
-        mat-menu-item
-        [matMenuTriggerFor]="metadataMenu"
-      >
+      <button mat-menu-item [matMenuTriggerFor]="metadataMenu">
         {{ 'METADATA' | translate }}
       </button>
     </mat-menu>

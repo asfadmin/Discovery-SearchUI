@@ -12,13 +12,12 @@ import { MatIcon } from '@angular/material/icon';
 import { Store } from '@ngrx/store';
 import { TranslateModule } from '@ngx-translate/core';
 import { TruncateModule } from '@yellowspot/ng-truncate';
-import { ClipboardService } from 'ngx-clipboard';
 
 import { DocsModalComponent } from '@components/shared/docs-modal/docs-modal.component';
 import { HarmonyJobsQueueComponent } from '@components/shared/harmony-jobs-queue/harmony-jobs-queue.component';
 import { Breakpoints } from '@models';
 import { ReadableSizeFromBytesPipe } from '@pipes/readable-size-from-bytes.pipe';
-import { NotificationService, ScreenSizeService } from '@services';
+import { ScreenSizeService } from '@services';
 import { AppState } from '@store';
 import * as queueStore from '@store/queue';
 
