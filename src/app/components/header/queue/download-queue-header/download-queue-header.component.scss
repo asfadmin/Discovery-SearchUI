@@ -43,10 +43,11 @@ h1 {
   justify-content: flex-end;
   margin-left: auto;
 
-  > div {
-    display: flex;
-    align-items: center;
-  }
+}
+
+.link-group {
+  display: flex;
+  align-items: center;
 }
 
 .link {
