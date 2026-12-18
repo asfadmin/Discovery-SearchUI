@@ -1,12 +1,6 @@
-import { ScrollingModule, CdkScrollable } from '@angular/cdk/scrolling';
 import { Component, inject, signal, computed } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
-import {
-  MatDialogRef,
-  MatDialogTitle,
-  MatDialogContent,
-  MatDialogActions,
-} from '@angular/material/dialog';
+import { MatDialogRef } from '@angular/material/dialog';
 import { Store } from '@ngrx/store';
 import { TranslateModule } from '@ngx-translate/core';
 import { TruncateModule } from '@yellowspot/ng-truncate';
@@ -30,16 +24,10 @@ import { DownloadQueueHeaderComponent } from './download-queue-header/download-q
   templateUrl: './queue.component.html',
   styleUrls: ['./queue.component.scss'],
   imports: [
-    MatDialogTitle,
     HarmonyJobsQueueComponent,
 
-    CdkScrollable,
-    MatDialogContent,
-
-    MatDialogActions,
     TruncateModule,
     TranslateModule,
-    ScrollingModule,
 
     DownloadQueueFilesComponent,
     DownloadQueueClearComponent,
