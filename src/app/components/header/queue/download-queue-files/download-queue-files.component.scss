@@ -1,5 +1,4 @@
 @use "asf-theme-variables" as *;
-@use "../queue-variables" as queue;
 
 .queue-scroll-viewport {
   height: 100%;
@@ -54,8 +53,4 @@ button {
   @include themify($themes) {
     color: themed("dark-primary-text");
   }
-}
-
-.footer-margin {
-  margin: queue.$footer-height 0 0 0;
 }

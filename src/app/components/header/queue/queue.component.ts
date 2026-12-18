@@ -1,22 +1,18 @@
 import { ScrollingModule, CdkScrollable } from '@angular/cdk/scrolling';
 import { Component, inject, signal, computed } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { MatButton } from '@angular/material/button';
 import {
   MatDialogRef,
   MatDialogTitle,
   MatDialogContent,
   MatDialogActions,
 } from '@angular/material/dialog';
-import { MatIcon } from '@angular/material/icon';
 import { Store } from '@ngrx/store';
 import { TranslateModule } from '@ngx-translate/core';
 import { TruncateModule } from '@yellowspot/ng-truncate';
 
-import { DocsModalComponent } from '@components/shared/docs-modal/docs-modal.component';
 import { HarmonyJobsQueueComponent } from '@components/shared/harmony-jobs-queue/harmony-jobs-queue.component';
-import { Breakpoints } from '@models';
-import { ReadableSizeFromBytesPipe } from '@pipes/readable-size-from-bytes.pipe';
+import { Breakpoints, Tab } from '@models';
 import { ScreenSizeService } from '@services';
 import { AppState } from '@store';
 import * as queueStore from '@store/queue';
@@ -27,17 +23,7 @@ import {
   DownloadQueueExportOptionsComponent,
 } from './download-queue-export-options/download-queue-export-options.component';
 import { DownloadQueueFilesComponent } from './download-queue-files/download-queue-files.component';
-
-export interface selectedItems {
-  id: string;
-  url: string;
-}
-
-export type Tab = 'downloads' | 'harmony';
-export interface QueueTab {
-  id: Tab;
-  label: string;
-}
+import { DownloadQueueHeaderComponent } from './download-queue-header/download-queue-header.component';
 
 @Component({
   selector: 'app-queue',
@@ -45,34 +31,26 @@ export interface QueueTab {
   styleUrls: ['./queue.component.scss'],
   imports: [
     MatDialogTitle,
-    DocsModalComponent,
-    MatIcon,
     HarmonyJobsQueueComponent,
 
     CdkScrollable,
     MatDialogContent,
 
     MatDialogActions,
-    MatButton,
     TruncateModule,
-    ReadableSizeFromBytesPipe,
     TranslateModule,
     ScrollingModule,
 
     DownloadQueueFilesComponent,
     DownloadQueueClearComponent,
     DownloadQueueExportOptionsComponent,
+    DownloadQueueHeaderComponent,
   ],
 })
 export class QueueComponent {
   private store$ = inject<Store<AppState>>(Store);
   private dialogRef = inject<MatDialogRef<QueueComponent>>(MatDialogRef);
   private screenSize = inject(ScreenSizeService);
-
-  readonly queueTabs: readonly QueueTab[] = [
-    { id: 'downloads', label: 'Downloads' },
-    { id: 'harmony', label: 'Harmony' },
-  ];
 
   readonly selectedTab = signal<Tab>('downloads');
 
@@ -109,12 +87,6 @@ export class QueueComponent {
     return products
       .filter((product) => product.metadata.productType !== null)
       .some((product) => product.dataset === 'JERS-1');
-  });
-
-  totalSize = computed(() => {
-    const products = this.products();
-
-    return products.reduce((total, product) => total + product.bytes, 0);
   });
 
   public onRemoveItem(item: queueStore.DownloadQueueItem): void {

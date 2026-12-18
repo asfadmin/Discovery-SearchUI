@@ -1,0 +1,74 @@
+@use "asf-theme-variables" as *;
+
+:host {
+  display: block;
+  padding: 0.75em 0;
+
+  @include themify($themes) {
+    color: themed("dark-primary-text");
+    background-color: themed("primary-light");
+  }
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  padding-right: 3em;
+}
+
+.title-group {
+  padding-left: 1em;
+}
+
+h1 {
+  padding: 0;
+  margin: 0;
+  font-size: 2.5em;
+}
+
+.subtitle {
+  font-size: 16px;
+  font-style: italic;
+
+  @include themify($themes) {
+    color: themed("dark-secondary-text");
+  }
+}
+
+.links-group {
+  display: flex;
+  flex-flow: row wrap;
+  gap: 1em;
+  align-items: center;
+  justify-content: flex-end;
+  margin-left: auto;
+
+  > div {
+    display: flex;
+    align-items: center;
+  }
+}
+
+.link {
+  display: flex;
+  gap: 0.25em;
+  align-items: center;
+  line-height: 1;
+
+  @include themify($themes) {
+    color: themed("blue-link");
+  }
+}
+
+.close-icon {
+  position: absolute;
+  top: 6px;
+  right: 12px;
+  z-index: 100;
+  text-align: right;
+  cursor: pointer;
+
+  @include themify($themes) {
+    color: themed("dark-primary-text");
+  }
+}
