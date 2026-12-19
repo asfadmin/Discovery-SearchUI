@@ -1,5 +1,29 @@
 @use "asf-theme-variables" as *;
 
+:host {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+
+.queue-header,
+.queue-warning,
+.queue-footer {
+  flex: 0 0 auto;
+}
+
+.queue-content {
+  @include themify($themes) {
+    background-color: themed("background-white");
+  }
+
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  height: auto;
+}
+
 .queue-warning {
   width: 100%;
   padding: 0.5em;
@@ -16,16 +40,7 @@
   }
 }
 
-.dl-mat-dialog-content {
-  @include themify($themes) {
-    background-color: themed("background-white");
-  }
-
-  height: 100%;
-  max-height: 100%;
-}
-
-.dl-card-actions {
+.queue-footer {
   @include themify($themes) {
     color: themed("dark-primary-text");
     background-color: themed("primary-light");
@@ -35,9 +50,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  width: 100%;
+  box-sizing: border-box;
   height: 80px;
   padding: 0 20px;
-  border-top-style: solid;
-  border-top-width: 1px;
 }

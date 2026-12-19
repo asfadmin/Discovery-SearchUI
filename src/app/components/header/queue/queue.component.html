@@ -1,4 +1,5 @@
 <app-download-queue-header
+  class="queue-header"
   (select)="selectedTab.set($event)"
   (close)="onCloseDownloadQueue()"
   [products]="products()"
@@ -34,7 +35,7 @@
   </div>
 }
 
-<div class="dl-mat-dialog-content">
+<div class="queue-content">
   @if (selectedTab() === 'downloads') {
     <app-download-queue-files
       (remove)="onRemoveItem($event)"
@@ -45,19 +46,17 @@
   }
 </div>
 
-<div class="dl-mat-dialog-actions">
-  <div class="fx-row dl-card-actions">
-    <app-download-queue-clear
-      [products]="products()"
-      (clear)="onClearQueue()"
-      (restore)="onRestoreQueue($event)"
-    />
+<div class="queue-footer">
+  <app-download-queue-clear
+    [products]="products()"
+    (clear)="onClearQueue()"
+    (restore)="onRestoreQueue($event)"
+  />
 
-    @if (areProducts()) {
-      <app-download-queue-export-options
-        (download)="onDownload($event)"
-        [products]="products()"
-      />
-    }
-  </div>
+  @if (areProducts()) {
+    <app-download-queue-export-options
+      (download)="onDownload($event)"
+      [products]="products()"
+    />
+  }
 </div>
