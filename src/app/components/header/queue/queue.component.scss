@@ -19,9 +19,9 @@
   }
 
   flex: 1 1 auto;
+  height: auto;
   min-height: 0;
   overflow-y: auto;
-  height: auto;
 }
 
 .queue-warning {
@@ -47,10 +47,10 @@
     border-top-color: themed("primary-dark");
   }
 
+  box-sizing: border-box;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  box-sizing: border-box;
   height: 80px;
   padding: 0 20px;
 }
