@@ -1,8 +1,20 @@
 @use "asf-theme-variables" as *;
 
-.on-demand-warning {
-  position: fixed;
-  margin-top: -18px;
+.export-options {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5em;
+  justify-content: flex-end;
+}
+
+.options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5em;
+}
+
+.warning {
+  align-self: flex-end;
   font-size: small;
   font-style: italic;
 
