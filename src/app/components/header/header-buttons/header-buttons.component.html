@@ -16,9 +16,7 @@
               svgIcon="hyp3"
               [matBadge]="queuedCustomProducts.length"
               [matBadgeColor]="
-                this.queuedCustomProducts.length > 0
-                  ? this.accentPalette
-                  : this.primaryPalette
+                queuedCustomProducts.length > 0 ? accentPalette : primaryPalette
               "
               matBadgePosition="above after"
               matBadgeOverlap="true"
@@ -54,11 +52,9 @@
             <mat-icon
               class="large-icon"
               aria-hidden="false"
-              [matBadge]="queuedProducts.length"
+              [matBadge]="numQueuedProducts"
               [matBadgeColor]="
-                this.queuedProducts.length > 0
-                  ? this.accentPalette
-                  : this.primaryPalette
+                numQueuedProducts > 0 ? accentPalette : primaryPalette
               "
               matBadgePosition="above after"
               matBadgeOverlap="true"
@@ -186,7 +182,7 @@
               >
                 <mat-icon class="large-icon">account_circle</mat-icon>
                 <div class="text-under faint-text">
-                  {{ this.userAuth()?.id }}
+                  {{ userAuth()?.id }}
                 </div>
               </button>
             }
@@ -281,7 +277,7 @@
               mat-button
             >
               <mat-icon class="large-icon">account_circle</mat-icon>
-              <div class="text-under faint-text">{{ this.userAuth()?.id }}</div>
+              <div class="text-under faint-text">{{ userAuth()?.id }}</div>
             </button>
           }
         }
@@ -294,11 +290,7 @@
         [matTooltip]="'ON_DEMAND_QUEUE' | translate"
         svgIcon="hyp3"
         [matBadge]="queuedCustomProducts.length"
-        [matBadgeColor]="
-          this.queuedProducts.length > 0
-            ? this.accentPalette
-            : this.primaryPalette
-        "
+        [matBadgeColor]="numQueuedProducts > 0 ? accentPalette : primaryPalette"
         matBadgePosition="above after"
         matBadgeOverlap="true"
         matBadgeSize="small"
@@ -322,12 +314,8 @@
       <mat-icon
         (click)="onOpenDownloadQueue()"
         class="mobile-icon-spacing"
-        [matBadge]="queuedProducts.length"
-        [matBadgeColor]="
-          this.queuedProducts.length > 0
-            ? this.accentPalette
-            : this.primaryPalette
-        "
+        [matBadge]="numQueuedProducts"
+        [matBadgeColor]="numQueuedProducts > 0 ? accentPalette : primaryPalette"
         matBadgePosition="above after"
         matBadgeOverlap="true"
         matBadgeSize="small"

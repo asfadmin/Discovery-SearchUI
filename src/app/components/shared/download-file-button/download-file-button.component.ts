@@ -54,7 +54,7 @@ export class DownloadFileButtonComponent implements OnInit, AfterViewInit {
   private http = inject(HttpClient);
   private notificationService = inject(NotificationService);
 
-  readonly product = model<CMRProduct>();
+  readonly product = model<CMRProduct | null>();
   readonly href = input<string>();
   readonly disabled = input<boolean>();
   readonly useNewDownload = input<boolean>();
@@ -155,7 +155,7 @@ export class DownloadFileButtonComponent implements OnInit, AfterViewInit {
 
   public downloadFile(dir = false) {
     const isBurstProduct = !!['BURST', 'BURST_XML'].find(
-      (t) => t === this.product().metadata.productType,
+      (t) => t === this.product()?.metadata?.productType,
     );
     if (!this.isUserLoggedIn && isBurstProduct) {
       this.onAccountButtonClicked();
@@ -324,7 +324,7 @@ export class DownloadFileButtonComponent implements OnInit, AfterViewInit {
     this.downloadFile();
   }
 
-  async classicDownload(url) {
+  async classicDownload(url: string) {
     const link = document.createElement('a');
     link.style.display = 'none';
     link.href = url;
@@ -335,8 +335,9 @@ export class DownloadFileButtonComponent implements OnInit, AfterViewInit {
     // It needs to be added to the DOM so it can be clicked
     document.body.appendChild(link);
     if (
-      this.product().metadata.productType === 'BURST' ||
-      this.product().metadata.productType === 'BURST_XML'
+      this.product() &&
+      (this.product().metadata.productType === 'BURST' ||
+        this.product().metadata.productType === 'BURST_XML')
     ) {
       window.location.href = url;
     } else {
@@ -352,7 +353,7 @@ export class DownloadFileButtonComponent implements OnInit, AfterViewInit {
     this.dFile = {
       progress: 100,
       state: 'DONE',
-      id: this.product().id,
+      id: this.product()?.id,
       filename: this.fileName,
       product: this.product(),
     };
