@@ -1,0 +1,15 @@
+<div>
+  @if (previous() === null) {
+    <button (click)="onClearQueue()" mat-button>
+      <mat-icon>delete</mat-icon>
+      @if (!isMobile()) {
+        <span>{{ 'CLEAR' | translate }}</span>
+      }
+    </button>
+  } @else {
+    <button (click)="onRestoreQueue()" mat-button>
+      <mat-icon>undo</mat-icon>
+      <span>{{ 'RESTORE' | translate }}</span>
+    </button>
+  }
+</div>
