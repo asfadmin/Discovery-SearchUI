@@ -1,26 +1,21 @@
 <div class="harmony-filters">
-  @if (!store.token()) {
+  @if (!harmony.hasToken()) {
     Sign in to view harmony jobs.
   } @else {
-    <app-harmony-label-filter
-      [label]="store.label()"
-      (labelChange)="store.setLabel($event)"
-    />
+    <app-harmony-label-filter />
 
-    @if (store.areNoResults()) {
-      <div class="status-message">No Results Found</div>
-    } @else if (loadingJobs()) {
-      <div class="status-message">Loading Jobs...</div>
-    } @else {
-      <mat-nav-list>
-        @for (job of jobs(); track job.jobID) {
-          <app-harmony-job [job]="job" />
-        }
-      </mat-nav-list>
-    }
-
-    @if (store.showPaginator()) {
-      <app-harmony-jobs-paginator />
+    @if (jobs() && jobs().length > 0) {
+      <cdk-virtual-scroll-viewport
+        itemSize="50"
+        class="jobs-viewport"
+        (scrolledIndexChange)="loadMoreJobs()"
+      >
+        <mat-nav-list>
+          <div *cdkVirtualFor="let job of jobs()">
+            <app-harmony-job [job]="job" [(selectedJobs)]="selectedJobs" />
+          </div>
+        </mat-nav-list>
+      </cdk-virtual-scroll-viewport>
     }
   }
 </div>

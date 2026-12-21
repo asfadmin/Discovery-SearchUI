@@ -1,9 +1,13 @@
-import { Component, computed, inject } from '@angular/core';
+import {
+  CdkVirtualScrollViewport,
+  ScrollingModule,
+} from '@angular/cdk/scrolling';
+import { Component, computed, inject, signal, ViewChild } from '@angular/core';
+import { MatButtonModule } from '@angular/material/button';
 import { MatListModule } from '@angular/material/list';
+import { TranslateModule } from '@ngx-translate/core';
 
 import { HarmonyJobComponent } from '@components/shared/harmony-jobs-queue/harmony-job/harmony-job.component';
-import { HarmonyJobsPaginatorComponent } from '@components/shared/harmony-jobs-queue/harmony-jobs-paginator/harmony-jobs-paginator.component';
-import { HarmonyJobsQueueStore } from '@components/shared/harmony-jobs-queue/harmony-jobs-queue.store';
 import { HarmonyLabelFilterComponent } from '@components/shared/harmony-jobs-queue/harmony-label-filter/harmony-label-filter.component';
 import { HarmonyService } from '@services';
 
@@ -11,18 +15,38 @@ import { HarmonyService } from '@services';
   selector: 'app-harmony-jobs-queue',
   imports: [
     MatListModule,
-    HarmonyJobsPaginatorComponent,
     HarmonyLabelFilterComponent,
     HarmonyJobComponent,
+    TranslateModule,
+    MatButtonModule,
+    ScrollingModule,
   ],
-  providers: [HarmonyJobsQueueStore],
   templateUrl: './harmony-jobs-queue.component.html',
   styleUrl: './harmony-jobs-queue.component.scss',
 })
 export class HarmonyJobsQueueComponent {
-  harmony = inject(HarmonyService);
-  store = inject(HarmonyJobsQueueStore);
+  @ViewChild(CdkVirtualScrollViewport) viewport!: CdkVirtualScrollViewport;
 
-  jobs = computed(() => this.store.jobs());
-  loadingJobs = computed(() => this.store.areJobsLoading());
+  harmony = inject(HarmonyService);
+
+  jobs = computed(() => this.harmony.jobs());
+  selectedJobs = signal<string[]>([]);
+
+  loadMoreJobs(): void {
+    if (!this.harmony.canLoadMore() || !this.viewport) {
+      return;
+    }
+
+    const end = this.viewport.getRenderedRange().end;
+    const total = this.viewport.getDataLength();
+
+    // Trigger when the rendered range reaches the end (or within a 5-item buffer)
+    if (end >= total - 5) {
+      this.harmony.loadMore();
+    }
+  }
+
+  constructor() {
+    this.harmony.reloadJobs();
+  }
 }

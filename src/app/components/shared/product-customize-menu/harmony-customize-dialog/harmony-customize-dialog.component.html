@@ -45,8 +45,11 @@
     <span class="step-header"
       >4. {{ 'DOWNLOAD_HARMONY_OUTPUTS' | translate }}</span
     >
-    @if (submittedJob()) {
-      <app-harmony-job [job]="submittedJob()"></app-harmony-job>
+    @if (submittedJob() && submitted()) {
+      <app-harmony-job
+        [job]="submittedJob()"
+        [alwaysShowDetails]="true"
+      ></app-harmony-job>
     }
   </app-step>
 </app-step-by-step>
