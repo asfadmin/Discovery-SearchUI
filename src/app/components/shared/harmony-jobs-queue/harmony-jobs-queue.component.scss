@@ -1,9 +1,20 @@
 $footer-height: 60px;
 
+:host {
+  display: block;
+  height: 100%;
+  overflow-y: hidden;
+}
+
 .footer-margin {
   margin: #{$footer-height} 0 0 0;
 }
 
 .harmony-filters {
+  height: 100%;
   padding: 1em 1em 0;
+}
+
+.jobs-viewport {
+  height: 100%;
 }

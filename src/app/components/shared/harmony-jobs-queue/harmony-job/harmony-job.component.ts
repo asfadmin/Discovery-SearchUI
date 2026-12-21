@@ -1,10 +1,10 @@
 import { DatePipe } from '@angular/common';
-import { Component, input, computed, inject } from '@angular/core';
+import { Component, input, computed, inject, model } from '@angular/core';
 import { MatListModule } from '@angular/material/list';
 
-import { HarmonyJobsQueueStore } from '@components/shared/harmony-jobs-queue/harmony-jobs-queue.store';
 import { DatasetChipComponent } from '@components/shared/product-customize-menu/gdal-customize-dialog/gdal-dataset-selector/dataset-info/dataset-chip/dataset-chip.component';
 import { HarmonyJob, isHarmonyJobExpired, getDataLinks } from '@models';
+import { HarmonyService } from '@services';
 
 import { HarmonyJobDetailComponent } from './harmony-job-detail/harmony-job-detail.component';
 import { HarmonyJobStatusComponent } from './harmony-job-status/harmony-job-status.component';
@@ -23,10 +23,22 @@ import { HarmonyJobStatusComponent } from './harmony-job-status/harmony-job-stat
 })
 export class HarmonyJobComponent {
   job = input.required<HarmonyJob>();
+  alwaysShowDetails = input<boolean>(false);
+  selectedJobs = model<string[]>([]);
 
-  store = inject(HarmonyJobsQueueStore);
+  service = inject(HarmonyService);
 
-  selectedJobId = computed(() => this.store.selectedJobId());
+  selected = computed(
+    () =>
+      Array.isArray(this.selectedJobs()) &&
+      this.selectedJobs().includes(this.job().jobID),
+  );
+  displayDetails = computed(
+    () =>
+      (this.alwaysShowDetails() || this.selected()) &&
+      this.job().status === 'successful' &&
+      this.service.jobsByID().has(this.job().jobID),
+  );
   isExpired = computed(() => isHarmonyJobExpired(this.job()));
   dataLinks = computed(() => getDataLinks(this.job()));
 
@@ -37,6 +49,18 @@ export class HarmonyJobComponent {
       return;
     }
 
-    await this.store.toggleSelected(job.jobID);
+    if (!this.service.jobsByID().has(job.jobID)) {
+      this.service.getJob(job.jobID);
+    }
+
+    if (this.selected()) {
+      this.selectedJobs.update((jobs) =>
+        jobs.filter((filterJob) => filterJob !== job.jobID),
+      );
+
+      return;
+    }
+
+    this.selectedJobs.update((jobs) => [...jobs, job.jobID]);
   }
 }

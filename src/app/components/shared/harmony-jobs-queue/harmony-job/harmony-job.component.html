@@ -1,7 +1,7 @@
 <mat-list-item
   [disabled]="isExpired()"
   [disableRipple]="isExpired()"
-  (click)="!isExpired() && toggle()"
+  (click)="toggle()"
 >
   <span matListItemTitle>
     <b>
@@ -27,6 +27,6 @@
   </span>
 </mat-list-item>
 
-@if (selectedJobId() === job().jobID) {
+@if (displayDetails()) {
   <app-harmony-job-detail [job]="job()" />
 }
