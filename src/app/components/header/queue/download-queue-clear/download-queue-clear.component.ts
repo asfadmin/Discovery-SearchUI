@@ -11,9 +11,8 @@ import { MatButton } from '@angular/material/button';
 import { MatIcon } from '@angular/material/icon';
 import { TranslateModule } from '@ngx-translate/core';
 
-import { Breakpoints } from '@models';
+import { Breakpoints, DownloadQueueItem } from '@models';
 import { ScreenSizeService } from '@services';
-import { DownloadQueueItem } from '@store/queue';
 
 @Component({
   selector: 'app-download-queue-clear',

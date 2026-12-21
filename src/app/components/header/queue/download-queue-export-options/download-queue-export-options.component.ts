@@ -7,9 +7,13 @@ import { MatTooltip } from '@angular/material/tooltip';
 import { TranslateModule } from '@ngx-translate/core';
 import { ClipboardService } from 'ngx-clipboard';
 
-import { AsfApiOutputFormat, Breakpoints } from '@models';
+import {
+  AsfApiOutputFormat,
+  Breakpoints,
+  DownloadQueueItem,
+  isCMRProduct,
+} from '@models';
 import { NotificationService, ScreenSizeService } from '@services';
-import { DownloadQueueItem, isCMRProduct } from '@store/queue';
 
 export type DownloadActionFormats = AsfApiOutputFormat | 'download-script';
 

@@ -6,6 +6,7 @@ import moment from 'moment';
 import { map, withLatestFrom, switchMap, tap, skip } from 'rxjs/operators';
 
 import * as models from '@models';
+import { isCMRProduct } from '@models';
 import * as services from '@services';
 import * as hyp3Store from '@store/hyp3';
 import * as scenesStore from '@store/scenes';
@@ -26,11 +27,7 @@ import {
   FindPair,
   MakeDownloadScriptFromList,
 } from './queue.action';
-import {
-  getDuplicates,
-  getQueuedProducts,
-  isCMRProduct,
-} from './queue.reducer';
+import { getDuplicates, getQueuedProducts } from './queue.reducer';
 
 export interface MetadataDownload {
   params: Record<string, string | null>;

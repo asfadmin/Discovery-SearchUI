@@ -1,25 +1,15 @@
 import { createFeatureSelector, createSelector } from '@ngrx/store';
 
-import { CMRProduct, QueuedHyp3Job, DownloadStatus } from '@models';
+import {
+  CMRProduct,
+  QueuedHyp3Job,
+  DownloadStatus,
+  DownloadQueueItem,
+} from '@models';
 
 import { QueueActionType, QueueActions } from './queue.action';
 
 export const QUEUE_STATE_VERSION = 2;
-
-export const isCMRProduct = (item: DownloadQueueItem): item is CMRProduct =>
-  'metadata' in item;
-
-export const isHarmonyQueueItem = (
-  item: DownloadQueueItem,
-): item is HarmonyQueueItem => !isCMRProduct(item);
-
-export interface HarmonyQueueItem {
-  id: string;
-  downloadUrl: string;
-  name: string;
-  bytes?: number;
-}
-export type DownloadQueueItem = CMRProduct | HarmonyQueueItem;
 
 export interface QueueState {
   products: Record<string, DownloadQueueItem>;

@@ -203,7 +203,7 @@ export class BaselineResultsMenuComponent implements OnInit, OnDestroy {
   private clearDispatchRestoreQueue(
     queueStoreAction: Action,
     products: models.CMRProduct[],
-    currentQueue: queueStore.DownloadQueueItem[],
+    currentQueue: models.DownloadQueueItem[],
   ): void {
     const actions = [
       new queueStore.ClearQueue(),

@@ -6,7 +6,7 @@ import { TranslateModule } from '@ngx-translate/core';
 import { TruncateModule } from '@yellowspot/ng-truncate';
 
 import { HarmonyJobsQueueComponent } from '@components/shared/harmony-jobs-queue/harmony-jobs-queue.component';
-import { Breakpoints, Tab } from '@models';
+import { Breakpoints, Tab, isCMRProduct, DownloadQueueItem } from '@models';
 import { ScreenSizeService } from '@services';
 import { AppState } from '@store';
 import * as queueStore from '@store/queue';
@@ -47,7 +47,7 @@ export class QueueComponent {
 
   products = this.store$.selectSignal(queueStore.getQueuedProducts);
 
-  cmrProducts = computed(() => this.products().filter(queueStore.isCMRProduct));
+  cmrProducts = computed(() => this.products().filter(isCMRProduct));
   areProducts = computed(() => this.products().length > 0);
 
   hasDemWarning = computed(() => {
@@ -77,7 +77,7 @@ export class QueueComponent {
       .some((product) => product.dataset === 'JERS-1');
   });
 
-  public onRemoveItem(item: queueStore.DownloadQueueItem): void {
+  public onRemoveItem(item: DownloadQueueItem): void {
     this.store$.dispatch(new queueStore.RemoveItem(item));
   }
 
@@ -85,7 +85,7 @@ export class QueueComponent {
     this.store$.dispatch(new queueStore.ClearQueue());
   }
 
-  public onRestoreQueue(previous: queueStore.DownloadQueueItem[]): void {
+  public onRestoreQueue(previous: DownloadQueueItem[]): void {
     this.store$.dispatch(new queueStore.AddItems(previous));
   }
 
