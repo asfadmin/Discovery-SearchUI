@@ -9,7 +9,7 @@ import { TranslateModule } from '@ngx-translate/core';
 
 import { HarmonyJobComponent } from '@components/shared/harmony-jobs-queue/harmony-job/harmony-job.component';
 import { HarmonyLabelFilterComponent } from '@components/shared/harmony-jobs-queue/harmony-label-filter/harmony-label-filter.component';
-import { HarmonyService } from '@services';
+import { HarmonyService } from '@services/harmony/harmonyStore.service';
 
 @Component({
   selector: 'app-harmony-jobs-queue',

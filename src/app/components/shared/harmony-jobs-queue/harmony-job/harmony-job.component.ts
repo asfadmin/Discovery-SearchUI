@@ -4,7 +4,7 @@ import { MatListModule } from '@angular/material/list';
 
 import { DatasetChipComponent } from '@components/shared/product-customize-menu/gdal-customize-dialog/gdal-dataset-selector/dataset-info/dataset-chip/dataset-chip.component';
 import { HarmonyJob, isHarmonyJobExpired, getDataLinks } from '@models';
-import { HarmonyService } from '@services';
+import { HarmonyService } from '@services/harmony/harmonyStore.service';
 
 import { HarmonyJobDetailComponent } from './harmony-job-detail/harmony-job-detail.component';
 import { HarmonyJobStatusComponent } from './harmony-job-status/harmony-job-status.component';

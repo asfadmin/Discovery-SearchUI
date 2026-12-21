@@ -1,10 +1,9 @@
-import { signal } from '@angular/core';
+import { inputBinding, signal, twoWayBinding } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { MatListItem } from '@angular/material/list';
 import { By } from '@angular/platform-browser';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { HarmonyJobsQueueStore } from '@components/shared/harmony-jobs-queue/harmony-jobs-queue.store';
 import { HarmonyJob } from '@models';
 import { HarmonyService } from '@services';
 import {
@@ -19,12 +18,14 @@ describe('HarmonyJobComponent', () => {
   let fixture: ComponentFixture<HarmonyJobComponent>;
   let el: HTMLElement;
 
-  const selectedJobId = signal<string | null>(null);
-  const toggleSelected = vi.fn();
+  const job = signal<HarmonyJob>(null);
+  const selectedJobs = signal<string[]>([]);
+  const jobsById = signal<Map<string, HarmonyJob>>(new Map());
   const getJob = vi.fn();
 
-  const render = (job: HarmonyJob) => {
-    fixture.componentRef.setInput('job', job);
+  const render = (newJob: HarmonyJob) => {
+    job.set(newJob);
+    jobsById.update((old) => new Map(old).set(newJob.jobID, newJob));
     fixture.detectChanges();
   };
 
@@ -39,24 +40,25 @@ describe('HarmonyJobComponent', () => {
   const jobDetail = () => el.querySelector('app-harmony-job-detail');
 
   beforeEach(() => {
-    selectedJobId.set(null);
-    toggleSelected.mockReset();
+    selectedJobs.set([]);
+    jobsById.set(new Map());
     getJob.mockReset();
 
     TestBed.configureTestingModule({
       imports: [HarmonyJobComponent],
       providers: [
         {
-          provide: HarmonyJobsQueueStore,
-          useValue: { selectedJobId, toggleSelected },
-        },
-        {
           provide: HarmonyService,
-          useValue: { getJob },
+          useValue: { getJob: getJob, jobsById: jobsById },
         },
       ],
     });
-    fixture = TestBed.createComponent(HarmonyJobComponent);
+    fixture = TestBed.createComponent(HarmonyJobComponent, {
+      bindings: [
+        twoWayBinding('selectedJobs', selectedJobs),
+        inputBinding('job', job),
+      ],
+    });
     el = fixture.nativeElement;
   });
 
@@ -80,7 +82,7 @@ describe('HarmonyJobComponent', () => {
       render(buildExpiredHarmonyJob());
 
       listItemEl().click();
-      expect(toggleSelected).not.toHaveBeenCalled();
+      expect(selectedJobs()).toEqual([]);
     });
 
     it('toggle job if valid', () => {
@@ -88,7 +90,7 @@ describe('HarmonyJobComponent', () => {
       render(job);
 
       listItemEl().click();
-      expect(toggleSelected).toHaveBeenCalledExactlyOnceWith(job.jobID);
+      expect(selectedJobs()).toEqual([job.jobID]);
     });
   });
 
@@ -119,7 +121,7 @@ describe('HarmonyJobComponent', () => {
   describe('selected job', () => {
     it('show details if selected', () => {
       const job = buildHarmonyJob({ jobID: 'my-job-id' });
-      selectedJobId.set(job.jobID);
+      selectedJobs.set([job.jobID]);
       render(job);
 
       expect(jobDetail()).not.toBeNull();
@@ -127,7 +129,7 @@ describe('HarmonyJobComponent', () => {
 
     it('hide if not selected', () => {
       const job = buildHarmonyJob({ jobID: 'my-job-id' });
-      selectedJobId.set('my-other-job-id');
+      selectedJobs.set(['my-other-job-id']);
       render(job);
 
       expect(jobDetail()).toBeNull();
@@ -135,7 +137,7 @@ describe('HarmonyJobComponent', () => {
 
     it('hide if no job selected', () => {
       render(buildHarmonyJob({ jobID: 'my-job-id' }));
-      selectedJobId.set(null);
+      selectedJobs.set([]);
 
       expect(jobDetail()).toBeNull();
     });

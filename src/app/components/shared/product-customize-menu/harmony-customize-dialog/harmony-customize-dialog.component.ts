@@ -10,8 +10,9 @@ import { StepComponent } from '@components/shared/step-by-step/step/step.compone
 import { StepByStepHeaderComponent } from '@components/shared/step-by-step/step-by-step-header/step-by-step-header.component';
 import { StepByStepComponent } from '@components/shared/step-by-step/step-by-step.component';
 import { GDALCategory } from '@models';
-import { HarmonyService, WktService } from '@services';
+import { WktService } from '@services';
 import { GdalProductInfo, GdalService } from '@services/gdal/gdal.service';
+import { HarmonyService } from '@services/harmony/harmonyStore.service';
 
 import { GDALDatasetSelectorComponent } from '../gdal-customize-dialog/gdal-dataset-selector/gdal-dataset-selector.component';
 import {
@@ -64,9 +65,7 @@ export class HarmonyCustomizeDialogComponent {
 
   submitted = signal<boolean>(false);
   submittedJob = computed(() =>
-    this.submitted()
-      ? this.harmonyService.jobsByID()?.get(this.harmonyService.submittedJob())
-      : null,
+    this.submitted() ? this.harmonyService.submittedJob() : null,
   );
 
   harmonyConfigForm = form(this.harmonyConfigModel, (schemaPath) => {
