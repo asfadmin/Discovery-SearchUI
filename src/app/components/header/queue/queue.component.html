@@ -1,56 +1,13 @@
-<div mat-dialog-title>
-  <div class="dl-title-group">
-    <h1>
-      {{ 'DOWNLOADS' | translate }}
-    </h1>
-    <div class="dl-subtitle">
-      {{ products().length }} {{ 'FILES' | translate }},
-      {{ totalSize() | readableSizeFromBytes }}
-    </div>
-  </div>
-
-  <div class="doc-feedback-div">
-    <div class="docs-div header-link">
-      @for (tab of queueTabs; track tab.id) {
-        <button
-          mat-flat-button
-          [color]="selectedTab() === tab.id ? 'primary' : 'secondary'"
-          (click)="selectedTab.set(tab.id)"
-        >
-          @if (selectedTab() === tab.id) {
-            <mat-icon>check</mat-icon>
-          }
-          {{ tab.label }}
-        </button>
-      }
-    </div>
-
-    <div class="docs-div header-link" [class.header-link-mobile]="isMobile()">
-      <app-docs-modal
-        class="text-link"
-        text="DOCS"
-        url="https://docs.asf.alaska.edu/vertex/manual/#downloads-queue"
-      >
-      </app-docs-modal>
-    </div>
-
-    <div
-      class="feedback-div header-link"
-      [class.header-link-mobile]="isMobile()"
-    >
-      <a href="javascript:feedback.showForm();" onfocus="this.blur()">
-        <mat-icon>comment</mat-icon> {{ 'FEEDBACK' | translate }}</a
-      >
-    </div>
-  </div>
-
-  <div class="dl-close-x" (click)="onCloseDownloadQueue()">
-    <mat-icon>close</mat-icon>
-  </div>
-</div>
+<app-download-queue-header
+  class="queue-header"
+  (select)="selectedTab.set($event)"
+  (close)="onCloseDownloadQueue()"
+  [products]="products()"
+  [selected]="selectedTab()"
+/>
 
 @if (hasDemWarning()) {
-  <div class="dem-warning">
+  <div class="queue-warning">
     {{ 'RESAMPLED_DEM_SRTM_OR_NED_USED_FOR_RTC_PROCESSING' | translate }}
     <a
       class="more-link"
@@ -63,7 +20,7 @@
 }
 
 @if (hasRestrictedDataset()) {
-  <div class="dem-warning">
+  <div class="queue-warning">
     {{
       'PRODUCTS_IN_YOUR_QUEUE_MAY_REQUIRE_A_RESTRICTED_DATASET_AGREEMENT'
         | translate
@@ -78,11 +35,7 @@
   </div>
 }
 
-<mat-dialog-content
-  class="dl-mat-dialog-content"
-  [class.dl-mat-dialog-content-warn]="hasDemWarning()"
-  [class.dl-mat-dialog-content-warn-mobile]="hasDemWarning() && isMobile()"
->
+<div class="queue-content">
   @if (selectedTab() === 'downloads') {
     <app-download-queue-files
       (remove)="onRemoveItem($event)"
@@ -90,140 +43,20 @@
     />
   } @else if (selectedTab() === 'harmony') {
     <app-harmony-jobs-queue />
-
-    <div class="footer-margin"></div>
   }
-</mat-dialog-content>
+</div>
 
-<mat-dialog-actions class="dl-mat-dialog-actions">
-  <div class="fx-row dl-card-actions">
-    <div class="dl-clear-button btn-primary">
-      @if (previousProducts() === null) {
-        <button (click)="onClearQueue()" mat-button>
-          <mat-icon class="dl-action-icon">delete</mat-icon>
-          @if (!isMobile()) {
-            <span>{{ 'CLEAR' | translate }}</span>
-          }
-        </button>
-      } @else {
-        <button (click)="onRestoreQueue()" mat-button>
-          <mat-icon class="dl-action-icon">undo</mat-icon>
-          <span>{{ 'RESTORE' | translate }}</span>
-        </button>
-      }
-    </div>
+<div class="queue-footer">
+  <app-download-queue-clear
+    [products]="products()"
+    (clear)="onClearQueue()"
+    (restore)="onRestoreQueue($event)"
+  />
 
-    @if (areProducts()) {
-      <div class="dl-download-buttons">
-        <button
-          mat-button
-          class="btn-primary"
-          [class.button-clipboard-mobile]="isMobile()"
-          [matTooltip]="'COPY_FILE_ID_TO_CLIPBOARD' | translate"
-          matTooltipPosition="above"
-          (click)="onCopyQueueFileId()"
-        >
-          <mat-icon class="dl-copy-icon" fontIcon="file_copy"></mat-icon>
-          <span>{{ (isMobile() ? 'IDS' : 'COPY_FILE_IDS') | translate }}</span>
-        </button>
-
-        <button
-          mat-button
-          class="btn-primary"
-          [class.button-clipboard-mobile]="isMobile()"
-          [matTooltip]="'COPY_FILE_URLS_TO_CLIPBOARD' | translate"
-          matTooltipPosition="above"
-          [matMenuTriggerFor]="hasS3Products() ? urlTypeMenu : null"
-          (click)="!hasS3Products() && onCopyUrls()"
-        >
-          <mat-icon class="dl-copy-icon" fontIcon="file_copy"></mat-icon>
-          <span>{{ (isMobile() ? 'URLS' : 'COPY_URLS') | translate }}</span>
-        </button>
-
-        <mat-menu #urlTypeMenu>
-          <button mat-menu-item (click)="onCopyUrls()">
-            {{ 'DOWNLOAD_URLS' | translate }}
-          </button>
-          <button mat-menu-item (click)="onCopyS3Urls()">
-            {{ 'S3_URLS' | translate }}
-          </button>
-        </mat-menu>
-
-        @if (!isMobile()) {
-          @if (hasOnDemandProducts()) {
-            <span class="on-demand-warning">
-              {{ 'ON_DEMAND_LIMITED_EXPORT' | translate }}
-            </span>
-          }
-          <button
-            mat-flat-button
-            color="primary"
-            class="btn-primary dl-data-download"
-            [matMenuTriggerFor]="dataMenu"
-          >
-            {{ 'DATA_DOWNLOAD' | translate }}
-            <mat-icon>arrow_drop_up</mat-icon>
-          </button>
-          <button
-            mat-flat-button
-            color="primary"
-            class="btn-primary"
-            [matMenuTriggerFor]="metadataMenu"
-          >
-            {{ 'METADATA_DOWNLOAD' | translate }}
-            <mat-icon>arrow_drop_up</mat-icon>
-          </button>
-        } @else {
-          <button
-            mat-flat-button
-            class="dl-downloads-mobile"
-            [matMenuTriggerFor]="typesMenu"
-          >
-            {{ 'DOWNLOADS' | translate }}
-            <mat-icon>arrow_drop_up</mat-icon>
-          </button>
-          <mat-menu #typesMenu="matMenu">
-            <button
-              mat-menu-item
-              class="btn-primary"
-              [matMenuTriggerFor]="dataMenu"
-            >
-              {{ 'DATA' | translate }}
-            </button>
-            <button
-              mat-menu-item
-              class="btn-primary"
-              [matMenuTriggerFor]="metadataMenu"
-            >
-              {{ 'METADATA' | translate }}
-            </button>
-          </mat-menu>
-        }
-
-        <mat-menu #dataMenu="matMenu" yPosition="above">
-          @for (action of dataActions; track action.label) {
-            <button
-              mat-menu-item
-              [disabled]="action.blockedByOnDemand && hasOnDemandProducts()"
-              (click)="onDownload(action)"
-            >
-              {{ action.label | translate }}
-            </button>
-          }
-        </mat-menu>
-
-        <mat-menu #metadataMenu="matMenu" yPosition="above">
-          @for (action of metadataActions; track action.label) {
-            <button
-              mat-menu-item
-              [disabled]="action.blockedByOnDemand && hasOnDemandProducts()"
-              (click)="onDownload(action)"
-            >
-              {{ action.label | translate }}
-            </button>
-          }
-        </mat-menu>
-      </div>
-    }
-  </div>
-</mat-dialog-actions>
+  @if (areProducts()) {
+    <app-download-queue-export-options
+      (download)="onDownload($event)"
+      [products]="products()"
+    />
+  }
+</div>

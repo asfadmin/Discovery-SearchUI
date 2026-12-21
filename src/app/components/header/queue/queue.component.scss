@@ -1,104 +1,32 @@
 @use "asf-theme-variables" as *;
-@use "./queue-variables" as queue;
 
-
-.mdc-dialog__title::before {
-  display: none;
-}
-
-[mat-dialog-title] {
-  padding: 18px 24px;
-  text-align: left;
-
-  @include themify($themes) {
-    color: themed("dark-primary-text");
-    background-color: themed("primary-light");
-  }
-}
-
-button {
-  height: 36px;
-  font-weight: 500;
-}
-
-.dl-title-group {
-  @include themify($themes) {
-    color: themed("dark-primary-text");
-  }
-
-  padding: 0 10px;
-  margin-top: 0;
-  margin-right: -24px;
-  margin-left: -23px;
-
-  h1 {
-    margin-top: 0;
-  }
-}
-
-.dl-subtitle {
-  @include themify($themes) {
-    color: themed("dark-secondary-text");
-  }
-
-  margin-top: -25px;
-  font-size: 16px;
-  font-style: italic;
-}
-
-.doc-feedback-div {
+:host {
   display: flex;
-  justify-content: flex-end;
-  margin-top: -42px;
-  margin-right: 20px;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
 }
 
-.docs-div {
-  flex: 0 1 auto;
-  margin-top: 2px;
-  margin-right: 20px;
-  cursor: pointer;
+.queue-header,
+.queue-warning,
+.queue-footer {
+  flex: 0 0 auto;
 }
 
-.feedback-div {
-  flex: 0 1 auto;
-  cursor: pointer;
-}
-
-.header-link-mobile {
-  font-size: 12px !important;
-}
-
-.header-link {
-  font-size: 18px;
-
-  a {
-    text-decoration: underline;
-
-    @include themify($themes) {
-      color: themed("blue-link");
-    }
-  }
-}
-
-.dl-close-x {
-  position: absolute;
-  top: 6px;
-  right: 12px;
-  z-index: 100;
-  float: right;
-  text-align: right;
-  cursor: pointer;
-
+.queue-content {
   @include themify($themes) {
-    color: themed("dark-primary-text");
+    background-color: themed("background-white");
   }
+
+  flex: 1 1 auto;
+  height: auto;
+  min-height: 0;
+  overflow-y: auto;
 }
 
-.dem-warning {
+.queue-warning {
   width: 100%;
-  padding: 7px;
-  font-size: 14px;
+  padding: 0.5em;
 
   @include themify($themes) {
     color: themed("err");
@@ -112,126 +40,17 @@ button {
   }
 }
 
-.dl-mat-dialog-content {
-  @include themify($themes) {
-    background-color: themed("background-white");
-  }
-
-  height: calc(100% - #{queue.$header-height} - #{queue.$footer-height} - #{queue.$idk-pad});
-  max-height: calc(100% - #{queue.$header-height} - #{queue.$footer-height} - #{queue.$idk-pad});
-  padding: 0;
-  margin: 0;
-}
-
-.dl-mat-dialog-content-warn {
-  height: calc(100% - #{queue.$header-height} - #{queue.$footer-height} - #{queue.$warn-msg-height} - #{queue.$idk-pad});
-  max-height: calc(100% - #{queue.$header-height} - #{queue.$footer-height} - #{queue.$warn-msg-height} - #{queue.$idk-pad});
-}
-
-.dl-mat-dialog-content-warn-mobile {
-  height: calc(100% - #{queue.$header-height} - #{queue.$footer-height} - #{queue.$warn-msg-mobile-height} - #{queue.$idk-pad});
-  max-height: calc(100% - #{queue.$header-height} - #{queue.$footer-height} - #{queue.$warn-msg-mobile-height} - #{queue.$idk-pad});
-}
-
-.footer-margin {
-  margin: queue.$footer-height 0 0 0;
-}
-
-
-.footer-margin {
-  margin: queue.$footer-height 0 0 0;
-}
-
-.dl-mat-dialog-actions {
-  @include themify($themes) {
-    background-color: themed("dark-secondary-text");
-  }
-
-  position: absolute;
-  bottom: 0;
-  display: flex;
-  width: 100%;
-  padding: 0;
-  margin-bottom: 0;
-}
-
-.dl-card-actions {
+.queue-footer {
   @include themify($themes) {
     color: themed("dark-primary-text");
     background-color: themed("primary-light");
     border-top-color: themed("primary-dark");
   }
 
+  box-sizing: border-box;
   display: flex;
   align-items: center;
-  width: 100%;
-  min-width: 100%;
+  justify-content: space-between;
   height: 80px;
-  min-height: 100%;
-  padding: 20px 20px 0;
-  padding-top: 0;
-  border-top-style: solid;
-  border-top-width: 1px;
-}
-
-.dl-clear-button {
-  box-sizing: border-box;
-  flex: 1 1 100%;
-  max-width: 15%;
-  text-align: left;
-
-  .mat-mdc-button {
-    font-size: 16px;
-
-    @include themify($themes) {
-      color: themed("dark-primary-text");
-    }
-  }
-}
-
-.dl-action-icon {
-  margin-right: 5px;
-}
-
-.dl-download-buttons {
-  box-sizing: border-box;
-  flex: 1 1 100%;
-  max-width: 85%;
-  text-align: right;
-
-  .mat-mdc-button {
-    font-size: 16px;
-
-    @include themify($themes) {
-      color: themed("dark-primary-text");
-    }
-  }
-}
-
-.button-clipboard-mobile {
-  padding: 0 0 0 5px !important;
-}
-
-.dl-copy-icon {
-  margin: 0 5px;
-}
-
-.on-demand-warning {
-  position: fixed;
-  margin-top: -18px;
-  font-size: small;
-  font-style: italic;
-
-  @include themify($themes) {
-    color: themed("blue-link");
-  }
-}
-
-.dl-data-download {
-  margin-left: 15px;
-}
-
-.dl-downloads-mobile {
-  padding: 0 0 0 5px;
-  margin-left: 15px;
+  padding: 0 20px;
 }

@@ -24,23 +24,6 @@ body {
   letter-spacing: normal;
 }
 
-#dlQueueDialog {
-  // USED ONCE in app.component.ts
-  @include themify_non_host($themes) {
-    // background-color: themed('primary-light') !important;
-  }
-
-  position: relative;
-  width: 80vw;
-  min-width: 350px;
-  height: 86vh;
-  min-height: 500px;
-  padding: 0;
-  margin: 0;
-  overflow: hidden;
-  resize: both;
-}
-
 #processingQueueDialog {
   // USED ONCE in app.component.ts
   @include themify_non_host($themes) {

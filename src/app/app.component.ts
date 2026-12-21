@@ -201,7 +201,9 @@ export class AppComponent implements OnInit, OnDestroy, AfterViewInit {
           });
 
           const ref = this.dialog.open(QueueComponent, {
-            id: 'dlQueueDialog',
+            width: '80vw',
+            height: '86vh',
+            minWidth: '350px',
             maxWidth: '100vw',
             maxHeight: '100vh',
           });
