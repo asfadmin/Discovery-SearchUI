@@ -9,6 +9,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { AsfApiOutputFormat, DownloadQueueItem } from '@models';
 import { NotificationService } from '@services';
+import { buildHarmonyQueueItem } from '@testing/harmony-factory';
 import {
   buildCMRProduct,
   buildOnDemandJob,
@@ -19,10 +20,6 @@ import {
   DownloadActionFormats,
   DownloadQueueExportOptionsComponent,
 } from './download-queue-export-options.component';
-import {
-  buildHarmonyJob,
-  buildHarmonyQueueItem,
-} from '@testing/harmony-factory';
 
 describe('DownloadQueueExportOptionsComponent', () => {
   let fixture: ComponentFixture<DownloadQueueExportOptionsComponent>;
