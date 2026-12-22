@@ -5,9 +5,8 @@ import {
   AsfApiOutputFormat,
   QueuedHyp3Job,
   DownloadStatus,
+  DownloadQueueItem,
 } from '@models';
-
-import { DownloadQueueItem } from './queue.reducer';
 
 export enum QueueActionType {
   ADD_ITEMS = '[Queue] Add Items',

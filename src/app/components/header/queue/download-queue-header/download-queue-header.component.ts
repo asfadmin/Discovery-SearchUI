@@ -5,10 +5,9 @@ import { MatIcon } from '@angular/material/icon';
 import { TranslateModule } from '@ngx-translate/core';
 
 import { DocsModalComponent } from '@components/shared/docs-modal/docs-modal.component';
-import { Breakpoints, QUEUE_TABS, Tab } from '@models';
+import { Breakpoints, QUEUE_TABS, Tab, DownloadQueueItem } from '@models';
 import { ReadableSizeFromBytesPipe } from '@pipes/readable-size-from-bytes.pipe';
 import { ScreenSizeService } from '@services';
-import { DownloadQueueItem } from '@store/queue';
 
 @Component({
   selector: 'app-download-queue-header',

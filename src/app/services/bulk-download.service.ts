@@ -2,8 +2,8 @@ import { HttpClient, HttpResponse } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { Observable } from 'rxjs';
 
+import { DownloadQueueItem } from '@models';
 import { EnvironmentService } from '@services/environment.service';
-import { DownloadQueueItem } from '@store/queue';
 
 @Injectable({
   providedIn: 'root',

@@ -33,7 +33,7 @@ import {
 import { SubSink } from 'subsink';
 
 import * as models from '@models';
-import { CMRProduct, QueuedHyp3Job } from '@models';
+import { isCMRProduct, CMRProduct, QueuedHyp3Job } from '@models';
 import * as services from '@services';
 import { AppState } from '@store';
 import * as filtersStore from '@store/filters';
@@ -285,7 +285,7 @@ export class ScenesListComponent
       debounceTime(0),
       map(([queueProducts, searchScenes]) => {
         const queuedProductGroups: Record<string, string[]> = queueProducts
-          .filter(queueStore.isCMRProduct)
+          .filter(isCMRProduct)
           .reduce((total, product) => {
             const groupCriteria = this.getGroupCriteria(product);
             const scene = total[groupCriteria] || [];
