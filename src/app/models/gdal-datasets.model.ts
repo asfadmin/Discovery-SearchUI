@@ -863,6 +863,23 @@ export class GDALCategory {
 
     return tree;
   }
+
+  public flatten(): GDALDataset[] {
+    const datasets: GDALDataset[] = [];
+
+    if (Array.isArray(this.datasets)) {
+      datasets.push(...this.datasets);
+    } else {
+      datasets.push(...Object.values(this.datasets));
+    }
+
+    return [
+      ...datasets,
+      ...Object.values(this.categories).flatMap((category) =>
+        category.flatten(),
+      ),
+    ];
+  }
 }
 
 export type NodeType =

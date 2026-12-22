@@ -9,7 +9,7 @@ import { HarmonyJobComponent } from '@components/shared/harmony-jobs-queue/harmo
 import { StepComponent } from '@components/shared/step-by-step/step/step.component';
 import { StepByStepHeaderComponent } from '@components/shared/step-by-step/step-by-step-header/step-by-step-header.component';
 import { StepByStepComponent } from '@components/shared/step-by-step/step-by-step.component';
-import { GDALCategory, HarmonyJob } from '@models';
+import { CMRProduct, GDALCategory, HarmonyJob } from '@models';
 import { HarmonyService, WktService } from '@services';
 import { GdalProductInfo, GdalService } from '@services/gdal/gdal.service';
 
@@ -26,7 +26,7 @@ interface HarmonyConfigModel {
 
 export interface HarmonyCustomizeDialogData {
   product: GdalProductInfo;
-  collectionId: string;
+  cmrProduct: CMRProduct;
   datasets: GDALCategory;
 }
 
@@ -87,6 +87,17 @@ export class HarmonyCustomizeDialogComponent {
   async submit() {
     const harmonyConfig = this.harmonyConfigForm().value();
 
+    const polarizations = [
+      ...new Set(
+        harmonyConfig.selectedDatasets.flatMap(
+          (datasetPath) =>
+            this.data.datasets
+              .flatten()
+              .find((dataset) => dataset.path === datasetPath)?.polarization,
+        ),
+      ),
+    ].join(', ');
+
     const response = await this.harmonyService.submitJob({
       variables: harmonyConfig.selectedDatasets.map((path) => path.slice(1)),
       granuleName: this.data.product.name,
@@ -100,6 +111,13 @@ export class HarmonyCustomizeDialogComponent {
             .getGeometry()
             .getExtent()
         : null,
+      labels: [
+        'Vertex',
+        `Acquired ${this.data.cmrProduct.metadata.date.format('MM/DD/YYYY')}`,
+        `${this.data.product.productType} ${polarizations}`,
+        `Track ${this.data.cmrProduct.metadata.path} ${this.data.cmrProduct.metadata.flightDirection} Frame ${this.data.cmrProduct.metadata.frame}`,
+        this.data.cmrProduct.metadata.nisar.crid,
+      ].filter(Boolean),
     });
 
     this.submittedJob.set(response);
