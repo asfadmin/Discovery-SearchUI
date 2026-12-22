@@ -86,19 +86,19 @@ export function searchReducer(
         isCanceled: false,
       };
     }
-
-    case SearchActionType.DISPLACEMENT_SEARCH_RESPONSE: {
+    case SearchActionType.PAIR_SELECTION_RESPONSE: {
       return {
         ...state,
-        totalResults: 1,
+        totalResults: 250,
         isLoading: false,
         isCanceled: false,
       };
     }
 
-    case SearchActionType.PAIR_SELECTION_RESPONSE: {
+    case SearchActionType.DISPLACEMENT_SEARCH_RESPONSE: {
       return {
         ...state,
+        totalResults: 1,
         isLoading: false,
         isCanceled: false,
       };

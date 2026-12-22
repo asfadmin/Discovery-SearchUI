@@ -1,6 +1,10 @@
 import { Action } from '@ngrx/store';
 
 import { CMRProduct, SearchType } from '@models';
+import {
+  PairMapProduct,
+  PairSelectionProduct,
+} from '@models/pair-selection.model';
 
 export enum SearchActionType {
   MAKE_SEARCH = '[Search] Make A Search',
@@ -85,7 +89,12 @@ export class TimeseriesSearchResponse implements Action {
 export class PairSelectionResponse implements Action {
   public readonly type = SearchActionType.PAIR_SELECTION_RESPONSE;
 
-  constructor(public payload: object) {}
+  constructor(
+    public payload: {
+      files: CMRProduct[];
+      totalCount: number;
+    },
+  ) {}
 }
 
 export class SearchError implements Action {

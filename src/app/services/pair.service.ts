@@ -83,7 +83,8 @@ export class PairService {
 
         if (
           searchType === SearchType.BASELINE ||
-          searchType === SearchType.SBAS
+          searchType === SearchType.SBAS ||
+          searchType === SearchType.PAIR_SELECTION
         ) {
           pairs = this.makePairs(
             scenes,

@@ -1,0 +1,65 @@
+<mat-card
+  class="mp0"
+  [ngClass]="{
+    'desktop-header--layout': breakpoint > breakpoints.SMALL,
+    'desktop-header--small-layout': breakpoint <= breakpoints.SMALL,
+  }"
+>
+  <mat-card-subtitle class="header">
+    <app-scenes-list-header></app-scenes-list-header>
+  </mat-card-subtitle>
+
+  <div class="app-scene-list">
+    <app-scenes-list [resize$]="resize$()"></app-scenes-list>
+  </div>
+</mat-card>
+<button (click)="switch()">Switch</button>
+<mat-card
+  class="mp0 no-box-shadow"
+  [ngClass]="{
+    'criteria-header--layout': breakpoint <= breakpoints.MEDIUM,
+    'criteria-header--small-layout': breakpoint > breakpoints.MEDIUM,
+  }"
+>
+  <mat-card-subtitle
+    [class.medium-header]="breakpoint <= breakpoints.MEDIUM"
+    class="header"
+  >
+    <div class="baseline-header-button-group">
+      <mat-button-toggle-group
+        name="baselineCriteria"
+        class="fx-empty criteria-button-group baseline-criteria-button-toggle-group"
+      >
+        <mat-button-toggle
+          class="control-mat-button-toggle baseline-criteria-button-toggle"
+          (click)="onToggleFiltersMenu()"
+        >
+          {{ 'BASELINE_CRITERIA' | translate
+          }}<mat-icon class="more-horiz">more_horiz</mat-icon>
+        </mat-button-toggle>
+      </mat-button-toggle-group>
+    </div>
+  </mat-card-subtitle>
+  @if (isBaseline) {
+    <app-baseline-chart class="baseline-chart"></app-baseline-chart>
+  } @else {
+    <div class="sbas-chart-row">
+      <div class="sbas-column-1">
+        <app-sbas-sliders></app-sbas-sliders>
+      </div>
+
+      <div id="sbas-chart-column" class="sbas-column-2">
+        <app-sbas-chart
+          [zoomIn$]="zoomInChart$"
+          [zoomToFit$]="zoomToFitChart$"
+          [zoomOut$]="zoomOutChart$"
+        >
+        </app-sbas-chart>
+      </div>
+    </div>
+
+    <div class="sbas-filter-row">
+      <app-sbas-sliders-two></app-sbas-sliders-two>
+    </div>
+  }
+</mat-card>

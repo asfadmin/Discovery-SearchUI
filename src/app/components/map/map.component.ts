@@ -57,6 +57,7 @@ import { FiltersDropdownComponent } from '../filters-dropdown/filters-dropdown.c
 import { LayerSelectorComponent } from './map-controls/layer-selector/layer-selector.component';
 import { MapControlsComponent } from './map-controls/map-controls.component';
 import { FeatureSelectorComponent } from './map-overlays/feature-selector/feature-selector.component';
+import { PairsStore } from '@store/pairs/pairs.reducer';
 
 enum FullscreenControls {
   MAP = 'Map',
@@ -97,6 +98,8 @@ export class MapComponent implements OnInit, OnDestroy {
   dialog = inject(MatDialog);
   private pointHistoryService = inject(PointHistoryService);
   private disclaimerService = inject(DisplacementDisclaimerService);
+
+  private pairsStore = inject(PairsStore);
 
   readonly loadUrlState = output<void>();
   @ViewChild('overlay', { static: true }) overlayRef: ElementRef;
@@ -706,7 +709,14 @@ export class MapComponent implements OnInit, OnDestroy {
       feature &&
       this.mapService.getFeatureType(feature) === models.FeatureType.FRAME
     ) {
-      this.buildOnDemandStackWithFeature(feature);
+      if (this.searchType() === models.SearchType.PAIR_SELECTION) {
+        console.log('do a thing');
+
+        this.store$.dispatch(new searchStore.MakeSearch());
+        return;
+      } else {
+        this.buildOnDemandStackWithFeature(feature);
+      }
       this.mapService.clearMultipleFeatureOverlay();
     }
     this.mapService.handleFeature(feature);

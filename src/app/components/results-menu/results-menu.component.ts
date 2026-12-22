@@ -25,6 +25,7 @@ import * as uiStore from '@store/ui';
 import { BaselineResultsMenuComponent } from './baseline-results-menu/baseline-results-menu.component';
 import { DesktopResultsMenuComponent } from './desktop-results-menu/desktop-results-menu.component';
 import { MobileResultsMenuComponent } from './mobile-results-menu/mobile-results-menu.component';
+import { PairSelectionResultsMenuComponent } from './pair-selection-results-menu/pair-selection-results-menu.component';
 import { SBASResultsMenuComponent } from './sbas-results-menu/sbas-results-menu.component';
 import { TimeseriesResultsMenuComponent } from './timeseries-results-menu/timeseries-results-menu.component';
 
@@ -40,6 +41,7 @@ import { TimeseriesResultsMenuComponent } from './timeseries-results-menu/timese
     TimeseriesResultsMenuComponent,
     BaselineResultsMenuComponent,
     SBASResultsMenuComponent,
+    PairSelectionResultsMenuComponent,
     MobileResultsMenuComponent,
     MatButton,
     AsyncPipe,

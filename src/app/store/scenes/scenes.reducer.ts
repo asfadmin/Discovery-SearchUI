@@ -131,6 +131,8 @@ export function scenesReducer(
 
         scenes[groupId] = Array.from(new Set(productNames));
       }
+      console.log(scenes);
+      console.log(products);
 
       return {
         ...state,

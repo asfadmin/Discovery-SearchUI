@@ -16,7 +16,9 @@
       class="rectangle-wrapper w100"
     >
       @if (
-        products().length !== 0 || searchType() === SearchTypes.CUSTOM_PRODUCTS
+        products().length !== 0 ||
+        searchType() === SearchTypes.CUSTOM_PRODUCTS ||
+        searchType() === SearchTypes.PAIR_SELECTION
       ) {
         <div
           id="result-div"
@@ -43,17 +45,22 @@
           <div
             [class.hidden]="
               (areNoScenes$ | async) &&
-              searchType() !== SearchTypes.CUSTOM_PRODUCTS
+              searchType() !== SearchTypes.CUSTOM_PRODUCTS &&
+              searchType() !== SearchTypes.PAIR_SELECTION
             "
             class="h100 results-pane"
           >
-            @if (products().length !== 0) {
+            @if (
+              products().length !== 0 &&
+              searchType() !== SearchTypes.PAIR_SELECTION
+            ) {
               <div class="results-menu--background h100 w100 mp0 fx-row">
                 @if (breakpoint > breakpoints.MOBILE) {
                   @if (
                     searchType() !== SearchTypes.BASELINE &&
                     searchType() !== SearchTypes.SBAS &&
-                    searchType() !== SearchTypes.DISPLACEMENT
+                    searchType() !== SearchTypes.DISPLACEMENT &&
+                    searchType() !== SearchTypes.PAIR_SELECTION
                   ) {
                     <app-desktop-results-menu
                       class="w100 h100 results-menu--layout"
@@ -131,6 +138,14 @@
                     <mat-icon>comment</mat-icon>{{ 'FEEDBACK' | translate }}</a
                   >
                 </div>
+              </div>
+            }
+            @if (searchType() === SearchTypes.PAIR_SELECTION) {
+              <div class="results-menu--background h100 w100 mp0 fx-row">
+                <app-pair-selection-results-menu
+                  class="w100 h100 results-menu--layout"
+                  [resize$]="resize$"
+                />
               </div>
             }
           </div>

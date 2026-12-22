@@ -60,6 +60,7 @@ import {
   getareResultsOutOfDate,
   getSearchType,
 } from './search.reducer';
+import tempResponse from '@store/search/temp.json';
 
 @Injectable()
 export class SearchEffects {
@@ -431,6 +432,31 @@ export class SearchEffects {
     ),
   );
 
+  public pairSelectionSearchResponse = createEffect(() =>
+    this.actions$.pipe(
+      ofType<searchStore.PairSelectionResponse>(
+        SearchActionType.PAIR_SELECTION_RESPONSE,
+      ),
+      withLatestFrom(this.store$.select(getSearchType)),
+      filter(([_, searchType]) => searchType === SearchType.PAIR_SELECTION),
+      switchMap(([action, _]) => {
+        console.log(action);
+        console.log('test');
+        const output: any[] = [
+          new scenesStore.SetScenes({
+            products: action.payload.files,
+            searchType: models.SearchType.PAIR_SELECTION,
+          }),
+          new uiStore.OpenResultsMenu(),
+        ];
+        if (action.payload.totalCount) {
+          output.push(new SetSearchAmount(250));
+        }
+        return output;
+      }),
+    ),
+  );
+
   public showResultsMenuOnSearchResponse = createEffect(() =>
     this.actions$.pipe(
       ofType<SearchResponse>(SearchActionType.SEARCH_RESPONSE),
@@ -682,9 +708,29 @@ export class SearchEffects {
     return of(new TimeseriesSearchResponse({}));
   }
 
+  // export type PairSelectionProduct = Pick<CMRProduct, 'id' | 'name'> & {
+  //   metadata: Pick<
+  //     CMRProductMetadata,
+  //     | 'date'
+  //     | 'stopDate'
+  //     | 'temporal'
+  //     | 'perpendicular'
+  //     | 'polygon'
+  //     | 'absoluteOrbit'
+  //     | 'polarization'
+  //   >;
+  // };
+
   private pairSelectionQuery$() {
     // TODO: This should be an actual sbas/baseline request when the process is more refined, but needs to be called _after_ frame selection
-    return of(new searchStore.PairSelectionResponse({}));
+    const temp = this.productService.fromResponse(tempResponse);
+    console.log(temp);
+    return of(
+      new searchStore.PairSelectionResponse({
+        files: temp,
+        totalCount: 250,
+      }),
+    );
   }
 
   private findCountries(shapeString: string) {
