@@ -7,12 +7,14 @@ import {
   OnDestroy,
   inject,
   Signal,
+  computed,
+  effect,
+  Injector,
 } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
 import { Store } from '@ngrx/store';
 import { TranslateService, TranslateModule } from '@ngx-translate/core';
 import * as d3 from 'd3';
-import { combineLatest } from 'rxjs';
-import { map, tap, filter } from 'rxjs/operators';
 import { SubSink } from 'subsink';
 
 import { criticalBaselineFor, CMRProduct } from '@models';
@@ -24,6 +26,7 @@ import * as queueStore from '@store/queue';
 import * as scenesStore from '@store/scenes';
 
 import { ResizedDirective } from '../../directives/resized.directive';
+
 export enum ChartDatasets {
   MASTER = 0,
   SELECTED = 1,
@@ -49,12 +52,12 @@ export class BaselineChartComponent implements OnInit, OnDestroy {
   private store$ = inject<Store<AppState>>(Store);
   private scenesService = inject(ScenesService);
   private screenSize = inject(services.ScreenSizeService);
+  private injector = inject(Injector);
 
   @ViewChild('baselineChart', { static: true }) baselineChart: ElementRef;
   public breakpoint$ = this.screenSize.breakpoint$;
   public breakpoints = models.Breakpoints;
 
-  private criticalBaseline: number;
   private isFirstLoad = true;
   private offsets: Signal<{
     temporal: number;
@@ -86,34 +89,56 @@ export class BaselineChartComponent implements OnInit, OnDestroy {
   private hoveredElement;
   private clipContainer;
 
+  // To move to inputs?
+  filteredScenes = toSignal(this.scenesService.scenes$);
+  allProducts = this.store$.selectSignal(scenesStore.getAllProducts);
+
+  selectedScene = this.store$.selectSignal(scenesStore.getSelectedScene);
+  queuedProductIds = this.store$.selectSignal(queueStore.getQueuedProductIds);
+  masterName = this.store$.selectSignal(scenesStore.getMasterName);
+
+  criticalBaseline = computed(() => {
+    return criticalBaselineFor(this.filteredScenes().at(-1));
+  });
+
+  products = computed(() => {
+    return this.filteredScenes().map(this.productToPoint);
+  });
+
+  downloadPoints = computed(() => {
+    const ids = new Set(this.queuedProductIds());
+
+    return this.allProducts()
+      .filter((product) => ids.has(product.id))
+      .map(this.productToPoint);
+  });
+
+  masterPoint = computed(() => {
+    const scene = this.allProducts()
+      .filter((product) => product.name === this.masterName())
+      .pop();
+    if (scene) {
+      return this.productToPoint(scene);
+    }
+  });
+
   ngOnInit(): void {
     this.createSVG();
-    const products$ = this.scenesService.scenes$.pipe(
-      tap((products) =>
-        products.map(
-          (product) => (this.criticalBaseline = criticalBaselineFor(product)),
-        ),
-      ),
-      map((products) => products.map(this.productToPoint)),
-    );
 
-    this.subs.add(
-      combineLatest([
-        products$,
-        this.store$.select(scenesStore.getSelectedScene),
-      ]).subscribe(([points, selected]) => {
-        const extrema = this.determineMinMax(points);
+    effect(
+      () => {
+        const extrema = this.determineMinMax(this.products());
         const { minDataset, maxDataset } =
           this.criticalBaselineDataset(extrema);
 
-        if (selected) {
-          const selectedPoint = this.productToPoint(selected);
+        if (this.selectedScene()) {
+          const selectedPoint = this.productToPoint(this.selectedScene());
           this.setDataset(ChartDatasets.SELECTED, [selectedPoint]);
         } else {
           this.setDataset(ChartDatasets.SELECTED, []);
         }
 
-        this.setDataset(ChartDatasets.PRODUCTS, points);
+        this.setDataset(ChartDatasets.PRODUCTS, this.products());
         this.setDataset(ChartDatasets.MIN_CRITICAL, minDataset);
         this.setDataset(ChartDatasets.MAX_CRITICAL, maxDataset);
         if (this.isFirstLoad) {
@@ -134,42 +159,21 @@ export class BaselineChartComponent implements OnInit, OnDestroy {
           this.isFirstLoad = false;
         }
         this.updateChart();
-      }),
+      },
+      { injector: this.injector },
+    );
+    effect(
+      () => {
+        this.setDataset(ChartDatasets.DOWNLOADS, this.downloadPoints());
+      },
+      { injector: this.injector },
     );
 
-    this.subs.add(
-      combineLatest([
-        this.store$.select(queueStore.getQueuedProductIds),
-        this.store$.select(scenesStore.getAllProducts),
-      ])
-        .pipe(
-          map(([queueIds, products]) => {
-            const ids = new Set(queueIds);
-
-            return products.filter((product) => ids.has(product.id));
-          }),
-          map((products) => products.map(this.productToPoint)),
-        )
-        .subscribe((points) => {
-          this.setDataset(ChartDatasets.DOWNLOADS, points);
-        }),
-    );
-
-    this.subs.add(
-      combineLatest([
-        this.store$.select(scenesStore.getMasterName),
-        this.store$.select(scenesStore.getAllProducts),
-      ])
-        .pipe(
-          map(([masterName, products]) =>
-            products.filter((product) => product.name === masterName).pop(),
-          ),
-          filter((product) => !!product),
-          map(this.productToPoint),
-        )
-        .subscribe((point) => {
-          this.setDataset(ChartDatasets.MASTER, [point]);
-        }),
+    effect(
+      () => {
+        this.setDataset(ChartDatasets.MASTER, [this.masterPoint()]);
+      },
+      { injector: this.injector },
     );
   }
 
@@ -404,13 +408,13 @@ export class BaselineChartComponent implements OnInit, OnDestroy {
     const buffer = (max.x - min.x) * 0.25;
 
     const minDataset = [
-      { x: min.x - buffer - 10, y: -this.criticalBaseline },
-      { x: max.x + buffer + 10, y: -this.criticalBaseline },
+      { x: min.x - buffer - 10, y: -this.criticalBaseline() },
+      { x: max.x + buffer + 10, y: -this.criticalBaseline() },
     ];
 
     const maxDataset = [
-      { x: min.x - buffer - 10, y: this.criticalBaseline },
-      { x: max.x + buffer + 10, y: this.criticalBaseline },
+      { x: min.x - buffer - 10, y: this.criticalBaseline() },
+      { x: max.x + buffer + 10, y: this.criticalBaseline() },
     ];
 
     return { minDataset, maxDataset };
