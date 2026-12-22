@@ -4,7 +4,6 @@ import {
   OnInit,
   ViewChild,
   ElementRef,
-  OnDestroy,
   inject,
   Signal,
   computed,
@@ -15,7 +14,6 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { Store } from '@ngrx/store';
 import { TranslateService, TranslateModule } from '@ngx-translate/core';
 import * as d3 from 'd3';
-import { SubSink } from 'subsink';
 
 import { criticalBaselineFor, CMRProduct } from '@models';
 import * as models from '@models';
@@ -47,7 +45,7 @@ interface Point {
   styleUrls: ['./baseline-chart.component.scss'],
   imports: [ResizedDirective, AsyncPipe, TranslateModule],
 })
-export class BaselineChartComponent implements OnInit, OnDestroy {
+export class BaselineChartComponent implements OnInit {
   translate = inject(TranslateService);
   private store$ = inject<Store<AppState>>(Store);
   private scenesService = inject(ScenesService);
@@ -63,7 +61,6 @@ export class BaselineChartComponent implements OnInit, OnDestroy {
     temporal: number;
     perpendicular: number;
   }> = this.store$.selectSignal(scenesStore.getMasterOffsets);
-  private subs = new SubSink();
 
   private data = [[], [], [], [], [], [], [], []];
   private svg;
@@ -456,9 +453,5 @@ export class BaselineChartComponent implements OnInit, OnDestroy {
     this.xAxis.call(d3.axisBottom(this.x).tickSize(-this.height));
     this.yAxis.call(d3.axisLeft(this.y).tickSize(-this.width));
     this.updateChart();
-  }
-
-  ngOnDestroy() {
-    this.subs.unsubscribe();
   }
 }
