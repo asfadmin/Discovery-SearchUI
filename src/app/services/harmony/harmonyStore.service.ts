@@ -6,6 +6,7 @@ import {
   linkedSignal,
   resource,
   signal,
+  untracked,
 } from '@angular/core';
 
 import { HarmonyJob, HarmonyJobParameters, HarmonyJobsResp } from '@models';
@@ -15,8 +16,9 @@ import { HarmonyAPIService } from './harmonyAPI.service';
 @Injectable({
   providedIn: 'root',
 })
-export class HarmonyService {
-  harmony = inject(HarmonyAPIService);
+export class HarmonyStore {
+  api = inject(HarmonyAPIService);
+  private heartbeat = signal<number | null>(null);
   private page = signal<number>(0);
   private label = signal<string | null>(null);
   public filterLabel = this.label.asReadonly();
@@ -29,7 +31,11 @@ export class HarmonyService {
       label: this.label(),
     }),
     loader: async ({ params }) => {
-      const response = this.harmony.getJobs(params.page, params.label);
+      if (params.page === 0) {
+        return undefined;
+      }
+
+      const response = this.api.getJobs(params.page, params.label);
 
       return { response: await response, page: params.page };
     },
@@ -85,10 +91,10 @@ export class HarmonyService {
       this.pageResource.value()?.response.jobs.length > 0,
   );
 
-  public hasToken = computed(() => this.harmony.hasToken());
+  public hasToken = computed(() => this.api.hasToken());
 
   public async submitJob(parameters: HarmonyJobParameters) {
-    const job = await this.harmony.submitHarmonyJob(parameters);
+    const job = await this.api.submitHarmonyJob(parameters);
 
     this.setJob(job);
     this.submittedJobId.set(job.jobID);
@@ -107,12 +113,17 @@ export class HarmonyService {
   }
 
   public async getJob(id: string): Promise<void> {
-    const job = await this.harmony.getHarmonyJob(id);
+    const job = await this.api.getHarmonyJob(id);
 
     this.setJob(job);
   }
 
   public reloadJobs() {
+    if (this.page() === 1) {
+      this.pageResource.reload();
+      return;
+    }
+
     this.page.set(1);
   }
 
@@ -137,12 +148,28 @@ export class HarmonyService {
 
   constructor() {
     effect((onCleanup) => {
-      const intervalId = setInterval(() => {
-        this.updateJobs();
-      }, 1000);
+      let heartbeat: number | null = null;
+      untracked(() => {
+        heartbeat = this.heartbeat();
+      });
+
+      if (this.hasToken()) {
+        if (heartbeat) {
+          window.clearInterval(heartbeat);
+        }
+
+        this.heartbeat.set(
+          window.setInterval(() => {
+            this.updateJobs();
+          }, 1000),
+        );
+      } else {
+        window.clearInterval(heartbeat);
+        this.heartbeat.set(null);
+      }
 
       onCleanup(() => {
-        clearInterval(intervalId);
+        window.clearInterval(heartbeat);
       });
     });
   }

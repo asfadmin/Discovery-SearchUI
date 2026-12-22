@@ -1,10 +1,11 @@
 import { DatePipe } from '@angular/common';
 import { Component, input, computed, inject, model } from '@angular/core';
 import { MatListModule } from '@angular/material/list';
+import { TranslatePipe } from '@ngx-translate/core';
 
 import { DatasetChipComponent } from '@components/shared/product-customize-menu/gdal-customize-dialog/gdal-dataset-selector/dataset-info/dataset-chip/dataset-chip.component';
 import { HarmonyJob, isHarmonyJobExpired, getDataLinks } from '@models';
-import { HarmonyService } from '@services/harmony/harmonyStore.service';
+import { HarmonyStore } from '@services/harmony/harmonyStore.service';
 
 import { HarmonyJobDetailComponent } from './harmony-job-detail/harmony-job-detail.component';
 import { HarmonyJobStatusComponent } from './harmony-job-status/harmony-job-status.component';
@@ -17,6 +18,7 @@ import { HarmonyJobStatusComponent } from './harmony-job-status/harmony-job-stat
     HarmonyJobDetailComponent,
     HarmonyJobStatusComponent,
     DatasetChipComponent,
+    TranslatePipe,
   ],
   templateUrl: './harmony-job.component.html',
   styleUrl: './harmony-job.component.scss',
@@ -26,7 +28,7 @@ export class HarmonyJobComponent {
   alwaysShowDetails = input<boolean>(false);
   selectedJobs = model<string[]>([]);
 
-  service = inject(HarmonyService);
+  service = inject(HarmonyStore);
 
   selected = computed(
     () =>

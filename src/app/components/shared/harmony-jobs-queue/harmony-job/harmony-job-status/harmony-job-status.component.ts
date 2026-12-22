@@ -14,7 +14,7 @@ export class HarmonyJobStatusComponent {
   job = input.required<HarmonyJob>();
 
   status = computed(() => this.job().status);
-  isLoading = computed(() => this.job().state === 'loading');
+  isLoading = computed(() => !this.job());
   isExpired = computed(() => isHarmonyJobExpired(this.job()));
 
   chipClass = computed(() =>

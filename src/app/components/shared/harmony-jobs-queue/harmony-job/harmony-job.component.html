@@ -1,32 +1,38 @@
-<mat-list-item
-  [disabled]="isExpired()"
-  [disableRipple]="isExpired()"
-  (click)="toggle()"
->
-  <span matListItemTitle>
-    <b>
-      {{ job().createdAt | date }}
-    </b>
-    -
-    {{ job().serviceName }}
-  </span>
-  <span matListItemLine>
-    @for (label of job().labels; track label) {
-      <app-dataset-chip> {{ label }} </app-dataset-chip>
-    }
-  </span>
+@if (!job()) {
+  <mat-list-item>
+    {{ 'LOADING' | translate }}
+  </mat-list-item>
+} @else {
+  <mat-list-item
+    [disabled]="isExpired()"
+    [disableRipple]="isExpired()"
+    (click)="toggle()"
+    (keydown.enter)="toggle()"
+    (keydown.space)="toggle()"
+  >
+    <span matListItemTitle>
+      <b>
+        {{ job().createdAt | date }}
+      </b>
+      -
+      {{ job().serviceName }}
+    </span>
+    <span matListItemLine>
+      @for (label of job().labels; track label) {
+        <app-dataset-chip> {{ label }} </app-dataset-chip>
+      }
+    </span>
 
-  <span matListItemMeta class="job-actions">
-    @if (job().state === 'loaded') {
+    <span matListItemMeta class="job-actions">
       @let numLinks = dataLinks().length;
       <span class="num-links">
         {{ numLinks }} Data File{{ numLinks === 1 ? '' : 's' }}
       </span>
-    }
-    <app-harmony-job-status [job]="job()" />
-  </span>
-</mat-list-item>
+      <app-harmony-job-status [job]="job()" />
+    </span>
+  </mat-list-item>
 
-@if (displayDetails()) {
-  <app-harmony-job-detail [job]="job()" />
+  @if (displayDetails()) {
+    <app-harmony-job-detail [job]="job()" />
+  }
 }

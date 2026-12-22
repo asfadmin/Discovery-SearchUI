@@ -5,7 +5,7 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { TranslatePipe } from '@ngx-translate/core';
 
-import { HarmonyService } from '@services/harmony/harmonyStore.service';
+import { HarmonyStore } from '@services/harmony/harmonyStore.service';
 
 @Component({
   selector: 'app-harmony-label-filter',
@@ -22,14 +22,14 @@ import { HarmonyService } from '@services/harmony/harmonyStore.service';
       <input matInput [(ngModel)]="label" />
       <mat-hint>Filter jobs by label</mat-hint>
     </mat-form-field>
-    <button matButton (click)="setLabel()">{{ 'SEARCH' | translate }}</button>
+    <button matButton (click)="setLabel()" (keydown.enter)="setLabel()">
+      {{ 'SEARCH' | translate }}
+    </button>
   `,
 })
 export class HarmonyLabelFilterComponent {
   label = linkedSignal<string | null>(() => this.harmonyService.filterLabel());
-  harmonyService = inject(HarmonyService);
-
-  private state = linkedSignal(() => ({ text: this.label() ?? '' }));
+  harmonyService = inject(HarmonyStore);
 
   setLabel() {
     this.harmonyService.setLabel(this.label());

@@ -5,7 +5,7 @@ import { By } from '@angular/platform-browser';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { HarmonyJob } from '@models';
-import { HarmonyService } from '@services';
+import { HarmonyStore } from '@services';
 import {
   buildExpiredHarmonyJob,
   buildHarmonyJob,
@@ -48,7 +48,7 @@ describe('HarmonyJobComponent', () => {
       imports: [HarmonyJobComponent],
       providers: [
         {
-          provide: HarmonyService,
+          provide: HarmonyStore,
           useValue: { getJob: getJob, jobsById: jobsById },
         },
       ],
@@ -96,7 +96,7 @@ describe('HarmonyJobComponent', () => {
 
   describe('loaded job', () => {
     it('shows number of data files if loaded', () => {
-      render(buildHarmonyJob({ state: 'loaded', links: buildLinks(5) }));
+      render(buildHarmonyJob({ links: buildLinks(5) }));
 
       expect(el.querySelector('.num-links')?.textContent?.trim()).toBe(
         '5 Data Files',
@@ -104,7 +104,7 @@ describe('HarmonyJobComponent', () => {
     });
 
     it('uses the singular for one data file', () => {
-      render(buildHarmonyJob({ state: 'loaded', links: buildLinks(1) }));
+      render(buildHarmonyJob({ links: buildLinks(1) }));
 
       expect(el.querySelector('.num-links')?.textContent?.trim()).toBe(
         '1 Data File',

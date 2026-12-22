@@ -9,7 +9,7 @@ import { TranslateModule } from '@ngx-translate/core';
 
 import { HarmonyJobComponent } from '@components/shared/harmony-jobs-queue/harmony-job/harmony-job.component';
 import { HarmonyLabelFilterComponent } from '@components/shared/harmony-jobs-queue/harmony-label-filter/harmony-label-filter.component';
-import { HarmonyService } from '@services/harmony/harmonyStore.service';
+import { HarmonyStore } from '@services/harmony/harmonyStore.service';
 
 @Component({
   selector: 'app-harmony-jobs-queue',
@@ -21,13 +21,14 @@ import { HarmonyService } from '@services/harmony/harmonyStore.service';
     MatButtonModule,
     ScrollingModule,
   ],
+  providers: [HarmonyStore],
   templateUrl: './harmony-jobs-queue.component.html',
   styleUrl: './harmony-jobs-queue.component.scss',
 })
 export class HarmonyJobsQueueComponent {
   @ViewChild(CdkVirtualScrollViewport) viewport!: CdkVirtualScrollViewport;
 
-  harmony = inject(HarmonyService);
+  harmony = inject(HarmonyStore);
 
   jobs = computed(() => this.harmony.jobs());
   selectedJobs = signal<string[]>([]);

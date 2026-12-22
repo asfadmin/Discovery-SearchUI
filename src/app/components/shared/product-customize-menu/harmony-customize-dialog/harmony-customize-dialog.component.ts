@@ -1,4 +1,4 @@
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { disabled, form, minLength, pattern } from '@angular/forms/signals';
 import { MatButtonModule } from '@angular/material/button';
 import { MAT_DIALOG_DATA } from '@angular/material/dialog';
@@ -12,7 +12,7 @@ import { StepByStepComponent } from '@components/shared/step-by-step/step-by-ste
 import { GDALCategory } from '@models';
 import { WktService } from '@services';
 import { GdalProductInfo, GdalService } from '@services/gdal/gdal.service';
-import { HarmonyService } from '@services/harmony/harmonyStore.service';
+import { HarmonyStore } from '@services/harmony/harmonyStore.service';
 
 import { GDALDatasetSelectorComponent } from '../gdal-customize-dialog/gdal-dataset-selector/gdal-dataset-selector.component';
 import {
@@ -44,6 +44,7 @@ export interface HarmonyCustomizeDialogData {
     MatButtonModule,
     HarmonyJobComponent,
   ],
+  providers: [HarmonyStore],
   templateUrl: './harmony-customize-dialog.component.html',
   styleUrl: './harmony-customize-dialog.component.scss',
 })
@@ -51,7 +52,7 @@ export class HarmonyCustomizeDialogComponent {
   readonly data = inject<HarmonyCustomizeDialogData>(MAT_DIALOG_DATA);
   readonly gdalService = inject(GdalService);
 
-  harmonyService = inject(HarmonyService);
+  harmonyStore = inject(HarmonyStore);
   wktService = inject(WktService);
 
   harmonyConfigModel = signal<HarmonyConfigModel>({
@@ -62,11 +63,6 @@ export class HarmonyCustomizeDialogComponent {
       cutlineWKT: this.gdalService.searchPolygon(),
     },
   });
-
-  submitted = signal<boolean>(false);
-  submittedJob = computed(() =>
-    this.submitted() ? this.harmonyService.submittedJob() : null,
-  );
 
   harmonyConfigForm = form(this.harmonyConfigModel, (schemaPath) => {
     disabled(
@@ -88,15 +84,15 @@ export class HarmonyCustomizeDialogComponent {
     );
   });
 
-  submit() {
+  async submit() {
     const harmonyConfig = this.harmonyConfigForm().value();
 
-    this.harmonyService.submitJob({
+    await this.harmonyStore.submitJob({
       variables: harmonyConfig.selectedDatasets.map((path) => path.slice(1)),
       granuleName: this.data.product.name,
       format: 'image/tiff',
       outputCrs: harmonyConfig.geospatial.selectedProjection,
-      collectionID: 'NISAR_L2_GCOV_V1',
+      collectionID: this.data.collectionId,
       forceAsync: true,
       boundingBox: harmonyConfig.geospatial.cropToAOI
         ? this.wktService
@@ -105,7 +101,5 @@ export class HarmonyCustomizeDialogComponent {
             .getExtent()
         : null,
     });
-
-    this.submitted.set(true);
   }
 }

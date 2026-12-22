@@ -14,7 +14,7 @@ import * as userStore from '@store/user';
 
 const HARMONY_URL = 'https://harmony.earthdata.nasa.gov';
 const HARMONY_JOBS_URL = `${HARMONY_URL}/jobs`;
-const HARMONY_SUBMIT_JOB_URL = (collectionId) =>
+const HARMONY_SUBMIT_JOB_URL = (collectionId: string) =>
   `${HARMONY_URL}/${collectionId}/ogc-api-coverages/1.0.0/collections/parameter_vars/coverage/rangeset`;
 const HARMONY_JOB_URL = (jobId: string) => `${HARMONY_JOBS_URL}/${jobId}`;
 
@@ -40,7 +40,7 @@ export class HarmonyAPIService {
     parameters: HarmonyJobParameters,
   ): Promise<HarmonyJob> {
     if (!parameters) {
-      return undefined;
+      throw Error('submitHarmonyJob called with falsey parameters object.');
     }
 
     let httpParams = new HttpParams({ encoder: strictCodec })
@@ -81,7 +81,7 @@ export class HarmonyAPIService {
 
   async getJobs(page: number, label: string): Promise<HarmonyJobsResp> {
     if (page === 0) {
-      return undefined;
+      return;
     }
 
     let httpParams = new HttpParams({ encoder: strictCodec }).set('page', page);
@@ -95,7 +95,7 @@ export class HarmonyAPIService {
 
   async getHarmonyJob(id: string) {
     if (!id) {
-      return undefined;
+      throw Error('submitHarmonyJob called with falsey id.');
     }
 
     return firstValueFrom(
@@ -103,7 +103,17 @@ export class HarmonyAPIService {
     );
   }
 
-  get<T>(url: string, token: string, params?: HttpParams): Observable<T> {
+  private get<T>(
+    url: string,
+    token: string,
+    params?: HttpParams,
+  ): Observable<T> {
+    if (!token) {
+      throw new Error(
+        'Attempted to access Harmony API, but no token was provided.',
+      );
+    }
+
     return this.http.get<T>(url, {
       headers: new HttpHeaders({
         Accept: 'application/json',
