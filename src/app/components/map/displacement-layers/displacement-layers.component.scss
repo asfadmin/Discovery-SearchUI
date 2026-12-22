@@ -1,5 +1,6 @@
-@use "asf-theme-variables" as *;
-@use "variables" as *;
+@use '@angular/material' as mat;
+@use 'asf-theme-variables' as *;
+@use 'variables' as *;
 
 .legend-row {
   height: 25px;
@@ -67,7 +68,7 @@
   // text-align: end;
   padding: 5px 10px;
   margin-top: 0;
-  font-size: 12px
+  font-size: 12px;
 }
 
 .container {
@@ -103,14 +104,14 @@
   margin-left: 40px;
 }
 
-::ng-deep {
-  .slider-formatting {
-    .mdc-slider {
-      --mat-slider-active-track-height: 3px;
-      --mat-slider-active-track-color: #236192;
-      --mat-slider-handle-height: 10px;
-      --mat-slider-handle-width: 10px;
-      --mat-slider-handle-color: #dcbd5b;
-    }
-  }
+.slider-formatting {
+  @include mat.slider-overrides(
+    (
+      active-track-height: 3px,
+      active-track-color: #236192,
+      handle-height: 10px,
+      handle-width: 10px,
+      handle-color: #dcbd5b,
+    )
+  );
 }
