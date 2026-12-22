@@ -162,11 +162,6 @@ $light-grey: rgb(0 0 0 / 60%);
   // margin-top: -6px;
 }
 
-/* TODO(mdc-migration): The following rule targets internal classes of menu that may no longer apply for the MDC version. */
-::ng-deep.mat-menu-submenu-icon {
-  // visibility: hidden;
-}
-
 .disable-search-type {
   pointer-events: none;
   opacity: 0.5;
