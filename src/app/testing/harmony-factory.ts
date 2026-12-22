@@ -1,4 +1,4 @@
-import { HarmonyJob, HarmonyLink } from '@models';
+import { HarmonyJob, HarmonyLink, HarmonyQueueItem } from '@models';
 
 export const buildHarmonyJob = (job?: Partial<HarmonyJob>): HarmonyJob => {
   const tomorrow = new Date(Date.now() + 24 * 60 * 60 * 1000);
@@ -45,3 +45,14 @@ export const buildLinks = (
     type: 'image/tiff',
     ...(link ?? {}),
   }));
+
+export const buildHarmonyQueueItem = (
+  item?: Partial<HarmonyQueueItem>,
+): HarmonyQueueItem => {
+  return {
+    id: '',
+    downloadUrl: '',
+    name: '',
+    ...item,
+  };
+};

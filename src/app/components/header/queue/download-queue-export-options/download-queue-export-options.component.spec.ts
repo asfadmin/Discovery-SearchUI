@@ -7,15 +7,22 @@ import { provideTranslateService } from '@ngx-translate/core';
 import { ClipboardService } from 'ngx-clipboard';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { AsfApiOutputFormat } from '@models';
+import { AsfApiOutputFormat, DownloadQueueItem } from '@models';
 import { NotificationService } from '@services';
-import { DownloadQueueItem } from '@store/queue';
-import { buildCMRProduct, productFactory } from '@testing/product-factory';
+import {
+  buildCMRProduct,
+  buildOnDemandJob,
+  productFactory,
+} from '@testing/product-factory';
 
 import {
   DownloadActionFormats,
   DownloadQueueExportOptionsComponent,
 } from './download-queue-export-options.component';
+import {
+  buildHarmonyJob,
+  buildHarmonyQueueItem,
+} from '@testing/harmony-factory';
 
 describe('DownloadQueueExportOptionsComponent', () => {
   let fixture: ComponentFixture<DownloadQueueExportOptionsComponent>;
@@ -107,12 +114,12 @@ describe('DownloadQueueExportOptionsComponent', () => {
     );
   });
 
-  describe('Can file ids even with different types of products in queue', () => {
+  describe('Can copy file ids', () => {
     const cmrProducts = ['id1', 'id2', 'id3'].map((id) =>
       buildCMRProduct({ id }),
     );
 
-    it('Copy works with an empty queue', async () => {
+    it('works with an empty queue', () => {
       render([]);
       const button = el.querySelector<HTMLButtonElement>(
         'button[aria-label="COPY_FILE_IDS"]',
@@ -122,7 +129,7 @@ describe('DownloadQueueExportOptionsComponent', () => {
       expect(copy()).toEqual('');
     });
 
-    it('Works with CMR products', async () => {
+    it('works with CMR products', () => {
       render(cmrProducts);
       const button = el.querySelector<HTMLButtonElement>(
         'button[aria-label="COPY_FILE_IDS"]',
@@ -132,8 +139,63 @@ describe('DownloadQueueExportOptionsComponent', () => {
       expect(copy()).toEqual('id1\nid2\nid3');
     });
 
+    it('works with on demand and harmony jobs', async () => {
+      const queueProducts: DownloadQueueItem[] = [
+        ...cmrProducts,
+        buildOnDemandJob({ job_id: 'ON DEMAND' }, { id: 'ON DEMAND' }),
+        buildHarmonyQueueItem({ id: 'HARMONY ID' }),
+      ];
+      render(queueProducts);
+
+      const button = el.querySelector<HTMLButtonElement>(
+        'button[aria-label="COPY_FILE_IDS"]',
+      );
+
+      button.click();
+      // TODO: Should this include the harmony job ids?
+      expect(copy()).toEqual('id1\nid2\nid3\nON DEMAND');
+    });
+  });
+
+  describe('Can copy download urls', () => {
+    const cmrProducts = ['url1', 'url2', 'url3'].map((downloadUrl) =>
+      buildCMRProduct({ downloadUrl }),
+    );
+
+    it('Copy works with an empty queue', () => {
+      render([]);
+      const button = el.querySelector<HTMLButtonElement>(
+        'button[aria-label="COPY_URLS"]',
+      );
+
+      button.click();
+      expect(copy()).toEqual('');
+    });
+
+    it('Works with CMR products', () => {
+      render(cmrProducts);
+      const button = el.querySelector<HTMLButtonElement>(
+        'button[aria-label="COPY_URLS"]',
+      );
+
+      button.click();
+      expect(copy()).toEqual('url1\nurl2\nurl3');
+    });
+
     it('File ids ignore non cmr products', async () => {
-      // TODO
+      const queueProducts: DownloadQueueItem[] = [
+        ...cmrProducts,
+        buildOnDemandJob({}, { downloadUrl: 'on-demand-url' }),
+        buildHarmonyQueueItem({ id: 'HARMONY ID' }),
+      ];
+      render(queueProducts);
+
+      const button = el.querySelector<HTMLButtonElement>(
+        'button[aria-label="COPY_URLS"]',
+      );
+
+      button.click();
+      expect(copy()).toEqual('url1\nurl2\nurl3\non-demand-url');
     });
   });
 });

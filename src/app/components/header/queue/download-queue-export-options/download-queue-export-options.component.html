@@ -22,15 +22,17 @@
       <span>{{ copyIds }}</span>
     </button>
 
+    @let copyUrls = (isMobile() ? 'URLS' : 'COPY_URLS') | translate;
     <button
       mat-button
+      [attr.aria-label]="copyUrls"
       [matTooltip]="'COPY_FILE_URLS_TO_CLIPBOARD' | translate"
       matTooltipPosition="above"
       [matMenuTriggerFor]="hasS3Products() ? urlTypeMenu : null"
       (click)="!hasS3Products() && onCopyUrls()"
     >
       <mat-icon fontIcon="file_copy"></mat-icon>
-      <span>{{ (isMobile() ? 'URLS' : 'COPY_URLS') | translate }}</span>
+      <span>{{ copyUrls }}</span>
     </button>
 
     <mat-menu #urlTypeMenu>
