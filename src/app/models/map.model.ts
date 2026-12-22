@@ -7,6 +7,7 @@ export const mapOptions = {
 export enum MapLayerTypes {
   STREET = 'Street',
   SATELLITE = 'Satellite',
+  SHADED_RELIEF = 'Shaded Relief',
 }
 
 export enum MapViewType {
