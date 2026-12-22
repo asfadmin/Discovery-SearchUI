@@ -4,7 +4,12 @@ import { Store } from '@ngrx/store';
 import { CartToggleComponent } from '@components/shared/cart-toggle/cart-toggle.component';
 import { CopyToClipboardComponent } from '@components/shared/copy-to-clipboard';
 import { DownloadFileButtonComponent } from '@components/shared/download-file-button/download-file-button.component';
-import { getDataLinks, HarmonyJob, HarmonyLink } from '@models';
+import {
+  getDataLinks,
+  HarmonyJob,
+  HarmonyLink,
+  DownloadQueueItem,
+} from '@models';
 import { AppState } from '@store';
 import * as queueStore from '@store/queue';
 
@@ -26,7 +31,7 @@ export class HarmonyJobDetailComponent {
 
   dataLinks = computed(() => getDataLinks(this.job()));
 
-  makeDownloadQueueItem(dataLink: HarmonyLink): queueStore.DownloadQueueItem {
+  makeDownloadQueueItem(dataLink: HarmonyLink): DownloadQueueItem {
     return {
       id: dataLink.href,
       downloadUrl: dataLink.href,

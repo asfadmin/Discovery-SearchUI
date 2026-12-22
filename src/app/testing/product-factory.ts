@@ -7,6 +7,8 @@ import {
   CMRProductMetadata,
   FlightDirection,
   Dataset,
+  Hyp3Job,
+  Hyp3JobStatusCode,
 } from '@models';
 import {
   airsar,
@@ -349,3 +351,59 @@ export class NestedProductFactory {
 }
 
 export const productFactory = new ProductFactory();
+
+export const buildCMRProduct = (product?: Partial<CMRProduct>): CMRProduct => {
+  const base = productFactory.withBasicInfo('').build();
+  const metadata = {
+    ...base.metadata,
+    ...(product?.metadata ?? {}),
+  };
+
+  return {
+    ...base,
+    ...product,
+    metadata: {
+      ...metadata,
+    },
+  };
+};
+
+export const buildOnDemandJob = (
+  job?: Partial<Hyp3Job>,
+  product?: Partial<CMRProduct>,
+): CMRProduct => {
+  const baseProduct = buildCMRProduct(product);
+
+  const now = moment();
+  const baseJob = {
+    browse_images: [],
+    name: '',
+    expiration_time: now.clone().add(1, 'week'),
+    files: [],
+    job_id: '',
+    job_parameters: {
+      reference: [],
+      secondary: [],
+      frame_id: 1,
+    },
+    scenes: [],
+    job_type: 'JOB_TYPE',
+    request_time: now,
+    status_code: Hyp3JobStatusCode.SUCCEEDED,
+    thumbnail_images: [],
+    user_id: 'user',
+    credit_cost: 1,
+  };
+
+  return {
+    ...baseProduct,
+    metadata: {
+      ...baseProduct.metadata,
+      job: {
+        ...baseJob,
+        ...(baseProduct.metadata.job ?? {}),
+        ...job,
+      },
+    },
+  };
+};

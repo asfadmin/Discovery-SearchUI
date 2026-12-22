@@ -17,11 +17,10 @@ import { TruncateModule } from '@yellowspot/ng-truncate';
 
 import { CopyToClipboardComponent } from '@components/shared/copy-to-clipboard/copy-to-clipboard.component';
 import { DownloadFileButtonComponent } from '@components/shared/download-file-button/download-file-button.component';
-import { Breakpoints } from '@models';
+import { Breakpoints, DownloadQueueItem, isCMRProduct } from '@models';
 import { FilterExtensionPipe } from '@pipes/filter-extension.pipe';
 import { ReadableSizeFromBytesPipe } from '@pipes/readable-size-from-bytes.pipe';
 import { ScreenSizeService } from '@services';
-import { DownloadQueueItem, isCMRProduct } from '@store/queue';
 
 @Component({
   selector: 'app-download-queue-files',
