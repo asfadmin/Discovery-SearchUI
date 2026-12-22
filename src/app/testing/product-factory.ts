@@ -349,3 +349,16 @@ export class NestedProductFactory {
 }
 
 export const productFactory = new ProductFactory();
+
+export const buildCMRProduct = (product?: Partial<CMRProduct>): CMRProduct => {
+  const base = productFactory.withBasicInfo('').build();
+
+  return {
+    ...base,
+    ...product,
+    metadata: {
+      ...base.metadata,
+      ...(product?.metadata ?? {}),
+    },
+  };
+};

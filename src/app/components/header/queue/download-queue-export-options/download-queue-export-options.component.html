@@ -10,14 +10,16 @@
   }
 
   <div class="options">
+    @let copyIds = (isMobile() ? 'IDS' : 'COPY_FILE_IDS') | translate;
     <button
       mat-button
+      [attr.aria-label]="copyIds"
       [matTooltip]="'COPY_FILE_ID_TO_CLIPBOARD' | translate"
       matTooltipPosition="above"
       (click)="onCopyQueueFileId()"
     >
       <mat-icon fontIcon="file_copy"></mat-icon>
-      <span>{{ (isMobile() ? 'IDS' : 'COPY_FILE_IDS') | translate }}</span>
+      <span>{{ copyIds }}</span>
     </button>
 
     <button
