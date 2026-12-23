@@ -5,7 +5,7 @@ import { TranslatePipe } from '@ngx-translate/core';
 
 import { DatasetChipComponent } from '@components/shared/product-customize-menu/gdal-customize-dialog/gdal-dataset-selector/dataset-info/dataset-chip/dataset-chip.component';
 import { HarmonyJob, isHarmonyJobExpired, getDataLinks } from '@models';
-import { HarmonyStore } from '@services/harmony/harmonyStore.service';
+import { HarmonyStore } from '@services/harmony/harmony-store.service';
 
 import { HarmonyJobDetailComponent } from './harmony-job-detail/harmony-job-detail.component';
 import { HarmonyJobStatusComponent } from './harmony-job-status/harmony-job-status.component';
@@ -30,16 +30,12 @@ export class HarmonyJobComponent {
 
   service = inject(HarmonyStore);
 
-  selected = computed(
-    () =>
-      Array.isArray(this.selectedJobs()) &&
-      this.selectedJobs().includes(this.job().jobID),
-  );
+  selected = computed(() => this.selectedJobs().includes(this.job().jobID));
   displayDetails = computed(
     () =>
       (this.alwaysShowDetails() || this.selected()) &&
       this.job().status === 'successful' &&
-      this.service.jobsByID().has(this.job().jobID),
+      this.job().hasDetails,
   );
   isExpired = computed(() => isHarmonyJobExpired(this.job()));
   dataLinks = computed(() => getDataLinks(this.job()));
@@ -51,7 +47,7 @@ export class HarmonyJobComponent {
       return;
     }
 
-    if (!this.service.jobsByID().has(job.jobID)) {
+    if (!this.job().hasDetails) {
       this.service.getJob(job.jobID);
     }
 

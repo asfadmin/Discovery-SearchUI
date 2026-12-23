@@ -36,13 +36,7 @@ export class HarmonyAPIService {
 
   hasToken = computed(() => (this.token() ? true : false));
 
-  async submitHarmonyJob(
-    parameters: HarmonyJobParameters,
-  ): Promise<HarmonyJob> {
-    if (!parameters) {
-      throw Error('submitHarmonyJob called with falsey parameters object.');
-    }
-
+  async submitJob(parameters: HarmonyJobParameters): Promise<HarmonyJob> {
     let httpParams = new HttpParams({ encoder: strictCodec })
       .set(
         'variable',
@@ -93,11 +87,7 @@ export class HarmonyAPIService {
     );
   }
 
-  async getHarmonyJob(id: string) {
-    if (!id) {
-      throw Error('submitHarmonyJob called with falsey id.');
-    }
-
+  async getJob(id: string) {
     return firstValueFrom(
       this.get<HarmonyJob>(HARMONY_JOB_URL(id), this.token()),
     );
@@ -108,12 +98,6 @@ export class HarmonyAPIService {
     token: string,
     params?: HttpParams,
   ): Observable<T> {
-    if (!token) {
-      throw new Error(
-        'Attempted to access Harmony API, but no token was provided.',
-      );
-    }
-
     return this.http.get<T>(url, {
       headers: new HttpHeaders({
         Accept: 'application/json',

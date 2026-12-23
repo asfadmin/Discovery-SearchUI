@@ -12,7 +12,7 @@ import { StepByStepComponent } from '@components/shared/step-by-step/step-by-ste
 import { GDALCategory } from '@models';
 import { WktService } from '@services';
 import { GdalProductInfo, GdalService } from '@services/gdal/gdal.service';
-import { HarmonyStore } from '@services/harmony/harmonyStore.service';
+import { HarmonyStore } from '@services/harmony/harmony-store.service';
 
 import { GDALDatasetSelectorComponent } from '../gdal-customize-dialog/gdal-dataset-selector/gdal-dataset-selector.component';
 import {

@@ -5,7 +5,7 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { TranslatePipe } from '@ngx-translate/core';
 
-import { HarmonyStore } from '@services/harmony/harmonyStore.service';
+import { HarmonyStore } from '@services/harmony/harmony-store.service';
 
 @Component({
   selector: 'app-harmony-label-filter',

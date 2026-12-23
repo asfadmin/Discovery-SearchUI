@@ -37,6 +37,7 @@ export interface HarmonyJob {
   steps: string;
   updatedAt: string;
   username: string;
+  hasDetails?: boolean;
 }
 
 export interface HarmonyPagination {
