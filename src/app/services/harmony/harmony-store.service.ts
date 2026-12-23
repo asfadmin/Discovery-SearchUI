@@ -107,7 +107,7 @@ export class HarmonyStore {
 
   private setJob(job: HarmonyJob, hasDetails = true) {
     const modifiedJob = job;
-    modifiedJob.hasDetails = hasDetails;
+    modifiedJob.hasDetails = hasDetails && job.status === 'successful';
 
     this.jobsByID.update((jobs) => new Map(jobs).set(job.jobID, job));
   }

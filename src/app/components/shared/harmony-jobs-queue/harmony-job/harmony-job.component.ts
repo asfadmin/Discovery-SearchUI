@@ -33,9 +33,7 @@ export class HarmonyJobComponent {
   selected = computed(() => this.selectedJobs().includes(this.job().jobID));
   displayDetails = computed(
     () =>
-      (this.alwaysShowDetails() || this.selected()) &&
-      this.job().status === 'successful' &&
-      this.job().hasDetails,
+      (this.alwaysShowDetails() || this.selected()) && this.job().hasDetails,
   );
   isExpired = computed(() => isHarmonyJobExpired(this.job()));
   dataLinks = computed(() => getDataLinks(this.job()));
