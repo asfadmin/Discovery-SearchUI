@@ -62,7 +62,7 @@ export class SceneSearchToolbarComponent {
 
     return (
       dataset?.id === models.sentinel_1.id ||
-      selectedProducts.some((product) => !!product.metadata.canInSAR)
+      selectedProducts?.some((product) => !!product.metadata.canInSAR)
     );
   });
 
