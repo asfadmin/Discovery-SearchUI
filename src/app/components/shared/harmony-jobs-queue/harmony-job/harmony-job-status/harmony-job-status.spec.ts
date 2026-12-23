@@ -32,9 +32,7 @@ describe('HarmonyJobStatusComponent', () => {
   });
 
   describe('loading', () => {
-    beforeEach(() =>
-      render(buildHarmonyJob({ status: 'running', state: 'loading' })),
-    );
+    beforeEach(() => render(buildHarmonyJob({ status: 'running' })));
 
     it('shows the loading text', () => {
       expect(el.textContent).toContain('Loading...');
@@ -94,10 +92,10 @@ describe('HarmonyJobStatusComponent', () => {
     });
 
     it('swaps from loading to loaded', () => {
-      render(buildHarmonyJob({ status: 'running', state: 'loading' }));
+      render(buildHarmonyJob({ status: 'running' }));
       expect(el.textContent).toContain('Loading...');
 
-      render(buildHarmonyJob({ status: 'running', state: 'loaded' }));
+      render(buildHarmonyJob({ status: 'running' }));
 
       expect(el.textContent).not.toContain('Loading...');
       expect(el.textContent).toContain('running');

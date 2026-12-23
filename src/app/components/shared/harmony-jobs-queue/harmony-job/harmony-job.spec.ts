@@ -46,12 +46,7 @@ describe('HarmonyJobComponent', () => {
 
     TestBed.configureTestingModule({
       imports: [HarmonyJobComponent],
-      providers: [
-        {
-          provide: HarmonyStore,
-          useValue: { getJob: getJob, jobsById: jobsById },
-        },
-      ],
+      providers: [HarmonyStore],
     });
     fixture = TestBed.createComponent(HarmonyJobComponent, {
       bindings: [

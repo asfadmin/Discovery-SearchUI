@@ -34,7 +34,7 @@ export class HarmonyAPIService {
     userStore.getUserEDLToken,
   );
 
-  hasToken = computed(() => (this.token() ? true : false));
+  hasToken = computed(() => this.token());
 
   async submitJob(parameters: HarmonyJobParameters): Promise<HarmonyJob> {
     let httpParams = new HttpParams({ encoder: strictCodec })
