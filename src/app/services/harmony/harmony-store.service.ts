@@ -1,11 +1,4 @@
-import {
-  computed,
-  effect,
-  inject,
-  Injectable,
-  signal,
-  untracked,
-} from '@angular/core';
+import { computed, effect, inject, Injectable, signal } from '@angular/core';
 
 import { HarmonyJob, HarmonyJobParameters } from '@models';
 
@@ -16,7 +9,7 @@ import { HarmonyAPIService } from './harmony-api.service';
 })
 export class HarmonyStore {
   api = inject(HarmonyAPIService);
-  private heartbeat = signal<number | null>(null);
+  private pollingInterval = signal<number>(1000);
   private label = signal<string | null>(null);
   public filterLabel = this.label.asReadonly();
 
@@ -24,6 +17,12 @@ export class HarmonyStore {
 
   private arePagesLoading = signal<boolean>(false);
   private pages = signal<Map<number, string[]>>(new Map());
+
+  private pendingJobs = computed<HarmonyJob[]>(() =>
+    [...this.jobsByID().values()].filter((job) =>
+      ['ready', 'queued', 'running'].includes(job.status),
+    ),
+  );
 
   public jobsByID = signal<Map<string, HarmonyJob>>(new Map());
   public jobs = computed<HarmonyJob[]>(() =>
@@ -99,14 +98,11 @@ export class HarmonyStore {
   }
 
   private async updateJobs() {
-    for (const job of new Set([
-      ...this.jobsByID().values(),
-      ...this.jobs().values(),
-    ])) {
-      if (['ready', 'queued', 'running'].includes(job.status)) {
-        await this.getJob(job.jobID);
-      }
+    for (const job of this.pendingJobs()) {
+      await this.getJob(job.jobID);
     }
+
+    this.pollingInterval.update((interval) => Math.min(interval * 2, 30_000));
   }
 
   private setJob(job: HarmonyJob, hasDetails = true) {
@@ -118,29 +114,27 @@ export class HarmonyStore {
 
   constructor() {
     effect((onCleanup) => {
-      let heartbeat: number | null = null;
-      untracked(() => {
-        heartbeat = this.heartbeat();
-      });
-
-      if (this.hasToken()) {
-        if (heartbeat) {
-          window.clearInterval(heartbeat);
-        }
-
-        this.heartbeat.set(
-          window.setInterval(async () => {
-            await this.updateJobs();
-          }, 1000),
-        );
-      } else {
-        window.clearInterval(heartbeat);
-        this.heartbeat.set(null);
+      if (!this.hasToken()) {
+        return;
       }
+
+      if (!this.pendingJobs() || this.pendingJobs().length === 0) {
+        return;
+      }
+
+      const heartbeat = window.setInterval(async () => {
+        await this.updateJobs();
+      }, this.pollingInterval());
 
       onCleanup(() => {
         window.clearInterval(heartbeat);
       });
+    });
+
+    effect(() => {
+      if (this.pendingJobs() && this.pendingJobs().length === 0) {
+        this.pollingInterval.set(1000);
+      }
     });
   }
 }
