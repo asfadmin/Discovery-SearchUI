@@ -62,7 +62,7 @@ export class HarmonyStore {
     await this.reloadJobs();
   }
 
-  public async loadMore(): Promise<void> {
+  public async loadNextPage(): Promise<void> {
     if (!this.canLoadMore()) {
       return;
     }
@@ -70,7 +70,7 @@ export class HarmonyStore {
     const pageCount = this.pages().size;
 
     this.arePagesLoading.set(true);
-    const page = await this.api.getJobs(pageCount + 1, this.label());
+    const page = await this.api.getPage(pageCount + 1, this.label());
 
     this.pages.update((pages) =>
       new Map(pages).set(
@@ -94,7 +94,7 @@ export class HarmonyStore {
 
   public async reloadJobs() {
     this.pages.set(new Map());
-    await this.loadMore();
+    await this.loadNextPage();
   }
 
   private async updateJobs() {

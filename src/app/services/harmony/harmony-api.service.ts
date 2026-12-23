@@ -73,7 +73,7 @@ export class HarmonyAPIService {
     );
   }
 
-  async getJobs(page: number, label: string): Promise<HarmonyJobsResp> {
+  async getPage(page: number, label: string): Promise<HarmonyJobsResp> {
     if (page === 0) {
       return;
     }

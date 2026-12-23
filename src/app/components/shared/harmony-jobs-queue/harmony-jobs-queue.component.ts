@@ -43,7 +43,7 @@ export class HarmonyJobsQueueComponent {
 
     // Trigger when the rendered range reaches the end (or within a 5-item buffer)
     if (end >= total - 5) {
-      this.harmony.loadMore();
+      this.harmony.loadNextPage();
     }
   }
 
