@@ -386,7 +386,8 @@ export class BaselineChartComponent implements OnInit {
     this.data[dataset] = data;
     if (
       dataset === ChartDatasets.PRODUCTS ||
-      dataset === ChartDatasets.DOWNLOADS
+      dataset === ChartDatasets.DOWNLOADS ||
+      dataset == ChartDatasets.MASTER
     ) {
       this.updateCircles();
     }
