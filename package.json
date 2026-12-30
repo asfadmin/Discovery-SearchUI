@@ -99,7 +99,7 @@
     "tippy.js": "^5.2.1",
     "tslib": "^2.2.0",
     "typescript": "~5.9.3",
-    "ua-parser-js": "^0.7.28",
+    "ua-parser-js": "^0.7.42",
     "uuid": "^14.0.0",
     "web-streams-polyfill": "^4.3.0",
     "webpack": "^5.72.1",
